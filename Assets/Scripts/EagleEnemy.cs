@@ -1,0 +1,31 @@
+using UnityEngine;
+
+/// Eagle: flies left and right around where it was placed, bobbing gently up and down.
+/// Uses a kinematic body, so it ignores gravity but still blocks and hurts Foxy.
+public class EagleEnemy : EnemyBase
+{
+    public float speed = 2.5f;
+    public float bobHeight = 0.35f;
+    public float bobSpeed = 2.5f;
+
+    float originY;
+    float phase;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        originY = transform.position.y;
+        phase = Random.value * Mathf.PI * 2f;
+    }
+
+    void FixedUpdate()
+    {
+        if (IsDead) return;
+        Vector2 p = rb.position;
+        if (AtPatrolLimit(p.x)) TurnAround();
+        p.x += dir * speed * Time.fixedDeltaTime;
+        p.y = originY + Mathf.Sin(Time.time * bobSpeed + phase) * bobHeight;
+        rb.MovePosition(p);
+    }
+}
