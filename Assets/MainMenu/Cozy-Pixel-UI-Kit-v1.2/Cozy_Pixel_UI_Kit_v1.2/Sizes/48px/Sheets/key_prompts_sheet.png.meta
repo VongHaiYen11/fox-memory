@@ -1,0 +1,2457 @@
+fileFormatVersion: 2
+guid: 5778946cdf0f7b94eb88067c35cd4920
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2696090982172193670
+    second: key_prompts_sheet_0
+  - first:
+      213: 7663494980784850145
+    second: key_prompts_sheet_1
+  - first:
+      213: 8720999957532112370
+    second: key_prompts_sheet_2
+  - first:
+      213: 396361773308500850
+    second: key_prompts_sheet_3
+  - first:
+      213: -3292462226840122510
+    second: key_prompts_sheet_4
+  - first:
+      213: -368972820688020168
+    second: key_prompts_sheet_5
+  - first:
+      213: 1837935268490778935
+    second: key_prompts_sheet_6
+  - first:
+      213: 6193933947405816484
+    second: key_prompts_sheet_7
+  - first:
+      213: -6406456050329033020
+    second: key_prompts_sheet_8
+  - first:
+      213: -1004650501824129181
+    second: key_prompts_sheet_9
+  - first:
+      213: -7181282603887410504
+    second: key_prompts_sheet_10
+  - first:
+      213: 5781279584756721600
+    second: key_prompts_sheet_11
+  - first:
+      213: -1928677911946086244
+    second: key_prompts_sheet_12
+  - first:
+      213: 5991524876258465809
+    second: key_prompts_sheet_13
+  - first:
+      213: -2726003405737707813
+    second: key_prompts_sheet_14
+  - first:
+      213: -2219659648079529364
+    second: key_prompts_sheet_15
+  - first:
+      213: -346526566718819867
+    second: key_prompts_sheet_16
+  - first:
+      213: -2514468718709782429
+    second: key_prompts_sheet_17
+  - first:
+      213: -146687658835816319
+    second: key_prompts_sheet_18
+  - first:
+      213: -1276143383928122930
+    second: key_prompts_sheet_19
+  - first:
+      213: -8877401148474152634
+    second: key_prompts_sheet_20
+  - first:
+      213: -1229875577338327295
+    second: key_prompts_sheet_21
+  - first:
+      213: -6056317031665170776
+    second: key_prompts_sheet_22
+  - first:
+      213: 6372784365853527440
+    second: key_prompts_sheet_23
+  - first:
+      213: 8484170171697867499
+    second: key_prompts_sheet_24
+  - first:
+      213: -714526280386289415
+    second: key_prompts_sheet_25
+  - first:
+      213: -5828148740148006359
+    second: key_prompts_sheet_26
+  - first:
+      213: 2733597985881050594
+    second: key_prompts_sheet_27
+  - first:
+      213: -1628635600507866217
+    second: key_prompts_sheet_28
+  - first:
+      213: 924349842070573717
+    second: key_prompts_sheet_29
+  - first:
+      213: -3841289963584314987
+    second: key_prompts_sheet_30
+  - first:
+      213: 5959623664053051385
+    second: key_prompts_sheet_31
+  - first:
+      213: -1616167945450097179
+    second: key_prompts_sheet_32
+  - first:
+      213: 6805291901610782719
+    second: key_prompts_sheet_33
+  - first:
+      213: -7304835234258968235
+    second: key_prompts_sheet_34
+  - first:
+      213: 7204297230065178237
+    second: key_prompts_sheet_35
+  - first:
+      213: -5902425463219706193
+    second: key_prompts_sheet_36
+  - first:
+      213: 9088425447835516915
+    second: key_prompts_sheet_37
+  - first:
+      213: -3741912928157574970
+    second: key_prompts_sheet_38
+  - first:
+      213: 7631875414794266382
+    second: key_prompts_sheet_39
+  - first:
+      213: -601886465721578037
+    second: key_prompts_sheet_40
+  - first:
+      213: 6668033387189004872
+    second: key_prompts_sheet_41
+  - first:
+      213: -5139465055102655417
+    second: key_prompts_sheet_42
+  - first:
+      213: -3412485453134225650
+    second: key_prompts_sheet_43
+  - first:
+      213: 6388605323048845816
+    second: key_prompts_sheet_44
+  - first:
+      213: -1912737525761931310
+    second: key_prompts_sheet_45
+  - first:
+      213: 4570570961762619972
+    second: key_prompts_sheet_46
+  - first:
+      213: 524313624118995937
+    second: key_prompts_sheet_47
+  - first:
+      213: 3248654212837571468
+    second: key_prompts_sheet_48
+  - first:
+      213: 5301062873618999261
+    second: key_prompts_sheet_49
+  - first:
+      213: -6945320097211751184
+    second: key_prompts_sheet_50
+  - first:
+      213: 5993452253976105303
+    second: key_prompts_sheet_51
+  - first:
+      213: -975330932533389173
+    second: key_prompts_sheet_52
+  - first:
+      213: -2709818418391062538
+    second: key_prompts_sheet_53
+  - first:
+      213: -376755742670950384
+    second: key_prompts_sheet_54
+  - first:
+      213: -2003561387484480969
+    second: key_prompts_sheet_55
+  - first:
+      213: 2652790607572560476
+    second: key_prompts_sheet_56
+  - first:
+      213: -1583162922272208432
+    second: key_prompts_sheet_57
+  - first:
+      213: -5412049075793480876
+    second: key_prompts_sheet_58
+  - first:
+      213: -2193389657668850410
+    second: key_prompts_sheet_59
+  - first:
+      213: 1142003090456880252
+    second: key_prompts_sheet_60
+  - first:
+      213: -5383067966632586531
+    second: key_prompts_sheet_61
+  - first:
+      213: 5359196848147597477
+    second: key_prompts_sheet_62
+  - first:
+      213: -3317312393674010900
+    second: key_prompts_sheet_63
+  - first:
+      213: 2258264753395039357
+    second: key_prompts_sheet_64
+  - first:
+      213: 5046914286301025184
+    second: key_prompts_sheet_65
+  - first:
+      213: 1464279178722629925
+    second: key_prompts_sheet_66
+  - first:
+      213: -171766576226544456
+    second: key_prompts_sheet_67
+  - first:
+      213: 4722846763673613071
+    second: key_prompts_sheet_68
+  - first:
+      213: -5957911126588033958
+    second: key_prompts_sheet_69
+  - first:
+      213: -4560395455954333687
+    second: key_prompts_sheet_70
+  - first:
+      213: -7907246562529169160
+    second: key_prompts_sheet_71
+  - first:
+      213: 8589835151886928331
+    second: key_prompts_sheet_72
+  - first:
+      213: -4845500030996075987
+    second: key_prompts_sheet_73
+  - first:
+      213: 89912053932750772
+    second: key_prompts_sheet_74
+  - first:
+      213: 8600625457842436781
+    second: key_prompts_sheet_75
+  - first:
+      213: 623948293287382383
+    second: key_prompts_sheet_76
+  - first:
+      213: 5117906039195748539
+    second: key_prompts_sheet_77
+  - first:
+      213: 5481245531727675473
+    second: key_prompts_sheet_78
+  - first:
+      213: 1990358189188113810
+    second: key_prompts_sheet_79
+  - first:
+      213: -2565300517274431983
+    second: key_prompts_sheet_80
+  - first:
+      213: -7938984321598817753
+    second: key_prompts_sheet_81
+  - first:
+      213: 8322131713613667941
+    second: key_prompts_sheet_82
+  - first:
+      213: -6697170113409465666
+    second: key_prompts_sheet_83
+  - first:
+      213: 4710203869030652792
+    second: key_prompts_sheet_84
+  - first:
+      213: -805182651863074017
+    second: key_prompts_sheet_85
+  - first:
+      213: -7804391250731766328
+    second: key_prompts_sheet_86
+  - first:
+      213: -963212267776342280
+    second: key_prompts_sheet_87
+  - first:
+      213: -3888975547736140082
+    second: key_prompts_sheet_88
+  - first:
+      213: -424123180642240910
+    second: key_prompts_sheet_89
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: key_prompts_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c0e75498f859ad0800000000000000
+      internalID: -2696090982172193670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e48ba305143a5a60800000000000000
+      internalID: 7663494980784850145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5f5ea6147370970800000000000000
+      internalID: 8720999957532112370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27bd89ccee8208500800000000000000
+      internalID: 396361773308500850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b8dc48c03de42d0800000000000000
+      internalID: -3292462226840122510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ddd1bac2521eaf0800000000000000
+      internalID: -368972820688020168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7391e8e8368a18910800000000000000
+      internalID: 1837935268490778935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a25b59bb1645f550800000000000000
+      internalID: 6193933947405816484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c66cf24a22b717a0800000000000000
+      internalID: -6406456050329033020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367da5301b3ce02f0800000000000000
+      internalID: -1004650501824129181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 242
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b249931585f65c90800000000000000
+      internalID: -7181282603887410504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 242
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c764acd62b3b3050800000000000000
+      internalID: 5781279584756721600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 242
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98bf4c58a5fb35e0800000000000000
+      internalID: -1928677911946086244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 242
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1185d48612c262350800000000000000
+      internalID: 5991524876258465809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 242
+        width: 107
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6bf70785a4b2ad0800000000000000
+      internalID: -2726003405737707813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 242
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a73f17f4f2231e0800000000000000
+      internalID: -2219659648079529364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e13d7d6ce3e03bf0800000000000000
+      internalID: -346526566718819867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368c876c500da1dd0800000000000000
+      internalID: -2514468718709782429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180582af95cd6fdf0800000000000000
+      internalID: -146687658835816319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1df768a5a3a4ee0800000000000000
+      internalID: -1276143383928122930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649ad80a0b22dc480800000000000000
+      internalID: -8877401148474152634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f02d6bdaa9eeee0800000000000000
+      internalID: -1229875577338327295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a603785fb3a3fba0800000000000000
+      internalID: -6056317031665170776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09dccd4cd9da07850800000000000000
+      internalID: 6372784365853527440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea2402f1d3ddb570800000000000000
+      internalID: 8484170171697867499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 194
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0e4ea322e7516f0800000000000000
+      internalID: -714526280386289415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 194
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 922765589914e1fa0800000000000000
+      internalID: -5828148740148006359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 194
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2edc92b82e0bfe520800000000000000
+      internalID: 2733597985881050594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 194
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7937c2bdc8ce569e0800000000000000
+      internalID: -1628635600507866217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 194
+        width: 107
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5921ec0b843f3dc00800000000000000
+      internalID: 924349842070573717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591a841512ff0bac0800000000000000
+      internalID: -3841289963584314987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 194
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ffd4e2a526d4b250800000000000000
+      internalID: 5959623664053051385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5f21201d73299e0800000000000000
+      internalID: -1616167945450097179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff6a54bde0417e50800000000000000
+      internalID: 6805291901610782719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551ac3f9e0300aa90800000000000000
+      internalID: -7304835234258968235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d769d56292ecaf360800000000000000
+      internalID: 7204297230065178237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6a197405f561ea0800000000000000
+      internalID: -5902425463219706193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff3bd1dac2902e70800000000000000
+      internalID: 9088425447835516915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8d9b0740e021cc0800000000000000
+      internalID: -3741912928157574970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0769dc114ed9e960800000000000000
+      internalID: 7631875414794266382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 146
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcdcc87c27ba5a7f0800000000000000
+      internalID: -601886465721578037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 146
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a68d1790d998c50800000000000000
+      internalID: 6668033387189004872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 146
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744a21f23c3fca8b0800000000000000
+      internalID: -5139465055102655417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 146
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f1fbc7f8a64a0d0800000000000000
+      internalID: -3412485453134225650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 146
+        width: 107
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f10f7a61b2e8a850800000000000000
+      internalID: 6388605323048845816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7866cba579475e0800000000000000
+      internalID: -1912737525761931310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4429394e21eed6f30800000000000000
+      internalID: 4570570961762619972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eba284967cb64700800000000000000
+      internalID: 524313624118995937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_48
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b72426bc9851d20800000000000000
+      internalID: 3248654212837571468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_49
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7621ae898219940800000000000000
+      internalID: 5301062873618999261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_50
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4ef426b244d9f90800000000000000
+      internalID: -6945320097211751184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_51
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751928002150d2350800000000000000
+      internalID: 5993452253976105303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_52
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8895e33fade672f0800000000000000
+      internalID: -975330932533389173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_53
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f76df5718ac46ad0800000000000000
+      internalID: -2709818418391062538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_54
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010720fe5ae75caf0800000000000000
+      internalID: -376755742670950384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_55
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 98
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a7c4d888be134e0800000000000000
+      internalID: -2003561387484480969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_56
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 98
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5aead3a00b90d420800000000000000
+      internalID: 2652790607572560476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_57
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 98
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9456cc5b9770ae0800000000000000
+      internalID: -1583162922272208432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_58
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 98
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45339523a0a84e4b0800000000000000
+      internalID: -5412049075793480876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_59
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 98
+        width: 107
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61de1a83ab38f81e0800000000000000
+      internalID: -2193389657668850410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_60
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74a41b92c539df00800000000000000
+      internalID: 1142003090456880252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_61
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd2941f74308b45b0800000000000000
+      internalID: -5383067966632586531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_62
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a80b3f9321bf5a40800000000000000
+      internalID: 5359196848147597477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_63
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee4f0e24f986f1d0800000000000000
+      internalID: -3317312393674010900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_64
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c75e214d7f65f10800000000000000
+      internalID: 2258264753395039357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_65
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a311debdcd3a0640800000000000000
+      internalID: 5046914286301025184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_66
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52953cba72a225410800000000000000
+      internalID: 1464279178722629925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_67
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b45bbf7533cd9df0800000000000000
+      internalID: -171766576226544456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_68
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f037e5ddb1cea8140800000000000000
+      internalID: 4722846763673613071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_69
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a547f50956f315da0800000000000000
+      internalID: -5957911126588033958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_70
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 50
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900598cae7836b0c0800000000000000
+      internalID: -4560395455954333687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_71
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 50
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f035015521d34290800000000000000
+      internalID: -7907246562529169160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_72
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 50
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9426b4f89353770800000000000000
+      internalID: 8589835151886928331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_73
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 50
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2aa555f46351ccb0800000000000000
+      internalID: -4845500030996075987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_74
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 50
+        width: 107
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b7ffa3698e6f3100800000000000000
+      internalID: 89912053932750772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_75
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa31ec294f8b5770800000000000000
+      internalID: 8600625457842436781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_76
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d0b9bbaa5b8a800800000000000000
+      internalID: 623948293287382383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_77
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb8c6144d64760740800000000000000
+      internalID: 5117906039195748539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_78
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 150435d25cb411c40800000000000000
+      internalID: 5481245531727675473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_79
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 50
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295e85a4a3c2f9b10800000000000000
+      internalID: 1990358189188113810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_80
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 2
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e4bb565c8366cd0800000000000000
+      internalID: -2565300517274431983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_81
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 2
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72af4b172df03d190800000000000000
+      internalID: -7938984321598817753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_82
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 2
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e94f373b62e7370800000000000000
+      internalID: 8322131713613667941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_83
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 2
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2cdd5d34fde03a0800000000000000
+      internalID: -6697170113409465666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_84
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 2
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b1e3196710e5140800000000000000
+      internalID: 4710203869030652792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_85
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 2
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1bf468e4aa63d4f0800000000000000
+      internalID: -805182651863074017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_86
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 2
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd67f3c18b31b390800000000000000
+      internalID: -7804391250731766328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_87
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 2
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f684e7bb8bf1a2f0800000000000000
+      internalID: -963212267776342280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_88
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 2
+        width: 113
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6d1011855970ac0800000000000000
+      internalID: -3888975547736140082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: key_prompts_sheet_89
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 2
+        width: 107
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2767fccd6363d1af0800000000000000
+      internalID: -424123180642240910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      key_prompts_sheet_0: -2696090982172193670
+      key_prompts_sheet_1: 7663494980784850145
+      key_prompts_sheet_10: -7181282603887410504
+      key_prompts_sheet_11: 5781279584756721600
+      key_prompts_sheet_12: -1928677911946086244
+      key_prompts_sheet_13: 5991524876258465809
+      key_prompts_sheet_14: -2726003405737707813
+      key_prompts_sheet_15: -2219659648079529364
+      key_prompts_sheet_16: -346526566718819867
+      key_prompts_sheet_17: -2514468718709782429
+      key_prompts_sheet_18: -146687658835816319
+      key_prompts_sheet_19: -1276143383928122930
+      key_prompts_sheet_2: 8720999957532112370
+      key_prompts_sheet_20: -8877401148474152634
+      key_prompts_sheet_21: -1229875577338327295
+      key_prompts_sheet_22: -6056317031665170776
+      key_prompts_sheet_23: 6372784365853527440
+      key_prompts_sheet_24: 8484170171697867499
+      key_prompts_sheet_25: -714526280386289415
+      key_prompts_sheet_26: -5828148740148006359
+      key_prompts_sheet_27: 2733597985881050594
+      key_prompts_sheet_28: -1628635600507866217
+      key_prompts_sheet_29: 924349842070573717
+      key_prompts_sheet_3: 396361773308500850
+      key_prompts_sheet_30: -3841289963584314987
+      key_prompts_sheet_31: 5959623664053051385
+      key_prompts_sheet_32: -1616167945450097179
+      key_prompts_sheet_33: 6805291901610782719
+      key_prompts_sheet_34: -7304835234258968235
+      key_prompts_sheet_35: 7204297230065178237
+      key_prompts_sheet_36: -5902425463219706193
+      key_prompts_sheet_37: 9088425447835516915
+      key_prompts_sheet_38: -3741912928157574970
+      key_prompts_sheet_39: 7631875414794266382
+      key_prompts_sheet_4: -3292462226840122510
+      key_prompts_sheet_40: -601886465721578037
+      key_prompts_sheet_41: 6668033387189004872
+      key_prompts_sheet_42: -5139465055102655417
+      key_prompts_sheet_43: -3412485453134225650
+      key_prompts_sheet_44: 6388605323048845816
+      key_prompts_sheet_45: -1912737525761931310
+      key_prompts_sheet_46: 4570570961762619972
+      key_prompts_sheet_47: 524313624118995937
+      key_prompts_sheet_48: 3248654212837571468
+      key_prompts_sheet_49: 5301062873618999261
+      key_prompts_sheet_5: -368972820688020168
+      key_prompts_sheet_50: -6945320097211751184
+      key_prompts_sheet_51: 5993452253976105303
+      key_prompts_sheet_52: -975330932533389173
+      key_prompts_sheet_53: -2709818418391062538
+      key_prompts_sheet_54: -376755742670950384
+      key_prompts_sheet_55: -2003561387484480969
+      key_prompts_sheet_56: 2652790607572560476
+      key_prompts_sheet_57: -1583162922272208432
+      key_prompts_sheet_58: -5412049075793480876
+      key_prompts_sheet_59: -2193389657668850410
+      key_prompts_sheet_6: 1837935268490778935
+      key_prompts_sheet_60: 1142003090456880252
+      key_prompts_sheet_61: -5383067966632586531
+      key_prompts_sheet_62: 5359196848147597477
+      key_prompts_sheet_63: -3317312393674010900
+      key_prompts_sheet_64: 2258264753395039357
+      key_prompts_sheet_65: 5046914286301025184
+      key_prompts_sheet_66: 1464279178722629925
+      key_prompts_sheet_67: -171766576226544456
+      key_prompts_sheet_68: 4722846763673613071
+      key_prompts_sheet_69: -5957911126588033958
+      key_prompts_sheet_7: 6193933947405816484
+      key_prompts_sheet_70: -4560395455954333687
+      key_prompts_sheet_71: -7907246562529169160
+      key_prompts_sheet_72: 8589835151886928331
+      key_prompts_sheet_73: -4845500030996075987
+      key_prompts_sheet_74: 89912053932750772
+      key_prompts_sheet_75: 8600625457842436781
+      key_prompts_sheet_76: 623948293287382383
+      key_prompts_sheet_77: 5117906039195748539
+      key_prompts_sheet_78: 5481245531727675473
+      key_prompts_sheet_79: 1990358189188113810
+      key_prompts_sheet_8: -6406456050329033020
+      key_prompts_sheet_80: -2565300517274431983
+      key_prompts_sheet_81: -7938984321598817753
+      key_prompts_sheet_82: 8322131713613667941
+      key_prompts_sheet_83: -6697170113409465666
+      key_prompts_sheet_84: 4710203869030652792
+      key_prompts_sheet_85: -805182651863074017
+      key_prompts_sheet_86: -7804391250731766328
+      key_prompts_sheet_87: -963212267776342280
+      key_prompts_sheet_88: -3888975547736140082
+      key_prompts_sheet_89: -424123180642240910
+      key_prompts_sheet_9: -1004650501824129181
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

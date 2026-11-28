@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 76063d1b83859f74d86ff36fbb0e7c5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4135398042988126389
+    second: loading_spinner_berry_0
+  - first:
+      213: -4996464316121803033
+    second: loading_spinner_berry_1
+  - first:
+      213: -8025661945200031485
+    second: loading_spinner_berry_2
+  - first:
+      213: -8803907478401953409
+    second: loading_spinner_berry_3
+  - first:
+      213: 136563006971491899
+    second: loading_spinner_berry_4
+  - first:
+      213: 357023387979791179
+    second: loading_spinner_berry_5
+  - first:
+      213: 1073909923718830341
+    second: loading_spinner_berry_6
+  - first:
+      213: -4387204889148396511
+    second: loading_spinner_berry_7
+  - first:
+      213: 1284466387428688397
+    second: loading_spinner_berry_8
+  - first:
+      213: 1805866527724958276
+    second: loading_spinner_berry_9
+  - first:
+      213: -6177064029477601642
+    second: loading_spinner_berry_10
+  - first:
+      213: 6055965607264894618
+    second: loading_spinner_berry_11
+  - first:
+      213: -4944390261286258492
+    second: loading_spinner_berry_12
+  - first:
+      213: -3279266203011368209
+    second: loading_spinner_berry_13
+  - first:
+      213: 5941828443907935101
+    second: loading_spinner_berry_14
+  - first:
+      213: 5212225296076272942
+    second: loading_spinner_berry_15
+  - first:
+      213: -1687382666370850138
+    second: loading_spinner_berry_16
+  - first:
+      213: -785627169162514912
+    second: loading_spinner_berry_17
+  - first:
+      213: 6496109189309525895
+    second: loading_spinner_berry_18
+  - first:
+      213: 6257590980587172366
+    second: loading_spinner_berry_19
+  - first:
+      213: -1682097542932794640
+    second: loading_spinner_berry_20
+  - first:
+      213: -4069631396185585152
+    second: loading_spinner_berry_21
+  - first:
+      213: -4993389370029801395
+    second: loading_spinner_berry_22
+  - first:
+      213: -3325636556127677972
+    second: loading_spinner_berry_23
+  - first:
+      213: -6078305781370708594
+    second: loading_spinner_berry_24
+  - first:
+      213: -7144612225304581191
+    second: loading_spinner_berry_25
+  - first:
+      213: 4229577338257099033
+    second: loading_spinner_berry_26
+  - first:
+      213: 134330365332609952
+    second: loading_spinner_berry_27
+  - first:
+      213: -5444817023399686582
+    second: loading_spinner_berry_28
+  - first:
+      213: -8374853255904430532
+    second: loading_spinner_berry_29
+  - first:
+      213: -4645232570763401710
+    second: loading_spinner_berry_30
+  - first:
+      213: -1371522838670655996
+    second: loading_spinner_berry_31
+  - first:
+      213: -3807912025252994597
+    second: loading_spinner_berry_32
+  - first:
+      213: -1882599017127414465
+    second: loading_spinner_berry_33
+  - first:
+      213: -2994092558032393672
+    second: loading_spinner_berry_34
+  - first:
+      213: -2089878389840345587
+    second: loading_spinner_berry_35
+  - first:
+      213: 269704292380834937
+    second: loading_spinner_berry_36
+  - first:
+      213: -2843468984806305044
+    second: loading_spinner_berry_37
+  - first:
+      213: 7407365515047477243
+    second: loading_spinner_berry_38
+  - first:
+      213: 4950966711996771436
+    second: loading_spinner_berry_39
+  - first:
+      213: -9164621137660421240
+    second: loading_spinner_berry_40
+  - first:
+      213: -1061000248741037504
+    second: loading_spinner_berry_41
+  - first:
+      213: 3701420034324853671
+    second: loading_spinner_berry_42
+  - first:
+      213: 76024970052910759
+    second: loading_spinner_berry_43
+  - first:
+      213: -3801915061624912449
+    second: loading_spinner_berry_44
+  - first:
+      213: -1965238921897785871
+    second: loading_spinner_berry_45
+  - first:
+      213: 4178465105720767780
+    second: loading_spinner_berry_46
+  - first:
+      213: -5304367534849406799
+    second: loading_spinner_berry_47
+  - first:
+      213: 7494261221710684691
+    second: loading_spinner_berry_48
+  - first:
+      213: 123233787180897526
+    second: loading_spinner_berry_49
+  - first:
+      213: 5021078697889150266
+    second: loading_spinner_berry_50
+  - first:
+      213: -3566436147077420727
+    second: loading_spinner_berry_51
+  - first:
+      213: 5200815808126883528
+    second: loading_spinner_berry_52
+  - first:
+      213: 259356425478647080
+    second: loading_spinner_berry_53
+  - first:
+      213: 1640083385837969849
+    second: loading_spinner_berry_54
+  - first:
+      213: 3354436936878928677
+    second: loading_spinner_berry_55
+  - first:
+      213: 6736317740478586233
+    second: loading_spinner_berry_56
+  - first:
+      213: 5920446579330407880
+    second: loading_spinner_berry_57
+  - first:
+      213: -4896970489148247628
+    second: loading_spinner_berry_58
+  - first:
+      213: -1184192204537570248
+    second: loading_spinner_berry_59
+  - first:
+      213: -6179932557882906460
+    second: loading_spinner_berry_60
+  - first:
+      213: -8097334265764884856
+    second: loading_spinner_berry_61
+  - first:
+      213: 9147540310562476505
+    second: loading_spinner_berry_62
+  - first:
+      213: 2578236753363619811
+    second: loading_spinner_berry_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loading_spinner_berry_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fd8d2e36d1c96c0800000000000000
+      internalID: -4135398042988126389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e615a84d2ef8aab0800000000000000
+      internalID: -4996464316121803033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_2
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3094bfc8bfe1f9090800000000000000
+      internalID: -8025661945200031485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_3
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7152722bcc32d580800000000000000
+      internalID: -8803907478401953409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_4
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36beffc45b25e100800000000000000
+      internalID: 136563006971491899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_5
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4bba0931e664f400800000000000000
+      internalID: 357023387979791179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_6
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5091704c26b47ee00800000000000000
+      internalID: 1073909923718830341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_7
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ce371d5648d13c0800000000000000
+      internalID: -4387204889148396511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_8
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02cd9cbf5753d110800000000000000
+      internalID: 1284466387428688397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_9
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44270d00a0abf0910800000000000000
+      internalID: 1805866527724958276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_10
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ef4202ef8a64aa0800000000000000
+      internalID: -6177064029477601642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_11
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9eb10942ac1b0450800000000000000
+      internalID: 6055965607264894618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_12
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8b12df04ff16bb0800000000000000
+      internalID: -4944390261286258492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_13
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea309d33c4bd72d0800000000000000
+      internalID: -3279266203011368209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_14
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bc1731d7d957250800000000000000
+      internalID: 5941828443907935101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_15
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e257eed8a4b855840800000000000000
+      internalID: 5212225296076272942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_16
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a260d2b7663598e0800000000000000
+      internalID: -1687382666370850138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_17
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e2c288044e815f0800000000000000
+      internalID: -785627169162514912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_18
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fe1fac3e0d62a50800000000000000
+      internalID: 6496109189309525895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_19
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02369bb7dd67d650800000000000000
+      internalID: 6257590980587172366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_20
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2fee3623df7a8e0800000000000000
+      internalID: -1682097542932794640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_21
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ac4979ec3c587c0800000000000000
+      internalID: -4069631396185585152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_22
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d408926f2dae3bab0800000000000000
+      internalID: -4993389370029801395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_23
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1d4f31c27f8d1d0800000000000000
+      internalID: -3325636556127677972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d1239981585aba0800000000000000
+      internalID: -6078305781370708594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_25
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbaecce80d39dc90800000000000000
+      internalID: -7144612225304581191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_26
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9194bdc0e2a72ba30800000000000000
+      internalID: 4229577338257099033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_27
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abd23c61cc3dd100800000000000000
+      internalID: 134330365332609952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_28
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4e034dd3cf1074b0800000000000000
+      internalID: -5444817023399686582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36facbe55b86cb80800000000000000
+      internalID: -8374853255904430532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_30
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216a290a691d88fb0800000000000000
+      internalID: -4645232570763401710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_31
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e33bfae3f57fce0800000000000000
+      internalID: -1371522838670655996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_32
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd16bde2034972bc0800000000000000
+      internalID: -3807912025252994597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_33
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f35fe991b2aafd5e0800000000000000
+      internalID: -1882599017127414465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_34
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83aa6dd8ea8d276d0800000000000000
+      internalID: -2994092558032393672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_35
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d060dc55da24ff2e0800000000000000
+      internalID: -2089878389840345587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_36
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97cf1cdff9e2eb300800000000000000
+      internalID: 269704292380834937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_37
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce297ce0608f988d0800000000000000
+      internalID: -2843468984806305044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_38
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff12e5a0bf3cc660800000000000000
+      internalID: 7407365515047477243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_39
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ce9534efd55b440800000000000000
+      internalID: 4950966711996771436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_40
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88bd6bca1a9b0d080800000000000000
+      internalID: -9164621137660421240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_41
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a703b25e19641f0800000000000000
+      internalID: -1061000248741037504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_42
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3727609e51e5330800000000000000
+      internalID: 3701420034324853671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_43
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae3016be481e0100800000000000000
+      internalID: 76024970052910759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_44
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5c3a51562ec3bc0800000000000000
+      internalID: -3801915061624912449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_45
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f5c281ec911ab4e0800000000000000
+      internalID: -1965238921897785871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_46
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425f9dc00e3ecf930800000000000000
+      internalID: 4178465105720767780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_47
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b8cf2fa4d91366b0800000000000000
+      internalID: -5304367534849406799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_48
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312ec06ffd6f00860800000000000000
+      internalID: 7494261221710684691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_49
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f45e3df970d5b100800000000000000
+      internalID: 123233787180897526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_50
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35b6f019747ea540800000000000000
+      internalID: 5021078697889150266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_51
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94966535839718ec0800000000000000
+      internalID: -3566436147077420727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_52
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c693a12c620d2840800000000000000
+      internalID: 5200815808126883528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_53
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82daeda7b4b699300800000000000000
+      internalID: 259356425478647080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_54
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b164ee562fb2c610800000000000000
+      internalID: 1640083385837969849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_55
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5233e1c1f9a5d8e20800000000000000
+      internalID: 3354436936878928677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_56
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d536f5b453c7d50800000000000000
+      internalID: 6736317740478586233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_57
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd5aa8cbc6a92250800000000000000
+      internalID: 5920446579330407880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_58
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b17fbe09477a0cb0800000000000000
+      internalID: -4896970489148247628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_59
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c50cec677e09fe0800000000000000
+      internalID: -1184192204537570248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_60
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8a48fc4187c3aa0800000000000000
+      internalID: -6179932557882906460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_61
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e4c75036d70af80800000000000000
+      internalID: -8097334265764884856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_62
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d194ab527792fe70800000000000000
+      internalID: 9147540310562476505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_berry_63
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef4817caacb7c320800000000000000
+      internalID: 2578236753363619811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loading_spinner_berry_0: -4135398042988126389
+      loading_spinner_berry_1: -4996464316121803033
+      loading_spinner_berry_10: -6177064029477601642
+      loading_spinner_berry_11: 6055965607264894618
+      loading_spinner_berry_12: -4944390261286258492
+      loading_spinner_berry_13: -3279266203011368209
+      loading_spinner_berry_14: 5941828443907935101
+      loading_spinner_berry_15: 5212225296076272942
+      loading_spinner_berry_16: -1687382666370850138
+      loading_spinner_berry_17: -785627169162514912
+      loading_spinner_berry_18: 6496109189309525895
+      loading_spinner_berry_19: 6257590980587172366
+      loading_spinner_berry_2: -8025661945200031485
+      loading_spinner_berry_20: -1682097542932794640
+      loading_spinner_berry_21: -4069631396185585152
+      loading_spinner_berry_22: -4993389370029801395
+      loading_spinner_berry_23: -3325636556127677972
+      loading_spinner_berry_24: -6078305781370708594
+      loading_spinner_berry_25: -7144612225304581191
+      loading_spinner_berry_26: 4229577338257099033
+      loading_spinner_berry_27: 134330365332609952
+      loading_spinner_berry_28: -5444817023399686582
+      loading_spinner_berry_29: -8374853255904430532
+      loading_spinner_berry_3: -8803907478401953409
+      loading_spinner_berry_30: -4645232570763401710
+      loading_spinner_berry_31: -1371522838670655996
+      loading_spinner_berry_32: -3807912025252994597
+      loading_spinner_berry_33: -1882599017127414465
+      loading_spinner_berry_34: -2994092558032393672
+      loading_spinner_berry_35: -2089878389840345587
+      loading_spinner_berry_36: 269704292380834937
+      loading_spinner_berry_37: -2843468984806305044
+      loading_spinner_berry_38: 7407365515047477243
+      loading_spinner_berry_39: 4950966711996771436
+      loading_spinner_berry_4: 136563006971491899
+      loading_spinner_berry_40: -9164621137660421240
+      loading_spinner_berry_41: -1061000248741037504
+      loading_spinner_berry_42: 3701420034324853671
+      loading_spinner_berry_43: 76024970052910759
+      loading_spinner_berry_44: -3801915061624912449
+      loading_spinner_berry_45: -1965238921897785871
+      loading_spinner_berry_46: 4178465105720767780
+      loading_spinner_berry_47: -5304367534849406799
+      loading_spinner_berry_48: 7494261221710684691
+      loading_spinner_berry_49: 123233787180897526
+      loading_spinner_berry_5: 357023387979791179
+      loading_spinner_berry_50: 5021078697889150266
+      loading_spinner_berry_51: -3566436147077420727
+      loading_spinner_berry_52: 5200815808126883528
+      loading_spinner_berry_53: 259356425478647080
+      loading_spinner_berry_54: 1640083385837969849
+      loading_spinner_berry_55: 3354436936878928677
+      loading_spinner_berry_56: 6736317740478586233
+      loading_spinner_berry_57: 5920446579330407880
+      loading_spinner_berry_58: -4896970489148247628
+      loading_spinner_berry_59: -1184192204537570248
+      loading_spinner_berry_6: 1073909923718830341
+      loading_spinner_berry_60: -6179932557882906460
+      loading_spinner_berry_61: -8097334265764884856
+      loading_spinner_berry_62: 9147540310562476505
+      loading_spinner_berry_63: 2578236753363619811
+      loading_spinner_berry_7: -4387204889148396511
+      loading_spinner_berry_8: 1284466387428688397
+      loading_spinner_berry_9: 1805866527724958276
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

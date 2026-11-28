@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 76e9e9d586bc1a74093c43668a2d5690
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2594263111570448528
+    second: loading_spinner_night_0
+  - first:
+      213: 6107607260319435909
+    second: loading_spinner_night_1
+  - first:
+      213: 5487867002370241740
+    second: loading_spinner_night_2
+  - first:
+      213: -7756769991317746409
+    second: loading_spinner_night_3
+  - first:
+      213: 2966356565878864413
+    second: loading_spinner_night_4
+  - first:
+      213: -3958288582094941649
+    second: loading_spinner_night_5
+  - first:
+      213: -8555721305110695520
+    second: loading_spinner_night_6
+  - first:
+      213: 3151395586411124226
+    second: loading_spinner_night_7
+  - first:
+      213: -6307702531590079096
+    second: loading_spinner_night_8
+  - first:
+      213: 1328071142017308104
+    second: loading_spinner_night_9
+  - first:
+      213: 6571373658442703104
+    second: loading_spinner_night_10
+  - first:
+      213: 201007216629043041
+    second: loading_spinner_night_11
+  - first:
+      213: 3231557362644306110
+    second: loading_spinner_night_12
+  - first:
+      213: -3845603001404444356
+    second: loading_spinner_night_13
+  - first:
+      213: -8273744081758774867
+    second: loading_spinner_night_14
+  - first:
+      213: -4379160728868842823
+    second: loading_spinner_night_15
+  - first:
+      213: -7673830544724856454
+    second: loading_spinner_night_16
+  - first:
+      213: -552468512991019366
+    second: loading_spinner_night_17
+  - first:
+      213: -4720812528883948257
+    second: loading_spinner_night_18
+  - first:
+      213: 7466361533100690486
+    second: loading_spinner_night_19
+  - first:
+      213: 2105557979410741587
+    second: loading_spinner_night_20
+  - first:
+      213: -5749209158457786071
+    second: loading_spinner_night_21
+  - first:
+      213: 4197959060917133050
+    second: loading_spinner_night_22
+  - first:
+      213: 8554942987038878372
+    second: loading_spinner_night_23
+  - first:
+      213: -3874787960179808427
+    second: loading_spinner_night_24
+  - first:
+      213: 710404545194576310
+    second: loading_spinner_night_25
+  - first:
+      213: 6055316064454825802
+    second: loading_spinner_night_26
+  - first:
+      213: -8593733003503120805
+    second: loading_spinner_night_27
+  - first:
+      213: 2565110024882228266
+    second: loading_spinner_night_28
+  - first:
+      213: 2889412486454689138
+    second: loading_spinner_night_29
+  - first:
+      213: 4394048649417869989
+    second: loading_spinner_night_30
+  - first:
+      213: -563333230856779577
+    second: loading_spinner_night_31
+  - first:
+      213: 8293633829929352294
+    second: loading_spinner_night_32
+  - first:
+      213: -4579581203866920034
+    second: loading_spinner_night_33
+  - first:
+      213: -894024079448403555
+    second: loading_spinner_night_34
+  - first:
+      213: 3577557728499091111
+    second: loading_spinner_night_35
+  - first:
+      213: -6346060103975491672
+    second: loading_spinner_night_36
+  - first:
+      213: 4416653963345220023
+    second: loading_spinner_night_37
+  - first:
+      213: -1832195904289551734
+    second: loading_spinner_night_38
+  - first:
+      213: -5427368096735994636
+    second: loading_spinner_night_39
+  - first:
+      213: 5579690926774132682
+    second: loading_spinner_night_40
+  - first:
+      213: 6497236138178127529
+    second: loading_spinner_night_41
+  - first:
+      213: 5967777711583603349
+    second: loading_spinner_night_42
+  - first:
+      213: 4470318333552741060
+    second: loading_spinner_night_43
+  - first:
+      213: -7248951719899523067
+    second: loading_spinner_night_44
+  - first:
+      213: -7206675827346425403
+    second: loading_spinner_night_45
+  - first:
+      213: 7824992163909848076
+    second: loading_spinner_night_46
+  - first:
+      213: 8180639740916823209
+    second: loading_spinner_night_47
+  - first:
+      213: -4816522755796117138
+    second: loading_spinner_night_48
+  - first:
+      213: 3301091030299802796
+    second: loading_spinner_night_49
+  - first:
+      213: 8933848804842797484
+    second: loading_spinner_night_50
+  - first:
+      213: 7054678102790149854
+    second: loading_spinner_night_51
+  - first:
+      213: 910570319139549691
+    second: loading_spinner_night_52
+  - first:
+      213: 3817249350690328637
+    second: loading_spinner_night_53
+  - first:
+      213: 7229934944158126900
+    second: loading_spinner_night_54
+  - first:
+      213: 639181150652459804
+    second: loading_spinner_night_55
+  - first:
+      213: 3808078983954053031
+    second: loading_spinner_night_56
+  - first:
+      213: 3344369574403497684
+    second: loading_spinner_night_57
+  - first:
+      213: 5767116843897885196
+    second: loading_spinner_night_58
+  - first:
+      213: -1521761872301541898
+    second: loading_spinner_night_59
+  - first:
+      213: -2182852770333721517
+    second: loading_spinner_night_60
+  - first:
+      213: 411630462299918293
+    second: loading_spinner_night_61
+  - first:
+      213: 9156200473105228292
+    second: loading_spinner_night_62
+  - first:
+      213: -2604096133696289590
+    second: loading_spinner_night_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loading_spinner_night_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0906e031e8ca00420800000000000000
+      internalID: 2594263111570448528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ccfea917492c450800000000000000
+      internalID: 6107607260319435909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_2
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4bdd276f1d82c40800000000000000
+      internalID: 5487867002370241740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_3
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d881f3aca6a5490800000000000000
+      internalID: -7756769991317746409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_4
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1a7b5a849d9a2920800000000000000
+      internalID: 2966356565878864413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_5
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f221fb9a1855119c0800000000000000
+      internalID: -3958288582094941649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_6
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1b2ab9dc8f34980800000000000000
+      internalID: -8555721305110695520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_7
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206d4cac6910cbb20800000000000000
+      internalID: 3151395586411124226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_8
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88dbdb797f98678a0800000000000000
+      internalID: -6307702531590079096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_9
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c59360daa14e6210800000000000000
+      internalID: 1328071142017308104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_10
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00126d59685323b50800000000000000
+      internalID: 6571373658442703104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_11
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fc670affe1ac200800000000000000
+      internalID: 201007216629043041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_12
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb846bfbc4cc8dc20800000000000000
+      internalID: 3231557362644306110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_13
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31bc12f17ca1aac0800000000000000
+      internalID: -3845603001404444356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_14
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da917440891cd2d80800000000000000
+      internalID: -8273744081758774867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_15
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b29e65d4881a33c0800000000000000
+      internalID: -4379160728868842823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_16
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a71f12bf6c3118590800000000000000
+      internalID: -7673830544724856454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_17
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ef49580dc3558f0800000000000000
+      internalID: -552468512991019366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_18
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15a8a4540e4c7eb0800000000000000
+      internalID: -4720812528883948257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_19
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c8b118148dd9760800000000000000
+      internalID: 7466361533100690486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_20
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35934c893d1783d10800000000000000
+      internalID: 2105557979410741587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_21
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92183b22bb4b630b0800000000000000
+      internalID: -5749209158457786071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_22
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe199f2685224a30800000000000000
+      internalID: 4197959060917133050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_23
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aaeb28125349b670800000000000000
+      internalID: 8554942987038878372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_24
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 557a58531ecf93ac0800000000000000
+      internalID: -3874787960179808427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_25
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b945238b2ddbd900800000000000000
+      internalID: 710404545194576310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_26
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47db80d0edc80450800000000000000
+      internalID: 6055316064454825802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_27
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e45a76d5decb880800000000000000
+      internalID: -8593733003503120805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_28
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c06e22af9199320800000000000000
+      internalID: 2565110024882228266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_29
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27db5b00951491820800000000000000
+      internalID: 2889412486454689138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_30
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa465a47fbcafc30800000000000000
+      internalID: 4394048649417869989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_31
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8cb944963ae28f0800000000000000
+      internalID: -563333230856779577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_32
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66cf91ad608e81370800000000000000
+      internalID: 8293633829929352294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_33
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bd473a82f0270c0800000000000000
+      internalID: -4579581203866920034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_34
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9115d326d9c793f0800000000000000
+      internalID: -894024079448403555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_35
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a644a2acc906a130800000000000000
+      internalID: 3577557728499091111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_36
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7234355f34ee7a0800000000000000
+      internalID: -6346060103975491672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_37
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b15305116b1b4d30800000000000000
+      internalID: 4416653963345220023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_38
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a45ed488bb296e0800000000000000
+      internalID: -1832195904289551734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_39
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc53c0b87d1ea4b0800000000000000
+      internalID: -5427368096735994636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_40
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf97ded55b0f6d40800000000000000
+      internalID: 5579690926774132682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_41
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a620f508d1da2a50800000000000000
+      internalID: 6497236138178127529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_42
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a2f65c53ec1d250800000000000000
+      internalID: 5967777711583603349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_43
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cac350f6d2c90e30800000000000000
+      internalID: 4470318333552741060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_44
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5089e6d31dc866b90800000000000000
+      internalID: -7248951719899523067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_45
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c93f93848ebcfb90800000000000000
+      internalID: -7206675827346425403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_46
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ccf0c1ae4f79c60800000000000000
+      internalID: 7824992163909848076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_47
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a47ac06088778170800000000000000
+      internalID: 8180639740916823209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_48
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69df289216482db0800000000000000
+      internalID: -4816522755796117138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_49
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac7f385dc4dfcd20800000000000000
+      internalID: 3301091030299802796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_50
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca9f3b987286bfb70800000000000000
+      internalID: 8933848804842797484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_51
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed698817b5047e160800000000000000
+      internalID: 7054678102790149854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_52
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1b35f71eef2ac00800000000000000
+      internalID: 910570319139549691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_53
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30dcfe4f0899f430800000000000000
+      internalID: 3817249350690328637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_54
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4339abf9683e55460800000000000000
+      internalID: 7229934944158126900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_55
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1be3c7bed3ded800800000000000000
+      internalID: 639181150652459804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_56
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a7363be8a309d430800000000000000
+      internalID: 3808078983954053031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_57
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ded1ff9866996e20800000000000000
+      internalID: 3344369574403497684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_58
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0294bac63ae80050800000000000000
+      internalID: 5767116843897885196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_59
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5bbb8c3ad91eae0800000000000000
+      internalID: -1521761872301541898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_60
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35cf74b78f2f4b1e0800000000000000
+      internalID: -2182852770333721517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_61
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfcd1c79b766b500800000000000000
+      internalID: 411630462299918293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_62
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40263b391db511f70800000000000000
+      internalID: 9156200473105228292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_night_63
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4801e0d546cdbd0800000000000000
+      internalID: -2604096133696289590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loading_spinner_night_0: 2594263111570448528
+      loading_spinner_night_1: 6107607260319435909
+      loading_spinner_night_10: 6571373658442703104
+      loading_spinner_night_11: 201007216629043041
+      loading_spinner_night_12: 3231557362644306110
+      loading_spinner_night_13: -3845603001404444356
+      loading_spinner_night_14: -8273744081758774867
+      loading_spinner_night_15: -4379160728868842823
+      loading_spinner_night_16: -7673830544724856454
+      loading_spinner_night_17: -552468512991019366
+      loading_spinner_night_18: -4720812528883948257
+      loading_spinner_night_19: 7466361533100690486
+      loading_spinner_night_2: 5487867002370241740
+      loading_spinner_night_20: 2105557979410741587
+      loading_spinner_night_21: -5749209158457786071
+      loading_spinner_night_22: 4197959060917133050
+      loading_spinner_night_23: 8554942987038878372
+      loading_spinner_night_24: -3874787960179808427
+      loading_spinner_night_25: 710404545194576310
+      loading_spinner_night_26: 6055316064454825802
+      loading_spinner_night_27: -8593733003503120805
+      loading_spinner_night_28: 2565110024882228266
+      loading_spinner_night_29: 2889412486454689138
+      loading_spinner_night_3: -7756769991317746409
+      loading_spinner_night_30: 4394048649417869989
+      loading_spinner_night_31: -563333230856779577
+      loading_spinner_night_32: 8293633829929352294
+      loading_spinner_night_33: -4579581203866920034
+      loading_spinner_night_34: -894024079448403555
+      loading_spinner_night_35: 3577557728499091111
+      loading_spinner_night_36: -6346060103975491672
+      loading_spinner_night_37: 4416653963345220023
+      loading_spinner_night_38: -1832195904289551734
+      loading_spinner_night_39: -5427368096735994636
+      loading_spinner_night_4: 2966356565878864413
+      loading_spinner_night_40: 5579690926774132682
+      loading_spinner_night_41: 6497236138178127529
+      loading_spinner_night_42: 5967777711583603349
+      loading_spinner_night_43: 4470318333552741060
+      loading_spinner_night_44: -7248951719899523067
+      loading_spinner_night_45: -7206675827346425403
+      loading_spinner_night_46: 7824992163909848076
+      loading_spinner_night_47: 8180639740916823209
+      loading_spinner_night_48: -4816522755796117138
+      loading_spinner_night_49: 3301091030299802796
+      loading_spinner_night_5: -3958288582094941649
+      loading_spinner_night_50: 8933848804842797484
+      loading_spinner_night_51: 7054678102790149854
+      loading_spinner_night_52: 910570319139549691
+      loading_spinner_night_53: 3817249350690328637
+      loading_spinner_night_54: 7229934944158126900
+      loading_spinner_night_55: 639181150652459804
+      loading_spinner_night_56: 3808078983954053031
+      loading_spinner_night_57: 3344369574403497684
+      loading_spinner_night_58: 5767116843897885196
+      loading_spinner_night_59: -1521761872301541898
+      loading_spinner_night_6: -8555721305110695520
+      loading_spinner_night_60: -2182852770333721517
+      loading_spinner_night_61: 411630462299918293
+      loading_spinner_night_62: 9156200473105228292
+      loading_spinner_night_63: -2604096133696289590
+      loading_spinner_night_7: 3151395586411124226
+      loading_spinner_night_8: -6307702531590079096
+      loading_spinner_night_9: 1328071142017308104
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 5821b6ac667d1d64a842faee20d83498
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7639285960796723704
+    second: loading_spinner_slate_0
+  - first:
+      213: -7641338838005378074
+    second: loading_spinner_slate_1
+  - first:
+      213: 2613867796379706289
+    second: loading_spinner_slate_2
+  - first:
+      213: -349699728385002337
+    second: loading_spinner_slate_3
+  - first:
+      213: 5519643693292372285
+    second: loading_spinner_slate_4
+  - first:
+      213: 8266251494588338
+    second: loading_spinner_slate_5
+  - first:
+      213: 6422084713336826279
+    second: loading_spinner_slate_6
+  - first:
+      213: 736213689001761357
+    second: loading_spinner_slate_7
+  - first:
+      213: 5156354331822110641
+    second: loading_spinner_slate_8
+  - first:
+      213: 6582423335247582234
+    second: loading_spinner_slate_9
+  - first:
+      213: -6206312697089332338
+    second: loading_spinner_slate_10
+  - first:
+      213: -7689056167572430549
+    second: loading_spinner_slate_11
+  - first:
+      213: -1779462248434911547
+    second: loading_spinner_slate_12
+  - first:
+      213: 4096853842219027836
+    second: loading_spinner_slate_13
+  - first:
+      213: 7831487643451160953
+    second: loading_spinner_slate_14
+  - first:
+      213: 3435369440487577526
+    second: loading_spinner_slate_15
+  - first:
+      213: -137448352416878742
+    second: loading_spinner_slate_16
+  - first:
+      213: 1497626289330412531
+    second: loading_spinner_slate_17
+  - first:
+      213: -2114780733765000295
+    second: loading_spinner_slate_18
+  - first:
+      213: 7238205469791560682
+    second: loading_spinner_slate_19
+  - first:
+      213: 3579908927682834206
+    second: loading_spinner_slate_20
+  - first:
+      213: 6176874373329461618
+    second: loading_spinner_slate_21
+  - first:
+      213: 1278918413343659971
+    second: loading_spinner_slate_22
+  - first:
+      213: -5564437356438837378
+    second: loading_spinner_slate_23
+  - first:
+      213: -9039993333763459228
+    second: loading_spinner_slate_24
+  - first:
+      213: 5658601044407874376
+    second: loading_spinner_slate_25
+  - first:
+      213: 3488212654436406171
+    second: loading_spinner_slate_26
+  - first:
+      213: -6670794871773471584
+    second: loading_spinner_slate_27
+  - first:
+      213: 650992033215757435
+    second: loading_spinner_slate_28
+  - first:
+      213: -4298309262495942137
+    second: loading_spinner_slate_29
+  - first:
+      213: -4773286304257900943
+    second: loading_spinner_slate_30
+  - first:
+      213: 2198204974685580920
+    second: loading_spinner_slate_31
+  - first:
+      213: -4373819112653740213
+    second: loading_spinner_slate_32
+  - first:
+      213: -9197328749049765132
+    second: loading_spinner_slate_33
+  - first:
+      213: -5409135441302121905
+    second: loading_spinner_slate_34
+  - first:
+      213: 4803681299687908620
+    second: loading_spinner_slate_35
+  - first:
+      213: 3883366206162261223
+    second: loading_spinner_slate_36
+  - first:
+      213: -937326609243231785
+    second: loading_spinner_slate_37
+  - first:
+      213: 7049586159360670880
+    second: loading_spinner_slate_38
+  - first:
+      213: 5117669441997165395
+    second: loading_spinner_slate_39
+  - first:
+      213: -6955402926702029069
+    second: loading_spinner_slate_40
+  - first:
+      213: -2162294178517792625
+    second: loading_spinner_slate_41
+  - first:
+      213: 1363156093594886606
+    second: loading_spinner_slate_42
+  - first:
+      213: 6231400879474206256
+    second: loading_spinner_slate_43
+  - first:
+      213: 1875795198489241945
+    second: loading_spinner_slate_44
+  - first:
+      213: -3596041535285849120
+    second: loading_spinner_slate_45
+  - first:
+      213: -7130107854282784110
+    second: loading_spinner_slate_46
+  - first:
+      213: 5373342616133348353
+    second: loading_spinner_slate_47
+  - first:
+      213: 710221423966944187
+    second: loading_spinner_slate_48
+  - first:
+      213: 4659204386201356981
+    second: loading_spinner_slate_49
+  - first:
+      213: 471795372036985643
+    second: loading_spinner_slate_50
+  - first:
+      213: -6302416087475841709
+    second: loading_spinner_slate_51
+  - first:
+      213: -7000282428568944262
+    second: loading_spinner_slate_52
+  - first:
+      213: 8003752136856855863
+    second: loading_spinner_slate_53
+  - first:
+      213: 8014521201075240735
+    second: loading_spinner_slate_54
+  - first:
+      213: 3786038589082354437
+    second: loading_spinner_slate_55
+  - first:
+      213: -1916014060308604015
+    second: loading_spinner_slate_56
+  - first:
+      213: -7998187439033736476
+    second: loading_spinner_slate_57
+  - first:
+      213: -7627257527148793094
+    second: loading_spinner_slate_58
+  - first:
+      213: 8492756155349150743
+    second: loading_spinner_slate_59
+  - first:
+      213: 718916586802278577
+    second: loading_spinner_slate_60
+  - first:
+      213: 4299577774130471082
+    second: loading_spinner_slate_61
+  - first:
+      213: 5102260614228421720
+    second: loading_spinner_slate_62
+  - first:
+      213: 10648382849256373
+    second: loading_spinner_slate_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loading_spinner_slate_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9daee4b12340a60800000000000000
+      internalID: 7639285960796723704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e31b48ffc284f590800000000000000
+      internalID: -7641338838005378074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_2
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3ab0579e2564420800000000000000
+      internalID: 2613867796379706289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_3
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94bf8723fd952bf0800000000000000
+      internalID: -349699728385002337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_4
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31ca69d1b6b99c40800000000000000
+      internalID: 5519643693292372285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_5
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bf75f7ac1e5d1000800000000000000
+      internalID: 8266251494588338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_6
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a968e76504df1950800000000000000
+      internalID: 6422084713336826279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_7
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4adab3137e873a00800000000000000
+      internalID: 736213689001761357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_8
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7bd4cf1fc0f8740800000000000000
+      internalID: 5156354331822110641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_9
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a149ca2f527795b50800000000000000
+      internalID: 6582423335247582234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_10
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b6ef40c7fbed9a0800000000000000
+      internalID: -6206312697089332338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_11
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21a1d9672cfa4590800000000000000
+      internalID: -7689056167572430549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_12
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6b1d653841e47e0800000000000000
+      internalID: -1779462248434911547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_13
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7dc82a0dd2fad830800000000000000
+      internalID: 4096853842219027836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_14
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97974cac4880fac60800000000000000
+      internalID: 7831487643451160953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_15
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b79e740e42ecaf20800000000000000
+      internalID: 3435369440487577526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_16
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6faa33a37fa71ef0800000000000000
+      internalID: -137448352416878742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_17
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb53d5ec23a8c410800000000000000
+      internalID: 1497626289330412531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_18
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993e812902ac6a2e0800000000000000
+      internalID: -2114780733765000295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_19
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3273e6685437460800000000000000
+      internalID: 7238205469791560682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_20
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1fe8cad3346ea130800000000000000
+      internalID: 3579908927682834206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_21
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271248c148aa8b550800000000000000
+      internalID: 6176874373329461618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_22
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c71e0c5581afb110800000000000000
+      internalID: 1278918413343659971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_23
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77ac8ab4b527c2b0800000000000000
+      internalID: -5564437356438837378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467312975fd7b8280800000000000000
+      internalID: -9039993333763459228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_25
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843f5995ba3678e40800000000000000
+      internalID: 5658601044407874376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_26
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9354b88dee986030800000000000000
+      internalID: 3488212654436406171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_27
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0acd17258639c63a0800000000000000
+      internalID: -6670794871773471584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_28
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c3f6b1ec9c80900800000000000000
+      internalID: 650992033215757435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a782acf765954c0800000000000000
+      internalID: -4298309262495942137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_30
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e787f6561e1cdb0800000000000000
+      internalID: -4773286304257900943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_31
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e61a327c7918e10800000000000000
+      internalID: 2198204974685580920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_32
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47a576c0b21d43c0800000000000000
+      internalID: -4373819112653740213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_33
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2a6667b368c5080800000000000000
+      internalID: -9197328749049765132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_34
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42163799f3eee4b0800000000000000
+      internalID: -5409135441302121905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_35
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c05a51ae0ba1aa240800000000000000
+      internalID: 4803681299687908620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_36
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4de035dfc74e530800000000000000
+      internalID: 3883366206162261223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_37
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d929814a62fdf2f0800000000000000
+      internalID: -937326609243231785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_38
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0acf33af24925d160800000000000000
+      internalID: 7049586159360670880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_39
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353dc103e3d950740800000000000000
+      internalID: 5117669441997165395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_40
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f69634b3e1797f90800000000000000
+      internalID: -6955402926702029069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_41
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f884d85a6ecfdf1e0800000000000000
+      internalID: -2162294178517792625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_42
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1e12cae37eae210800000000000000
+      internalID: 1363156093594886606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_43
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 036ed12a5126a7650800000000000000
+      internalID: 6231400879474206256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_44
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 959a55d6bc9280a10800000000000000
+      internalID: 1875795198489241945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_45
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e39cbbb64b481ec0800000000000000
+      internalID: -3596041535285849120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_46
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2928047fea4cc0d90800000000000000
+      internalID: -7130107854282784110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_47
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ca813e3a2f19a40800000000000000
+      internalID: 5373342616133348353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_48
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbbfb674f963bd900800000000000000
+      internalID: 710221423966944187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_49
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba497724b1d8a040800000000000000
+      internalID: 4659204386201356981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_50
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2310f424672c8600800000000000000
+      internalID: 471795372036985643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_51
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3559b47c5f15988a0800000000000000
+      internalID: -6302416087475841709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_52
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a714db568300ade90800000000000000
+      internalID: -7000282428568944262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_53
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73560aba92a031f60800000000000000
+      internalID: 8003752136856855863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_54
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f3de2d19c493f60800000000000000
+      internalID: 8014521201075240735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_55
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503cc289906ba8430800000000000000
+      internalID: 3786038589082354437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_56
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19bd6a61d53f865e0800000000000000
+      internalID: -1916014060308604015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_57
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2276186eab00190800000000000000
+      internalID: -7998187439033736476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_58
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af23fd3a0b9862690800000000000000
+      internalID: -7627257527148793094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_59
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c299b0ab45cd570800000000000000
+      internalID: 8492756155349150743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_60
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b07c73a3da1af900800000000000000
+      internalID: 718916586802278577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_61
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa02637943b2bab30800000000000000
+      internalID: 4299577774130471082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_62
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c2d86eefedec640800000000000000
+      internalID: 5102260614228421720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_slate_63
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb8925d5a4d52000800000000000000
+      internalID: 10648382849256373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loading_spinner_slate_0: 7639285960796723704
+      loading_spinner_slate_1: -7641338838005378074
+      loading_spinner_slate_10: -6206312697089332338
+      loading_spinner_slate_11: -7689056167572430549
+      loading_spinner_slate_12: -1779462248434911547
+      loading_spinner_slate_13: 4096853842219027836
+      loading_spinner_slate_14: 7831487643451160953
+      loading_spinner_slate_15: 3435369440487577526
+      loading_spinner_slate_16: -137448352416878742
+      loading_spinner_slate_17: 1497626289330412531
+      loading_spinner_slate_18: -2114780733765000295
+      loading_spinner_slate_19: 7238205469791560682
+      loading_spinner_slate_2: 2613867796379706289
+      loading_spinner_slate_20: 3579908927682834206
+      loading_spinner_slate_21: 6176874373329461618
+      loading_spinner_slate_22: 1278918413343659971
+      loading_spinner_slate_23: -5564437356438837378
+      loading_spinner_slate_24: -9039993333763459228
+      loading_spinner_slate_25: 5658601044407874376
+      loading_spinner_slate_26: 3488212654436406171
+      loading_spinner_slate_27: -6670794871773471584
+      loading_spinner_slate_28: 650992033215757435
+      loading_spinner_slate_29: -4298309262495942137
+      loading_spinner_slate_3: -349699728385002337
+      loading_spinner_slate_30: -4773286304257900943
+      loading_spinner_slate_31: 2198204974685580920
+      loading_spinner_slate_32: -4373819112653740213
+      loading_spinner_slate_33: -9197328749049765132
+      loading_spinner_slate_34: -5409135441302121905
+      loading_spinner_slate_35: 4803681299687908620
+      loading_spinner_slate_36: 3883366206162261223
+      loading_spinner_slate_37: -937326609243231785
+      loading_spinner_slate_38: 7049586159360670880
+      loading_spinner_slate_39: 5117669441997165395
+      loading_spinner_slate_4: 5519643693292372285
+      loading_spinner_slate_40: -6955402926702029069
+      loading_spinner_slate_41: -2162294178517792625
+      loading_spinner_slate_42: 1363156093594886606
+      loading_spinner_slate_43: 6231400879474206256
+      loading_spinner_slate_44: 1875795198489241945
+      loading_spinner_slate_45: -3596041535285849120
+      loading_spinner_slate_46: -7130107854282784110
+      loading_spinner_slate_47: 5373342616133348353
+      loading_spinner_slate_48: 710221423966944187
+      loading_spinner_slate_49: 4659204386201356981
+      loading_spinner_slate_5: 8266251494588338
+      loading_spinner_slate_50: 471795372036985643
+      loading_spinner_slate_51: -6302416087475841709
+      loading_spinner_slate_52: -7000282428568944262
+      loading_spinner_slate_53: 8003752136856855863
+      loading_spinner_slate_54: 8014521201075240735
+      loading_spinner_slate_55: 3786038589082354437
+      loading_spinner_slate_56: -1916014060308604015
+      loading_spinner_slate_57: -7998187439033736476
+      loading_spinner_slate_58: -7627257527148793094
+      loading_spinner_slate_59: 8492756155349150743
+      loading_spinner_slate_6: 6422084713336826279
+      loading_spinner_slate_60: 718916586802278577
+      loading_spinner_slate_61: 4299577774130471082
+      loading_spinner_slate_62: 5102260614228421720
+      loading_spinner_slate_63: 10648382849256373
+      loading_spinner_slate_7: 736213689001761357
+      loading_spinner_slate_8: 5156354331822110641
+      loading_spinner_slate_9: 6582423335247582234
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

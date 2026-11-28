@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: 4cbf349c72b5d3a4fb07c5aac05ab316
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2268355813477840588
+    second: loading_spinner_cream_0
+  - first:
+      213: -4961362394092915703
+    second: loading_spinner_cream_1
+  - first:
+      213: -1647743903985545151
+    second: loading_spinner_cream_2
+  - first:
+      213: 1966927402284818391
+    second: loading_spinner_cream_3
+  - first:
+      213: -5658280094171174757
+    second: loading_spinner_cream_4
+  - first:
+      213: 512610942568185837
+    second: loading_spinner_cream_5
+  - first:
+      213: 3814284286792749406
+    second: loading_spinner_cream_6
+  - first:
+      213: -3694201231963908227
+    second: loading_spinner_cream_7
+  - first:
+      213: 8045755034198733450
+    second: loading_spinner_cream_8
+  - first:
+      213: 4664849839221401610
+    second: loading_spinner_cream_9
+  - first:
+      213: 1944033134585370776
+    second: loading_spinner_cream_10
+  - first:
+      213: 5223394217064297729
+    second: loading_spinner_cream_11
+  - first:
+      213: -3704211370357162122
+    second: loading_spinner_cream_12
+  - first:
+      213: 7879747151954693073
+    second: loading_spinner_cream_13
+  - first:
+      213: 480753247894685499
+    second: loading_spinner_cream_14
+  - first:
+      213: 8694835880931249437
+    second: loading_spinner_cream_15
+  - first:
+      213: 3481597706077109047
+    second: loading_spinner_cream_16
+  - first:
+      213: -2277597975808147492
+    second: loading_spinner_cream_17
+  - first:
+      213: -939540833603090443
+    second: loading_spinner_cream_18
+  - first:
+      213: -5445459946314005782
+    second: loading_spinner_cream_19
+  - first:
+      213: -7025642959688066357
+    second: loading_spinner_cream_20
+  - first:
+      213: 6224054245550465374
+    second: loading_spinner_cream_21
+  - first:
+      213: -6387758003784840225
+    second: loading_spinner_cream_22
+  - first:
+      213: -3350315404385198254
+    second: loading_spinner_cream_23
+  - first:
+      213: 1731913677542169719
+    second: loading_spinner_cream_24
+  - first:
+      213: -8000751847819718330
+    second: loading_spinner_cream_25
+  - first:
+      213: 6408273864233221872
+    second: loading_spinner_cream_26
+  - first:
+      213: -6646558528606482336
+    second: loading_spinner_cream_27
+  - first:
+      213: -3831659541359929388
+    second: loading_spinner_cream_28
+  - first:
+      213: 5420733809568813426
+    second: loading_spinner_cream_29
+  - first:
+      213: -6372454655916435616
+    second: loading_spinner_cream_30
+  - first:
+      213: 5134041412596211149
+    second: loading_spinner_cream_31
+  - first:
+      213: 5972607886354978661
+    second: loading_spinner_cream_32
+  - first:
+      213: 581961849155249691
+    second: loading_spinner_cream_33
+  - first:
+      213: -3017949239263587942
+    second: loading_spinner_cream_34
+  - first:
+      213: 6393319936701358028
+    second: loading_spinner_cream_35
+  - first:
+      213: -4817706645073242915
+    second: loading_spinner_cream_36
+  - first:
+      213: 8207072763916312026
+    second: loading_spinner_cream_37
+  - first:
+      213: -6163347288718660795
+    second: loading_spinner_cream_38
+  - first:
+      213: -3264703324482565700
+    second: loading_spinner_cream_39
+  - first:
+      213: -3208730182674041624
+    second: loading_spinner_cream_40
+  - first:
+      213: -4556988349369034640
+    second: loading_spinner_cream_41
+  - first:
+      213: -1099635191361481870
+    second: loading_spinner_cream_42
+  - first:
+      213: -1754279028718530605
+    second: loading_spinner_cream_43
+  - first:
+      213: 4870863890366668818
+    second: loading_spinner_cream_44
+  - first:
+      213: 8741870730094740204
+    second: loading_spinner_cream_45
+  - first:
+      213: -958016990398568339
+    second: loading_spinner_cream_46
+  - first:
+      213: 5007462938548713857
+    second: loading_spinner_cream_47
+  - first:
+      213: -8046377190184817209
+    second: loading_spinner_cream_48
+  - first:
+      213: -5810343470200761399
+    second: loading_spinner_cream_49
+  - first:
+      213: -5233467888270464633
+    second: loading_spinner_cream_50
+  - first:
+      213: 692894173701229024
+    second: loading_spinner_cream_51
+  - first:
+      213: 7756148761263699951
+    second: loading_spinner_cream_52
+  - first:
+      213: -5679464775436468005
+    second: loading_spinner_cream_53
+  - first:
+      213: -854234320868549304
+    second: loading_spinner_cream_54
+  - first:
+      213: 8403160771609575537
+    second: loading_spinner_cream_55
+  - first:
+      213: 4372269899298099125
+    second: loading_spinner_cream_56
+  - first:
+      213: -7552700264518607680
+    second: loading_spinner_cream_57
+  - first:
+      213: 3060660993522200410
+    second: loading_spinner_cream_58
+  - first:
+      213: 531261177671118603
+    second: loading_spinner_cream_59
+  - first:
+      213: -6311230100127017807
+    second: loading_spinner_cream_60
+  - first:
+      213: 4548391859170278078
+    second: loading_spinner_cream_61
+  - first:
+      213: -5670105918828125120
+    second: loading_spinner_cream_62
+  - first:
+      213: -5733467078831393746
+    second: loading_spinner_cream_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loading_spinner_cream_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6f9861891da7f10800000000000000
+      internalID: 2268355813477840588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9043c126033b52bb0800000000000000
+      internalID: -4961362394092915703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_2
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140502246a90229e0800000000000000
+      internalID: -1647743903985545151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_3
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df1b281d0eeb4b10800000000000000
+      internalID: 1966927402284818391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_4
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b986343bb30c971b0800000000000000
+      internalID: -5658280094171174757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_5
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def31c3bfe82d1700800000000000000
+      internalID: 512610942568185837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_6
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51d2a2995f0fe430800000000000000
+      internalID: 3814284286792749406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_7
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d771bff5d8f8bbcc0800000000000000
+      internalID: -3694201231963908227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_8
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82f93b439348af60800000000000000
+      internalID: 8045755034198733450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_9
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08645d9630ecb040800000000000000
+      internalID: 4664849839221401610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_10
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898dc8206d79afa10800000000000000
+      internalID: 1944033134585370776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_11
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10572fd9d593d7840800000000000000
+      internalID: 5223394217064297729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_12
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67ff5e8626ff79cc0800000000000000
+      internalID: -3704211370357162122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_13
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbc728394c7a5d60800000000000000
+      internalID: 7879747151954693073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_14
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37c065288afba600800000000000000
+      internalID: 480753247894685499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_15
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d4a3f9a234aa870800000000000000
+      internalID: 8694835880931249437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_16
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b7a89daae115030800000000000000
+      internalID: 3481597706077109047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_17
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf7ece45b85460e0800000000000000
+      internalID: -2277597975808147492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_18
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f70d19f69416f2f0800000000000000
+      internalID: -939540833603090443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_19
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae20655b707dd64b0800000000000000
+      internalID: -5445459946314005782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_20
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca911d93f6ef7e90800000000000000
+      internalID: -7025642959688066357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_21
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e512cc02c58406650800000000000000
+      internalID: 6224054245550465374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_22
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 38
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdb0f3970ff1a57a0800000000000000
+      internalID: -6387758003784840225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_23
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 35
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25fd914f3e94181d0800000000000000
+      internalID: -3350315404385198254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c9a8b405ef80810800000000000000
+      internalID: 1731913677542169719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_25
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641d7ae859e97f090800000000000000
+      internalID: -8000751847819718330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_26
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe7a058023cee850800000000000000
+      internalID: 6408273864233221872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_27
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0605193bb3ea2c3a0800000000000000
+      internalID: -6646558528606482336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_28
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d75109b2f533dac0800000000000000
+      internalID: -3831659541359929388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2719c45fda05a3b40800000000000000
+      internalID: 5420733809568813426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_30
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06711dec04e7097a0800000000000000
+      internalID: -6372454655916435616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_31
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd11f3a677cf3740800000000000000
+      internalID: 5134041412596211149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_32
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56792e87a37f2e250800000000000000
+      internalID: 5972607886354978661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_33
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b166abbe73b831800800000000000000
+      internalID: 581961849155249691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_34
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a91988b18271e16d0800000000000000
+      internalID: -3017949239263587942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_35
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfd182fb92a9b850800000000000000
+      internalID: 6393319936701358028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_36
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4de54e451142db0800000000000000
+      internalID: -4817706645073242915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_37
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: addd303223165e170800000000000000
+      internalID: 8207072763916312026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_38
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54bae84bb44677aa0800000000000000
+      internalID: -6163347288718660795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_39
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 23
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb90e2f9f9171b2d0800000000000000
+      internalID: -3264703324482565700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_40
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e4b3a146ec4873d0800000000000000
+      internalID: -3208730182674041624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_41
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078d34e7d3352c0c0800000000000000
+      internalID: -4556988349369034640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_42
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273516c9e9f4db0f0800000000000000
+      internalID: -1099635191361481870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_43
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df8058948c87a7e0800000000000000
+      internalID: -1754279028718530605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_44
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210259eb6e8c89340800000000000000
+      internalID: 4870863890366668818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_45
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce28ea3dc1d515970800000000000000
+      internalID: 8741870730094740204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_46
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d68218e7f9074b2f0800000000000000
+      internalID: -958016990398568339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_47
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189312e03051e7540800000000000000
+      internalID: 5007462938548713857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_48
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd6a3ab396855090800000000000000
+      internalID: -8046377190184817209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_49
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c35cabf5638d5fa0800000000000000
+      internalID: -5810343470200761399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_50
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789a9380facfe57b0800000000000000
+      internalID: -5233467888270464633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_51
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e946627497ad9900800000000000000
+      internalID: 692894173701229024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_52
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7753c543063ab60800000000000000
+      internalID: 7756148761263699951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_53
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd004c9b0ec7e21b0800000000000000
+      internalID: -5679464775436468005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_54
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ddead39662524f0800000000000000
+      internalID: -854234320868549304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_55
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170494e23360e9470800000000000000
+      internalID: 8403160771609575537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_56
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bfcbc1ee4c6dac30800000000000000
+      internalID: 4372269899298099125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_57
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc9e56102b6f2790800000000000000
+      internalID: -7552700264518607680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_58
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5fe8c025f6a97a20800000000000000
+      internalID: 3060660993522200410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_59
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fea02f93b6f5700800000000000000
+      internalID: 531261177671118603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_60
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b41d2a89a10a68a0800000000000000
+      internalID: -6311230100127017807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_61
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eba7f192c422f1f30800000000000000
+      internalID: 4548391859170278078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_62
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 8
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 044e86555bcbf41b0800000000000000
+      internalID: -5670105918828125120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_cream_63
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 11
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e24bbdaa112ae60b0800000000000000
+      internalID: -5733467078831393746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loading_spinner_cream_0: 2268355813477840588
+      loading_spinner_cream_1: -4961362394092915703
+      loading_spinner_cream_10: 1944033134585370776
+      loading_spinner_cream_11: 5223394217064297729
+      loading_spinner_cream_12: -3704211370357162122
+      loading_spinner_cream_13: 7879747151954693073
+      loading_spinner_cream_14: 480753247894685499
+      loading_spinner_cream_15: 8694835880931249437
+      loading_spinner_cream_16: 3481597706077109047
+      loading_spinner_cream_17: -2277597975808147492
+      loading_spinner_cream_18: -939540833603090443
+      loading_spinner_cream_19: -5445459946314005782
+      loading_spinner_cream_2: -1647743903985545151
+      loading_spinner_cream_20: -7025642959688066357
+      loading_spinner_cream_21: 6224054245550465374
+      loading_spinner_cream_22: -6387758003784840225
+      loading_spinner_cream_23: -3350315404385198254
+      loading_spinner_cream_24: 1731913677542169719
+      loading_spinner_cream_25: -8000751847819718330
+      loading_spinner_cream_26: 6408273864233221872
+      loading_spinner_cream_27: -6646558528606482336
+      loading_spinner_cream_28: -3831659541359929388
+      loading_spinner_cream_29: 5420733809568813426
+      loading_spinner_cream_3: 1966927402284818391
+      loading_spinner_cream_30: -6372454655916435616
+      loading_spinner_cream_31: 5134041412596211149
+      loading_spinner_cream_32: 5972607886354978661
+      loading_spinner_cream_33: 581961849155249691
+      loading_spinner_cream_34: -3017949239263587942
+      loading_spinner_cream_35: 6393319936701358028
+      loading_spinner_cream_36: -4817706645073242915
+      loading_spinner_cream_37: 8207072763916312026
+      loading_spinner_cream_38: -6163347288718660795
+      loading_spinner_cream_39: -3264703324482565700
+      loading_spinner_cream_4: -5658280094171174757
+      loading_spinner_cream_40: -3208730182674041624
+      loading_spinner_cream_41: -4556988349369034640
+      loading_spinner_cream_42: -1099635191361481870
+      loading_spinner_cream_43: -1754279028718530605
+      loading_spinner_cream_44: 4870863890366668818
+      loading_spinner_cream_45: 8741870730094740204
+      loading_spinner_cream_46: -958016990398568339
+      loading_spinner_cream_47: 5007462938548713857
+      loading_spinner_cream_48: -8046377190184817209
+      loading_spinner_cream_49: -5810343470200761399
+      loading_spinner_cream_5: 512610942568185837
+      loading_spinner_cream_50: -5233467888270464633
+      loading_spinner_cream_51: 692894173701229024
+      loading_spinner_cream_52: 7756148761263699951
+      loading_spinner_cream_53: -5679464775436468005
+      loading_spinner_cream_54: -854234320868549304
+      loading_spinner_cream_55: 8403160771609575537
+      loading_spinner_cream_56: 4372269899298099125
+      loading_spinner_cream_57: -7552700264518607680
+      loading_spinner_cream_58: 3060660993522200410
+      loading_spinner_cream_59: 531261177671118603
+      loading_spinner_cream_6: 3814284286792749406
+      loading_spinner_cream_60: -6311230100127017807
+      loading_spinner_cream_61: 4548391859170278078
+      loading_spinner_cream_62: -5670105918828125120
+      loading_spinner_cream_63: -5733467078831393746
+      loading_spinner_cream_7: -3694201231963908227
+      loading_spinner_cream_8: 8045755034198733450
+      loading_spinner_cream_9: 4664849839221401610
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

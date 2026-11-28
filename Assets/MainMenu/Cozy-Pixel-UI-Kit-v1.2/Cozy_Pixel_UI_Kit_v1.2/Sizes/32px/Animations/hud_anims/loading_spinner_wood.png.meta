@@ -1,0 +1,1781 @@
+fileFormatVersion: 2
+guid: b4f80ebda8bde2240a5556d866bf459f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9162654379588062354
+    second: loading_spinner_wood_0
+  - first:
+      213: 7058856967181311333
+    second: loading_spinner_wood_1
+  - first:
+      213: 3381201443780641083
+    second: loading_spinner_wood_2
+  - first:
+      213: -5445414776220146545
+    second: loading_spinner_wood_3
+  - first:
+      213: 5963710223484183200
+    second: loading_spinner_wood_4
+  - first:
+      213: 2029427138958867984
+    second: loading_spinner_wood_5
+  - first:
+      213: -8097088396345832678
+    second: loading_spinner_wood_6
+  - first:
+      213: -3169182334249461296
+    second: loading_spinner_wood_7
+  - first:
+      213: -4474174424084295311
+    second: loading_spinner_wood_8
+  - first:
+      213: 2870526133658382592
+    second: loading_spinner_wood_9
+  - first:
+      213: 3461143292842219449
+    second: loading_spinner_wood_10
+  - first:
+      213: -7247892512704768150
+    second: loading_spinner_wood_11
+  - first:
+      213: -826053449120608983
+    second: loading_spinner_wood_12
+  - first:
+      213: -5222013783454431775
+    second: loading_spinner_wood_13
+  - first:
+      213: -8592339703589910753
+    second: loading_spinner_wood_14
+  - first:
+      213: 7218820232070144340
+    second: loading_spinner_wood_15
+  - first:
+      213: 5071315533700279668
+    second: loading_spinner_wood_16
+  - first:
+      213: -3605017512785272234
+    second: loading_spinner_wood_17
+  - first:
+      213: 481792853923934700
+    second: loading_spinner_wood_18
+  - first:
+      213: -122707200670292485
+    second: loading_spinner_wood_19
+  - first:
+      213: -7865753201699255999
+    second: loading_spinner_wood_20
+  - first:
+      213: 6105636514132799548
+    second: loading_spinner_wood_21
+  - first:
+      213: -7036951680028360170
+    second: loading_spinner_wood_22
+  - first:
+      213: -8235692830159574794
+    second: loading_spinner_wood_23
+  - first:
+      213: -4504177836448936549
+    second: loading_spinner_wood_24
+  - first:
+      213: 2497248509046710375
+    second: loading_spinner_wood_25
+  - first:
+      213: 3618623003366663545
+    second: loading_spinner_wood_26
+  - first:
+      213: 8170121551852765439
+    second: loading_spinner_wood_27
+  - first:
+      213: 3319514791401105895
+    second: loading_spinner_wood_28
+  - first:
+      213: -3965328174671022082
+    second: loading_spinner_wood_29
+  - first:
+      213: -5621049495449928705
+    second: loading_spinner_wood_30
+  - first:
+      213: 2481165876579899792
+    second: loading_spinner_wood_31
+  - first:
+      213: -8464351773204879922
+    second: loading_spinner_wood_32
+  - first:
+      213: -3601238597728343894
+    second: loading_spinner_wood_33
+  - first:
+      213: 51899163762608484
+    second: loading_spinner_wood_34
+  - first:
+      213: -1979231392341557594
+    second: loading_spinner_wood_35
+  - first:
+      213: 9199529085030171956
+    second: loading_spinner_wood_36
+  - first:
+      213: -955056767790400202
+    second: loading_spinner_wood_37
+  - first:
+      213: 3648788137197523362
+    second: loading_spinner_wood_38
+  - first:
+      213: -7022545613475816498
+    second: loading_spinner_wood_39
+  - first:
+      213: 5716869515758899932
+    second: loading_spinner_wood_40
+  - first:
+      213: 7557233189164016109
+    second: loading_spinner_wood_41
+  - first:
+      213: -4586334727930717691
+    second: loading_spinner_wood_42
+  - first:
+      213: 769019160598702675
+    second: loading_spinner_wood_43
+  - first:
+      213: -8459542304488340947
+    second: loading_spinner_wood_44
+  - first:
+      213: -3501519811585028513
+    second: loading_spinner_wood_45
+  - first:
+      213: 2530693120853348779
+    second: loading_spinner_wood_46
+  - first:
+      213: -4861877766132529940
+    second: loading_spinner_wood_47
+  - first:
+      213: -3883001515296497794
+    second: loading_spinner_wood_48
+  - first:
+      213: -423582043499661042
+    second: loading_spinner_wood_49
+  - first:
+      213: 7273598072765669001
+    second: loading_spinner_wood_50
+  - first:
+      213: 9223345403087889104
+    second: loading_spinner_wood_51
+  - first:
+      213: 7143814920910140651
+    second: loading_spinner_wood_52
+  - first:
+      213: 42420009917919330
+    second: loading_spinner_wood_53
+  - first:
+      213: -2651143684204743020
+    second: loading_spinner_wood_54
+  - first:
+      213: -7457319779766213422
+    second: loading_spinner_wood_55
+  - first:
+      213: 3710646761334484908
+    second: loading_spinner_wood_56
+  - first:
+      213: 2321601301073966621
+    second: loading_spinner_wood_57
+  - first:
+      213: -7383759679461394349
+    second: loading_spinner_wood_58
+  - first:
+      213: -62142661874984110
+    second: loading_spinner_wood_59
+  - first:
+      213: 6174784380373501127
+    second: loading_spinner_wood_60
+  - first:
+      213: 4089098974947957467
+    second: loading_spinner_wood_61
+  - first:
+      213: -2184783519667905300
+    second: loading_spinner_wood_62
+  - first:
+      213: 2979868938594838789
+    second: loading_spinner_wood_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loading_spinner_wood_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63f9f83366b7d080800000000000000
+      internalID: -9162654379588062354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d1221230916f160800000000000000
+      internalID: 7058856967181311333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_2
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31459a7cc07cee20800000000000000
+      internalID: 3381201443780641083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_3
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f842cb0bc100e64b0800000000000000
+      internalID: -5445414776220146545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_4
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a2e326e9da53c250800000000000000
+      internalID: 5963710223484183200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_5
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e3e230b39f92c10800000000000000
+      internalID: 2029427138958867984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_6
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b8ed4f00d51af80800000000000000
+      internalID: -8097088396345832678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_7
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d91e92457dc404d0800000000000000
+      internalID: -3169182334249461296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_8
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1715155011a88e1c0800000000000000
+      internalID: -4474174424084295311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_9
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001fe235f4826d720800000000000000
+      internalID: 2870526133658382592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_10
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b71696ac73780030800000000000000
+      internalID: 3461143292842219449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_11
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a67d40229205a6b90800000000000000
+      internalID: -7247892512704768150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_12
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d0eafb3c44984f0800000000000000
+      internalID: -826053449120608983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_13
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e54101a12ea787b0800000000000000
+      internalID: -5222013783454431775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_14
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17c9025090e1c880800000000000000
+      internalID: -8592339703589910753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_15
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451a1fd01c66e2460800000000000000
+      internalID: 7218820232070144340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_16
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d2022eb9ee06640800000000000000
+      internalID: 5071315533700279668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_17
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6522f5d1ca768fdc0800000000000000
+      internalID: -3605017512785272234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_18
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce135794c0cafa600800000000000000
+      internalID: 481792853923934700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_19
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf52aac737e0c4ef0800000000000000
+      internalID: -122707200670292485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_20
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14903d9332b37d290800000000000000
+      internalID: -7865753201699255999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_21
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c303a808f049bb450800000000000000
+      internalID: 6105636514132799548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_22
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612425afab9b75e90800000000000000
+      internalID: -7036951680028360170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_23
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f86b1b6101f4bd80800000000000000
+      internalID: -8235692830159574794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_24
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d06453f12fd71c0800000000000000
+      internalID: -4504177836448936549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_25
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7606a99b94208a220800000000000000
+      internalID: 2497248509046710375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_26
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9752ab3037ee73230800000000000000
+      internalID: 3618623003366663545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_27
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff082f5a34a126170800000000000000
+      internalID: 8170121551852765439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_28
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e92e108d19411e20800000000000000
+      internalID: 3319514791401105895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_29
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef7b2eac80358f8c0800000000000000
+      internalID: -3965328174671022082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_30
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffb71d6f3450ef1b0800000000000000
+      internalID: -5621049495449928705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_31
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0999d5e083fde6220800000000000000
+      internalID: 2481165876579899792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_32
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5ec2888e4988a80800000000000000
+      internalID: -8464351773204879922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_33
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8e9f65394d50ec0800000000000000
+      internalID: -3601238597728343894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_34
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469c534b30268b000800000000000000
+      internalID: 51899163762608484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_35
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aefd2bf88b5884e0800000000000000
+      internalID: -1979231392341557594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_36
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 435091e26fa4baf70800000000000000
+      internalID: 9199529085030171956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_37
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63d35870ee4feb2f0800000000000000
+      internalID: -955056767790400202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_38
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1515a8a7913a230800000000000000
+      internalID: 3648788137197523362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_39
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbdbc9b8f7ea8e90800000000000000
+      internalID: -7022545613475816498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_40
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2911a0986665f40800000000000000
+      internalID: 5716869515758899932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_41
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de1e9ecab8fa0e860800000000000000
+      internalID: 7557233189164016109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_42
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ad6a84dd01a50c0800000000000000
+      internalID: -4586334727930717691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_43
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a64f42ada1caa00800000000000000
+      internalID: 769019160598702675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_44
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22459a381ba99a80800000000000000
+      internalID: -8459542304488340947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_45
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e4b70884a186fc0800000000000000
+      internalID: -3501519811585028513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_46
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba11df73cf3de1320800000000000000
+      internalID: 2530693120853348779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_47
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce40d485ee3278cb0800000000000000
+      internalID: -4861877766132529940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_48
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7fd272e1becc1ac0800000000000000
+      internalID: -3883001515296497794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_49
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09f7fb20622f1af0800000000000000
+      internalID: -423582043499661042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_50
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ed926f8e201f460800000000000000
+      internalID: 7273598072765669001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_51
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d229c7d6c7efff70800000000000000
+      internalID: 9223345403087889104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_52
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4fbfd22dde32360800000000000000
+      internalID: 7143814920910140651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_53
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260b68636c4b69000800000000000000
+      internalID: 42420009917919330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_54
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496b4769dde353bd0800000000000000
+      internalID: -2651143684204743020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_55
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d46a8ebb27428890800000000000000
+      internalID: -7457319779766213422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_56
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cafab40d19dde7330800000000000000
+      internalID: 3710646761334484908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_57
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16399c351cf73020800000000000000
+      internalID: 2321601301073966621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_58
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358f9de31bd978990800000000000000
+      internalID: -7383759679461394349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_59
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b5b890499332ff0800000000000000
+      internalID: -62142661874984110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_60
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c40bc4bdad31b550800000000000000
+      internalID: 6174784380373501127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_61
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdadf2d4ad56fb830800000000000000
+      internalID: 4089098974947957467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_62
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cec111fd6f61ea1e0800000000000000
+      internalID: -2184783519667905300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_spinner_wood_63
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5096a2af20f9a5920800000000000000
+      internalID: 2979868938594838789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loading_spinner_wood_0: -9162654379588062354
+      loading_spinner_wood_1: 7058856967181311333
+      loading_spinner_wood_10: 3461143292842219449
+      loading_spinner_wood_11: -7247892512704768150
+      loading_spinner_wood_12: -826053449120608983
+      loading_spinner_wood_13: -5222013783454431775
+      loading_spinner_wood_14: -8592339703589910753
+      loading_spinner_wood_15: 7218820232070144340
+      loading_spinner_wood_16: 5071315533700279668
+      loading_spinner_wood_17: -3605017512785272234
+      loading_spinner_wood_18: 481792853923934700
+      loading_spinner_wood_19: -122707200670292485
+      loading_spinner_wood_2: 3381201443780641083
+      loading_spinner_wood_20: -7865753201699255999
+      loading_spinner_wood_21: 6105636514132799548
+      loading_spinner_wood_22: -7036951680028360170
+      loading_spinner_wood_23: -8235692830159574794
+      loading_spinner_wood_24: -4504177836448936549
+      loading_spinner_wood_25: 2497248509046710375
+      loading_spinner_wood_26: 3618623003366663545
+      loading_spinner_wood_27: 8170121551852765439
+      loading_spinner_wood_28: 3319514791401105895
+      loading_spinner_wood_29: -3965328174671022082
+      loading_spinner_wood_3: -5445414776220146545
+      loading_spinner_wood_30: -5621049495449928705
+      loading_spinner_wood_31: 2481165876579899792
+      loading_spinner_wood_32: -8464351773204879922
+      loading_spinner_wood_33: -3601238597728343894
+      loading_spinner_wood_34: 51899163762608484
+      loading_spinner_wood_35: -1979231392341557594
+      loading_spinner_wood_36: 9199529085030171956
+      loading_spinner_wood_37: -955056767790400202
+      loading_spinner_wood_38: 3648788137197523362
+      loading_spinner_wood_39: -7022545613475816498
+      loading_spinner_wood_4: 5963710223484183200
+      loading_spinner_wood_40: 5716869515758899932
+      loading_spinner_wood_41: 7557233189164016109
+      loading_spinner_wood_42: -4586334727930717691
+      loading_spinner_wood_43: 769019160598702675
+      loading_spinner_wood_44: -8459542304488340947
+      loading_spinner_wood_45: -3501519811585028513
+      loading_spinner_wood_46: 2530693120853348779
+      loading_spinner_wood_47: -4861877766132529940
+      loading_spinner_wood_48: -3883001515296497794
+      loading_spinner_wood_49: -423582043499661042
+      loading_spinner_wood_5: 2029427138958867984
+      loading_spinner_wood_50: 7273598072765669001
+      loading_spinner_wood_51: 9223345403087889104
+      loading_spinner_wood_52: 7143814920910140651
+      loading_spinner_wood_53: 42420009917919330
+      loading_spinner_wood_54: -2651143684204743020
+      loading_spinner_wood_55: -7457319779766213422
+      loading_spinner_wood_56: 3710646761334484908
+      loading_spinner_wood_57: 2321601301073966621
+      loading_spinner_wood_58: -7383759679461394349
+      loading_spinner_wood_59: -62142661874984110
+      loading_spinner_wood_6: -8097088396345832678
+      loading_spinner_wood_60: 6174784380373501127
+      loading_spinner_wood_61: 4089098974947957467
+      loading_spinner_wood_62: -2184783519667905300
+      loading_spinner_wood_63: 2979868938594838789
+      loading_spinner_wood_7: -3169182334249461296
+      loading_spinner_wood_8: -4474174424084295311
+      loading_spinner_wood_9: 2870526133658382592
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

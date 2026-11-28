@@ -1,0 +1,8 @@
+Cozy Pixel UI Kit - License
+
+You can:
+  - Use and edit the assets in personal and commercial games and projects.
+You can't:
+  - Resell or redistribute the assets, edited or not, on their own or as part of
+    another asset pack.
+Credit is appreciated but not required.

@@ -1,0 +1,650 @@
+[
+ {
+  "name": "button_click_wood",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "iconbutton_click_wood",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 18,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "toggle_switch_wood",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 22,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "checkbox_tick_wood",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 10,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "loading_spinner_wood",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "typing_bubble_wood",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "badge_bounce_wood",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 9,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "toast_slide_in_wood",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 72,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "button_click_cream",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "iconbutton_click_cream",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 18,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "toggle_switch_cream",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 22,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "checkbox_tick_cream",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 10,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "loading_spinner_cream",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "typing_bubble_cream",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "badge_bounce_cream",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 9,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "toast_slide_in_cream",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 72,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "button_click_slate",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "iconbutton_click_slate",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 18,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "toggle_switch_slate",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 22,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "checkbox_tick_slate",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 10,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "loading_spinner_slate",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "typing_bubble_slate",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "badge_bounce_slate",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 9,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "toast_slide_in_slate",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 72,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "button_click_mint",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "iconbutton_click_mint",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 18,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "toggle_switch_mint",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 22,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "checkbox_tick_mint",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 10,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "loading_spinner_mint",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "typing_bubble_mint",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "badge_bounce_mint",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 9,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "toast_slide_in_mint",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 72,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "button_click_berry",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "iconbutton_click_berry",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 18,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "toggle_switch_berry",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 22,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "checkbox_tick_berry",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 10,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "loading_spinner_berry",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "typing_bubble_berry",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "badge_bounce_berry",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 9,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "toast_slide_in_berry",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 72,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "button_click_night",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "iconbutton_click_night",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 18,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "toggle_switch_night",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 22,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "checkbox_tick_night",
+  "category": "control_anims",
+  "frames": 8,
+  "frame_w_1x": 10,
+  "frame_h_1x": 10,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "loading_spinner_night",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "typing_bubble_night",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 32,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "badge_bounce_night",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 9,
+  "frame_h_1x": 14,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "toast_slide_in_night",
+  "category": "hud_anims",
+  "frames": 8,
+  "frame_w_1x": 72,
+  "frame_h_1x": 20,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_hp_drain",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_hp_refill",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_mp_drain",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_mp_refill",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_stamina_drain",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_stamina_refill",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_xp_drain",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_xp_refill",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_magic_drain",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "bar_magic_refill",
+  "category": "bar_anims",
+  "frames": 8,
+  "frame_w_1x": 48,
+  "frame_h_1x": 8,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "icon_heart_beat",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "icon_coin_hop",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "icon_star_hop",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "icon_gem_hop",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "icon_chest_hop",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "icon_trophy_hop",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "icon_alert_hop",
+  "category": "icon_anims",
+  "frames": 8,
+  "frame_w_1x": 16,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": true
+ },
+ {
+  "name": "cursor_hand_click",
+  "category": "cursor_anims",
+  "frames": 8,
+  "frame_w_1x": 13,
+  "frame_h_1x": 16,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "options_button_click_wood",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 66,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "options_button_click_cream",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 66,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "options_button_click_slate",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 66,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "options_button_click_mint",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 66,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "options_button_click_berry",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 66,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ },
+ {
+  "name": "options_button_click_night",
+  "category": "button_anims",
+  "frames": 8,
+  "frame_w_1x": 66,
+  "frame_h_1x": 18,
+  "frame_ms": 100,
+  "loop": false
+ }
+]
