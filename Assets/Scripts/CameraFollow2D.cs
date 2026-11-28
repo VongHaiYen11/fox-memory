@@ -14,11 +14,27 @@ public class CameraFollow2D : MonoBehaviour
     public float minBottom = 0.25f;
     [Tooltip("Highest world Y the top of the view may show (top of the sky background).")]
     public float maxTop = 15f;
+    [Tooltip("Let the view rise above Max Top wherever solid tiles reach that high, so Foxy stays on screen " +
+             "while standing / jumping on the highest tiles. Above the tiles' height the camera stops following.")]
+    public bool extendTopOverTiles = false;
+    [Tooltip("How far above the highest tile in view the top of the view may go (Foxy's height + a full double jump).")]
+    public float tileHeadroom = 8f;
+    [Tooltip("Optional: the view never shows past this background's edges (left, right, top, bottom), " +
+             "whatever the other limits allow.")]
+    public SpriteRenderer limitToBackground;
+    [Tooltip("At start, put invisible solid walls on the camera's limits: left, right, and a ceiling at the top " +
+             "(the background's top when Limit To Background is set, otherwise Max Top). The bottom stays open so " +
+             "pits still work. Foxy and enemies can't go past them.")]
+    public bool wallsAtLimits = false;
+    public float wallThickness = 2f;
 
     Camera cam;
     Vector3 velocity;
     float minX = float.NegativeInfinity, maxX = float.PositiveInfinity;
     float currentLook;
+    // Highest solid-tile top per world column (index = column - columnStart); NegativeInfinity = no tile.
+    float[] columnTop;
+    int columnStart;
 
     void Awake()
     {
@@ -44,6 +60,8 @@ public class CameraFollow2D : MonoBehaviour
             if (!any) { b = wb; any = true; } else b.Encapsulate(wb);
         }
         if (any) { minX = b.min.x; maxX = b.max.x; }
+        if (extendTopOverTiles && any) BuildColumnTops(b);
+        if (wallsAtLimits) BuildWalls();
 
         if (target) transform.position = Clamp(Desired(0f));
     }
@@ -58,10 +76,93 @@ public class CameraFollow2D : MonoBehaviour
     {
         float halfH = cam.orthographicSize;
         float halfW = halfH * cam.aspect;
-        if (maxX - minX > halfW * 2f) p.x = Mathf.Clamp(p.x, minX + halfW, maxX - halfW);
-        float lo = minBottom + halfH, hi = Mathf.Max(lo, maxTop - halfH);
+        float left = minX, right = maxX, bottom = minBottom, top;
+        if (limitToBackground)
+        {
+            var bg = limitToBackground.bounds;
+            left = Mathf.Max(left, bg.min.x);
+            right = Mathf.Min(right, bg.max.x);
+            bottom = Mathf.Max(bottom, bg.min.y);
+        }
+        if (right - left > halfW * 2f) p.x = Mathf.Clamp(p.x, left + halfW, right - halfW);
+        top = TopLimit(p.x, halfW);
+        if (limitToBackground) top = Mathf.Min(top, limitToBackground.bounds.max.y);
+        float lo = bottom + halfH, hi = Mathf.Max(lo, top - halfH);
         p.y = Mathf.Clamp(p.y, lo, hi);
         return p;
+    }
+
+    /// Invisible walls on the same left / right / top limits the view is clamped to (created at runtime).
+    void BuildWalls()
+    {
+        float left = minX, right = maxX, top = maxTop, bottom = minBottom;
+        if (limitToBackground)
+        {
+            var bg = limitToBackground.bounds;
+            left = Mathf.Max(left, bg.min.x);
+            right = Mathf.Min(right, bg.max.x);
+            top = bg.max.y;
+            bottom = Mathf.Max(bottom, bg.min.y);
+        }
+        if (float.IsInfinity(left) || float.IsInfinity(right))
+        {
+            Debug.LogWarning("[CameraFollow2D] No tilemaps / background to place the level walls on.");
+            return;
+        }
+
+        var root = new GameObject("Level Walls (runtime)").transform;
+        float t = wallThickness, below = 20f;   // side walls reach well below the ground so nothing slips under them
+        float wallH = top - bottom + below + t;
+        float wallY = (top + t + bottom - below) * 0.5f;
+        Wall(root, "Left Wall", new Vector2(left - t * 0.5f, wallY), new Vector2(t, wallH));
+        Wall(root, "Right Wall", new Vector2(right + t * 0.5f, wallY), new Vector2(t, wallH));
+        Wall(root, "Ceiling", new Vector2((left + right) * 0.5f, top + t * 0.5f), new Vector2(right - left + 2f * t, t));
+    }
+
+    static void Wall(Transform parent, string name, Vector2 center, Vector2 size)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.position = center;
+        go.AddComponent<BoxCollider2D>().size = size;   // no Rigidbody2D: a static, solid collider
+    }
+
+    /// Highest Y the top of the view may reach with the camera centred at x.
+    float TopLimit(float x, float halfW)
+    {
+        float top = maxTop;
+        if (columnTop == null) return top;
+        int from = Mathf.FloorToInt(x - halfW) - columnStart, to = Mathf.CeilToInt(x + halfW) - columnStart;
+        for (int i = Mathf.Max(0, from); i <= Mathf.Min(columnTop.Length - 1, to); i++)
+            if (!float.IsNegativeInfinity(columnTop[i])) top = Mathf.Max(top, columnTop[i] + tileHeadroom);
+        return top;
+    }
+
+    /// Records the highest solid tile in every 1-unit column. Only tilemaps with a TilemapCollider2D count
+    /// (things Foxy can stand on); if none have one, all tilemaps are used.
+    void BuildColumnTops(Bounds levelBounds)
+    {
+        var maps = FindObjectsByType<Tilemap>(FindObjectsSortMode.None);
+        var solid = System.Array.FindAll(maps, m => m.GetComponent<TilemapCollider2D>() != null);
+        if (solid.Length > 0) maps = solid;
+
+        columnStart = Mathf.FloorToInt(levelBounds.min.x);
+        columnTop = new float[Mathf.CeilToInt(levelBounds.max.x) - columnStart + 1];
+        for (int i = 0; i < columnTop.Length; i++) columnTop[i] = float.NegativeInfinity;
+
+        foreach (var tm in maps)
+        {
+            if (tm.GetUsedTilesCount() == 0) continue;
+            foreach (var cell in tm.cellBounds.allPositionsWithin)
+            {
+                if (!tm.HasTile(cell)) continue;
+                Vector3 lo = tm.CellToWorld(cell), hi = tm.CellToWorld(cell + new Vector3Int(1, 1, 0));
+                float top = Mathf.Max(lo.y, hi.y);
+                int a = Mathf.FloorToInt(Mathf.Min(lo.x, hi.x)) - columnStart, b = Mathf.CeilToInt(Mathf.Max(lo.x, hi.x)) - columnStart - 1;
+                for (int i = Mathf.Max(0, a); i <= Mathf.Min(columnTop.Length - 1, b); i++)
+                    if (top > columnTop[i]) columnTop[i] = top;
+            }
+        }
     }
 
     void LateUpdate()

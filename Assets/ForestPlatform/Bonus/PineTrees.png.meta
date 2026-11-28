@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 19d05ab5eb45a4a28af6f393416fd908
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8684688265452272299
+    second: PineTrees_0
+  - first:
+      213: -5799965115560474682
+    second: PineTrees_1
+  - first:
+      213: 320187866367092454
+    second: PineTrees_2
+  - first:
+      213: 3813939973446536016
+    second: PineTrees_3
+  - first:
+      213: -6596878042506934751
+    second: PineTrees_4
+  - first:
+      213: -3172650726996053170
+    second: PineTrees_5
+  - first:
+      213: -987877739605431293
+    second: PineTrees_6
+  - first:
+      213: 5269599890996566618
+    second: PineTrees_7
+  - first:
+      213: 3296912071841773080
+    second: PineTrees_8
+  - first:
+      213: -363168746811428833
+    second: PineTrees_9
+  - first:
+      213: -3058039863038875784
+    second: PineTrees_10
+  - first:
+      213: -133427195424385119
+    second: PineTrees_11
+  - first:
+      213: 7683735143016837047
+    second: PineTrees_12
+  - first:
+      213: -3736255084540224027
+    second: PineTrees_13
+  - first:
+      213: -5644640960443949263
+    second: PineTrees_14
+  - first:
+      213: 8501338185180853644
+    second: PineTrees_15
+  - first:
+      213: 7874683730826466424
+    second: PineTrees_16
+  - first:
+      213: -2602468819917383340
+    second: PineTrees_17
+  - first:
+      213: 1786678411822760924
+    second: PineTrees_18
+  - first:
+      213: -6140961427593668766
+    second: PineTrees_19
+  - first:
+      213: 7805253743625488296
+    second: PineTrees_20
+  - first:
+      213: -194247691557104983
+    second: PineTrees_21
+  - first:
+      213: 4720958401792611701
+    second: PineTrees_22
+  - first:
+      213: 8947188400752271475
+    second: PineTrees_23
+  - first:
+      213: -545783939578522247
+    second: PineTrees_24
+  - first:
+      213: 4330963945658052729
+    second: PineTrees_25
+  - first:
+      213: 9065610564173563468
+    second: PineTrees_26
+  - first:
+      213: 3205600578944630372
+    second: PineTrees_27
+  - first:
+      213: 5605659921320995384
+    second: PineTrees_28
+  - first:
+      213: 601075825879251999
+    second: PineTrees_29
+  - first:
+      213: 2282211113267775045
+    second: PineTrees_30
+  - first:
+      213: 3752302169244160955
+    second: PineTrees_31
+  - first:
+      213: -2819201649784531785
+    second: PineTrees_32
+  - first:
+      213: -2293038426111823964
+    second: PineTrees_33
+  - first:
+      213: 4329785082073586310
+    second: PineTrees_34
+  - first:
+      213: -3446020439165636334
+    second: PineTrees_35
+  - first:
+      213: 4468245433413626004
+    second: PineTrees_36
+  - first:
+      213: 8618313808203321576
+    second: PineTrees_37
+  - first:
+      213: -7042156804772990197
+    second: PineTrees_38
+  - first:
+      213: 8207822021004520199
+    second: PineTrees_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PineTrees_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 512
+        width: 32
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555c6b8390ac97780800000000000000
+      internalID: -8684688265452272299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_1
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 512
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c74c59f472628fa0800000000000000
+      internalID: -5799965115560474682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 512
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e663340b29817400800000000000000
+      internalID: 320187866367092454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_3
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 512
+        width: 49
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b81ffd236dde430800000000000000
+      internalID: 3813939973446536016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_4
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 512
+        width: 49
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126ccc14f5e2374a0800000000000000
+      internalID: -6596878042506934751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_5
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 512
+        width: 44
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43f30529fa78f3d0800000000000000
+      internalID: -3172650726996053170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_6
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 512
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c6d490e6a5a42f0800000000000000
+      internalID: -987877739605431293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_7
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 512
+        width: 90
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a994b6e21612940800000000000000
+      internalID: 5269599890996566618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_8
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 384
+        width: 32
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81673d1cf0cf0cd20800000000000000
+      internalID: 3296912071841773080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_9
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 384
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f10f7cce2f3c5faf0800000000000000
+      internalID: -363168746811428833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_10
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 384
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877659e52f8af85d0800000000000000
+      internalID: -3058039863038875784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_11
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 384
+        width: 49
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a75a553ca8f52ef0800000000000000
+      internalID: -133427195424385119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_12
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 384
+        width: 49
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf24b3076c12aa60800000000000000
+      internalID: 7683735143016837047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_13
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 384
+        width: 44
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed9bbfcbc7262cc0800000000000000
+      internalID: -3736255084540224027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_14
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 384
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13f5e1cf3f43aa1b0800000000000000
+      internalID: -5644640960443949263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_15
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 384
+        width: 90
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c853b239902daf570800000000000000
+      internalID: 8501338185180853644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_16
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 256
+        width: 32
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874957e912f784d60800000000000000
+      internalID: 7874683730826466424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_17
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 256
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4595bc1956c22ebd0800000000000000
+      internalID: -2602468819917383340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_18
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 256
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd30e80ac8e8bc810800000000000000
+      internalID: 1786678411822760924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_19
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 256
+        width: 49
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26757e82e1ce6caa0800000000000000
+      internalID: -6140961427593668766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_20
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 256
+        width: 49
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7c5920de4d15c60800000000000000
+      internalID: 7805253743625488296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_21
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 256
+        width: 44
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a29c42f0c4ed4df0800000000000000
+      internalID: -194247691557104983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_22
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 256
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5759e3a57a6348140800000000000000
+      internalID: 4720958401792611701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_23
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 256
+        width: 90
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 370a55d327cca2c70800000000000000
+      internalID: 8947188400752271475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_24
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 128
+        width: 32
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9751f4d066cfc68f0800000000000000
+      internalID: -545783939578522247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_25
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 128
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970f8fb13ccaa1c30800000000000000
+      internalID: 4330963945658052729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_26
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 128
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c460895c6c48fcd70800000000000000
+      internalID: 9065610564173563468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_27
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 128
+        width: 49
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ef7c71eb49c7c20800000000000000
+      internalID: 3205600578944630372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_28
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 128
+        width: 49
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a6bf59ffd4bcd40800000000000000
+      internalID: 5605659921320995384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_29
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 128
+        width: 44
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c7b9c6743775800800000000000000
+      internalID: 601075825879251999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_30
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 128
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54646c47aea0caf10800000000000000
+      internalID: 2282211113267775045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_31
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 128
+        width: 90
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3d9bf31fad21430800000000000000
+      internalID: 3752302169244160955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_32
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 0
+        width: 32
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b4d56a490f20e8d0800000000000000
+      internalID: -2819201649784531785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_33
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 0
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4afa84353bd7d20e0800000000000000
+      internalID: -2293038426111823964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_34
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 0
+        width: 58
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a18ca879c761c30800000000000000
+      internalID: 4329785082073586310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_35
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 0
+        width: 49
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211fbca1ba64d20d0800000000000000
+      internalID: -3446020439165636334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_36
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 0
+        width: 49
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49861e34c85620e30800000000000000
+      internalID: 4468245433413626004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_37
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 0
+        width: 44
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e09dcc2fb66a9770800000000000000
+      internalID: 8618313808203321576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_38
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 39
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b03f7ee62bb354e90800000000000000
+      internalID: -7042156804772990197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PineTrees_39
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 0
+        width: 90
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b6a9524aa08e170800000000000000
+      internalID: 8207822021004520199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PineTrees_0: -8684688265452272299
+      PineTrees_1: -5799965115560474682
+      PineTrees_10: -3058039863038875784
+      PineTrees_11: -133427195424385119
+      PineTrees_12: 7683735143016837047
+      PineTrees_13: -3736255084540224027
+      PineTrees_14: -5644640960443949263
+      PineTrees_15: 8501338185180853644
+      PineTrees_16: 7874683730826466424
+      PineTrees_17: -2602468819917383340
+      PineTrees_18: 1786678411822760924
+      PineTrees_19: -6140961427593668766
+      PineTrees_2: 320187866367092454
+      PineTrees_20: 7805253743625488296
+      PineTrees_21: -194247691557104983
+      PineTrees_22: 4720958401792611701
+      PineTrees_23: 8947188400752271475
+      PineTrees_24: -545783939578522247
+      PineTrees_25: 4330963945658052729
+      PineTrees_26: 9065610564173563468
+      PineTrees_27: 3205600578944630372
+      PineTrees_28: 5605659921320995384
+      PineTrees_29: 601075825879251999
+      PineTrees_3: 3813939973446536016
+      PineTrees_30: 2282211113267775045
+      PineTrees_31: 3752302169244160955
+      PineTrees_32: -2819201649784531785
+      PineTrees_33: -2293038426111823964
+      PineTrees_34: 4329785082073586310
+      PineTrees_35: -3446020439165636334
+      PineTrees_36: 4468245433413626004
+      PineTrees_37: 8618313808203321576
+      PineTrees_38: -7042156804772990197
+      PineTrees_39: 8207822021004520199
+      PineTrees_4: -6596878042506934751
+      PineTrees_5: -3172650726996053170
+      PineTrees_6: -987877739605431293
+      PineTrees_7: 5269599890996566618
+      PineTrees_8: 3296912071841773080
+      PineTrees_9: -363168746811428833
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
