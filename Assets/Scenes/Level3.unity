@@ -6105,7 +6105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxBackground
   targetCamera: {fileID: 1304394772}
   referencePoint: {x: 12.5, y: 7.03125}
-  vertical: 1
+  vertical: 0
   pixelsPerUnit: 16
   layers:
   - transform: {fileID: 1026296986}
