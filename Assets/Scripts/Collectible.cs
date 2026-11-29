@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public enum CollectibleType { Cherry, Gem }
+public enum CollectibleType { Cherry, Gem, Memory }
 
-/// A cherry or gem. Needs a trigger collider; picked up when Foxy touches it.
+/// A cherry, gem or memory item (rose, puzzle piece, watering can). Needs a trigger collider; picked up when Foxy touches it.
 public class Collectible : MonoBehaviour
 {
     public CollectibleType type;

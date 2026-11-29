@@ -5,6 +5,7 @@ public static class GameSession
 {
     public static int Cherries { get; private set; }
     public static int Gems { get; private set; }
+    public static int Memories { get; private set; }
     public static int Hearts { get; private set; }
     public static int MaxHearts { get; private set; }
 
@@ -16,12 +17,15 @@ public static class GameSession
         Hearts = maxHearts;
         Cherries = 0;
         Gems = 0;
+        Memories = 0;
         Changed?.Invoke();
     }
 
     public static void Collect(CollectibleType type)
     {
-        if (type == CollectibleType.Cherry) Cherries++; else Gems++;
+        if (type == CollectibleType.Cherry) Cherries++;
+        else if (type == CollectibleType.Gem) Gems++;
+        else Memories++;
         Changed?.Invoke();
     }
 

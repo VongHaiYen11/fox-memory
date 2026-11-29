@@ -15,6 +15,8 @@ public abstract class EnemyBase : MonoBehaviour
     public float deathFxFps = 14f;
 
     public bool IsDead { get; private set; }
+    /// Raised when the enemy is defeated, just before it is removed (e.g. ItemCarrier drops its item).
+    public event System.Action<EnemyBase> Died;
     public float MinX => originX - patrolRange;
     public float MaxX => originX + patrolRange;
     public int Direction => dir;
@@ -59,6 +61,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (IsDead) return;
         IsDead = true;
+        Died?.Invoke(this);
         SpriteFx.Spawn(deathFx, col.bounds.center, deathFxFps, sr ? sr.sortingOrder + 1 : 30);
         Destroy(gameObject);
     }
