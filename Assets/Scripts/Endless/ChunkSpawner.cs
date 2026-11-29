@@ -15,8 +15,12 @@ public class ChunkSpawner : MonoBehaviour
 {
     [Header("Content")]
     public List<ZoneDefinition> zones = new List<ZoneDefinition>();
+    [Tooltip("Start every run in a random zone (any zone with an entry chunk), with that zone's entry chunk. " +
+             "Off = always Start Zone.")]
+    public bool randomStartZone = true;
+    [Tooltip("Zone the run starts in when Random Start Zone is off (or no zone has an entry chunk).")]
     public ZoneDefinition startZone;
-    [Tooltip("First chunk of the run (empty = the start zone's entry chunk).")]
+    [Tooltip("First chunk of the run (empty = the start zone's entry chunk). Only used when Random Start Zone is off.")]
     public ChunkDefinition startChunk;
     public ChunkSelectionRules rules = new ChunkSelectionRules();
     [Tooltip("0 = a different run every time; anything else replays the same chunk order.")]
@@ -46,6 +50,17 @@ public class ChunkSpawner : MonoBehaviour
     /// Raised when Foxy enters a chunk of a different zone (and once at the start).
     public event Action<ZoneDefinition> ZoneChanged;
 
+    /// A stretch of the run in one zone. It starts at the zone seam pit before its first chunk
+    /// (seamStartX = left edge of that pit; -infinity for the first visit of the run).
+    public struct ZoneVisit
+    {
+        public float seamStartX;
+        public ZoneDefinition zone;
+    }
+    /// Zone visits from the oldest still near the camera to the newest placed (used by EndlessBackgrounds).
+    public IReadOnlyList<ZoneVisit> ZoneVisits => visits;
+    readonly List<ZoneVisit> visits = new List<ZoneVisit>();
+
     struct LiveChunk
     {
         public ChunkDefinition def;
@@ -56,6 +71,7 @@ public class ChunkSpawner : MonoBehaviour
     readonly List<LiveChunk> live = new List<LiveChunk>();
     readonly Dictionary<ChunkDefinition, Stack<EndlessChunk>> pool = new Dictionary<ChunkDefinition, Stack<EndlessChunk>>();
     ChunkSelector selector;
+    System.Random variantRng;   // for IChunkVariant (same seed = same run)
     Transform chunkRoot;
     CameraFollow2D follow;
     BoxCollider2D wall;
@@ -68,6 +84,16 @@ public class ChunkSpawner : MonoBehaviour
         {
             var foxy = FindAnyObjectByType<FoxyController>();
             if (foxy) player = foxy.transform;
+        }
+        int runSeed = seed != 0 ? seed : Environment.TickCount;
+        if (randomStartZone)
+        {
+            var entries = zones.FindAll(z => z && z.entryChunk && z.entryChunk.prefab);
+            if (entries.Count > 0)
+            {
+                startZone = entries[new System.Random(runSeed).Next(entries.Count)];
+                startChunk = null;   // its entry chunk
+            }
         }
         if (!startZone && zones.Count > 0) startZone = zones[0];
         if (!startZone || !startZone.entryChunk || !viewCamera || !player)
@@ -83,7 +109,8 @@ public class ChunkSpawner : MonoBehaviour
         chunkRoot.SetParent(transform, false);
         Prewarm();
 
-        selector = new ChunkSelector(rules, zones, seed != 0 ? seed : Environment.TickCount);
+        selector = new ChunkSelector(rules, zones, runSeed);
+        variantRng = new System.Random(runSeed ^ 0x5f3759df);
         var first = selector.Start(startZone, startChunk);
         Place(first, startX);
         PlacePlayer();
@@ -118,6 +145,8 @@ public class ChunkSpawner : MonoBehaviour
         float behind = camX - halfW - despawnBehind;
         if (chaser) behind = Mathf.Min(behind, chaser.position.x - despawnBehind);
         while (live.Count > 1 && live[0].chunk.EndX < behind) RecycleOldest();
+        // Forget zone visits that ended well behind everything still placed.
+        while (visits.Count > 1 && visits[1].seamStartX < live[0].chunk.StartX - 50f) visits.RemoveAt(0);
 
         UpdateLimits();
         if (announcedStart) UpdatePlayerZone();
@@ -133,8 +162,9 @@ public class ChunkSpawner : MonoBehaviour
 
     void Place(ChunkPick pick, float x)
     {
-        var chunk = Take(pick.chunk, x);
-        chunk.SpawnContents();
+        var chunk = Take(pick.chunk, x);   // reset, variant, colliders, fresh enemies / items (EndlessChunk.Activate)
+        if (pick.newZone)
+            visits.Add(new ZoneVisit { seamStartX = live.Count == 0 ? float.NegativeInfinity : x - rules.zoneSeamGap, zone = pick.zone });
         live.Add(new LiveChunk { def = pick.chunk, zone = pick.zone, chunk = chunk });
         if (logChunks)
             Debug.Log($"[Endless] + {pick.chunk.id} ({pick.chunk.difficulty}) at x {x:F1}{(pick.newZone ? $", new zone {pick.zone.displayName}" : "")} " +
@@ -145,8 +175,7 @@ public class ChunkSpawner : MonoBehaviour
     {
         var oldest = live[0];
         live.RemoveAt(0);
-        oldest.chunk.ClearContents();
-        oldest.chunk.gameObject.SetActive(false);
+        oldest.chunk.Deactivate();         // everything from this use goes at once, then hidden
         PoolFor(oldest.def).Push(oldest.chunk);
     }
 
@@ -156,12 +185,13 @@ public class ChunkSpawner : MonoBehaviour
         if (stack.Count > 0)
         {
             var c = stack.Pop();
-            c.Place(x);                     // move while inactive: its static colliders appear in the new spot
-            c.gameObject.SetActive(true);
+            c.Activate(x, variantRng);
             return c;
         }
         if (logChunks) Debug.Log($"[Endless] Pool empty for {def.id}: creating another copy.");
-        return Instantiate(def.prefab, new Vector3(x, 0f, 0f), Quaternion.identity, chunkRoot);
+        var fresh = Instantiate(def.prefab, new Vector3(x, 0f, 0f), Quaternion.identity, chunkRoot);
+        fresh.Activate(x, variantRng);
+        return fresh;
     }
 
     /// One inactive copy of every chunk, made at load.
