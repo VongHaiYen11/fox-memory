@@ -1061,7 +1061,7 @@ public static class EndlessChunkBuilder
             source = $"Designed for Endless Mode from Level {level} tiles",
         };
 
-    static void EnsureFolder(string path)
+    public static void EnsureFolder(string path)
     {
         if (AssetDatabase.IsValidFolder(path)) return;
         int slash = path.LastIndexOf('/');

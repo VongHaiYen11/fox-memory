@@ -44,12 +44,14 @@ public static class EndlessSceneSetup
         spawner.player = foxy.transform;
         spawner.viewCamera = cam;
         spawner.logChunks = true;
+        bool backgrounds = EndlessBackgroundBuilder.AddTo(scene);   // if '5. Build Zone Backgrounds' has been run
 
         EditorSceneManager.SaveScene(scene, ScenePath);
         var list = EditorBuildSettings.scenes.ToList();
         if (!list.Any(s => s.path == ScenePath)) { list.Add(new EditorBuildSettingsScene(ScenePath, true)); EditorBuildSettings.scenes = list.ToArray(); }
         Debug.Log($"[EndlessScene] Created {ScenePath}: Foxy, camera, light and HUD from Level 3, ChunkSpawner with " +
-                  $"{zones.Count} zones. Press Play; the Console lists every chunk placed.");
+                  $"{zones.Count} zones{(backgrounds ? ", zone backgrounds" : " (no zone backgrounds yet: run '5. Build Zone Backgrounds')")}. " +
+                  "Press Play; the Console lists every chunk placed.");
     }
 
     /// Copies Level 3's camera, 2D global light, HUD and Foxy into `scene` (Level 3 is only read), and sets the
