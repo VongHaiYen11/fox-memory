@@ -19,7 +19,7 @@ MonoBehaviour:
   weight: 1
   minDifficultyLevel: 0
   prefab: {fileID: 5832767393035223392, guid: 27d0f85ae462147599633c4ec959fa6b, type: 3}
-  length: 23
+  length: 128
   entryHeight: 2
   exitHeight: 2
   exitIsOpen: 0
