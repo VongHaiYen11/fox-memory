@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: sunny_cliff_descent
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: sunny_cliff_descent
+  zone: 0
+  source: Designed for Endless Mode from Level 1 tiles
+  difficulty: 3
+  weight: 1
+  minDifficultyLevel: 2
+  prefab: {fileID: 6641896999045663502, guid: da7fd9286618f4898b868f8aa2763e6a, type: 3}
+  length: 32
+  entryHeight: 7
+  exitHeight: 4
+  exitIsOpen: 1
+  exitGap: 2
+  obstacleCount: 2
+  collectibleCount: 4

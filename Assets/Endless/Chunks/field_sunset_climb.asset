@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: field_sunset_climb
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: field_sunset_climb
+  zone: 2
+  source: Designed for Endless Mode from Level 3 tiles
+  difficulty: 3
+  weight: 1
+  minDifficultyLevel: 2
+  prefab: {fileID: 3703164532488162389, guid: e7004d766e5ce4ceabd6e3f17b27ef68, type: 3}
+  length: 38.25
+  entryHeight: 1.125
+  exitHeight: 3.375
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 3
+  collectibleCount: 5

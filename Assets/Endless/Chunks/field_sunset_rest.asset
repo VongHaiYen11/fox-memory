@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: field_sunset_rest
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: field_sunset_rest
+  zone: 2
+  source: Designed for Endless Mode from Level 3 tiles
+  difficulty: 0
+  weight: 1
+  minDifficultyLevel: 0
+  prefab: {fileID: 3256253020319374920, guid: ad23b9a2ae154481e8057f522bfd809e, type: 3}
+  length: 36
+  entryHeight: 3.375
+  exitHeight: 3.375
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 0
+  collectibleCount: 4

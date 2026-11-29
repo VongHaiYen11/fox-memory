@@ -15,6 +15,8 @@ public class FoxyController : MonoBehaviour
     [Header("Movement")]
     public float runSpeed = 7f;
     public float groundAcceleration = 70f;
+    [Tooltip("Run at the same forward speed on slopes as on flat ground (off = slopes slow Foxy down).")]
+    public bool keepSpeedOnSlopes = true;
     public float airAcceleration = 40f;
     public float jumpHeight = 3.6f;
     [Tooltip("Share of upward speed kept when Jump is released early (lower = shorter taps).")]
@@ -325,7 +327,10 @@ public class FoxyController : MonoBehaviour
             // Stick to the ground, walk along slopes, and don't slide down them when idle.
             rb.gravityScale = 0f;
             Vector2 along = new Vector2(groundNormal.y, -groundNormal.x);
-            v = along * v.x;
+            // along has length 1, so `along * v.x` keeps the TOTAL speed and Foxy covers less ground on a slope
+            // (71% on 45 degrees). Dividing by along.x (> 0.5: ground normals are at most 60 degrees) keeps the
+            // forward speed instead: same pace uphill, downhill and on flat ground.
+            v = keepSpeedOnSlopes ? along * (v.x / along.x) : along * v.x;
         }
         else
         {

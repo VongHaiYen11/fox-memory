@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: sunny_canopy_tunnel
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: sunny_canopy_tunnel
+  zone: 0
+  source: Level 1, tile columns 147-206 (extracted)
+  difficulty: 3
+  weight: 1
+  minDifficultyLevel: 2
+  prefab: {fileID: 6684371806509761134, guid: b32bb59edd1884f83a6ecf17584e23de, type: 3}
+  length: 55
+  entryHeight: 3
+  exitHeight: 12
+  exitIsOpen: 1
+  exitGap: 0
+  obstacleCount: 5
+  collectibleCount: 6

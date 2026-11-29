@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: forest_bramble_gaps
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: forest_bramble_gaps
+  zone: 1
+  source: Level 2, tile columns 120-190 (extracted)
+  difficulty: 3
+  weight: 1
+  minDifficultyLevel: 2
+  prefab: {fileID: 2477673726215167112, guid: 26f2da2e52d3d45648f20fa880f0e19c, type: 3}
+  length: 71
+  entryHeight: 2
+  exitHeight: 1
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 7
+  collectibleCount: 10

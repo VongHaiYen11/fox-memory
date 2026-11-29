@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5155cbd1b6dc4fb7ba1c04a61484c98, type: 3}
+  m_Name: SunnyLand
+  m_EditorClassIdentifier: Assembly-CSharp::ZoneDefinition
+  zone: 0
+  displayName: Sunny Land
+  entryChunk: {fileID: 11400000, guid: a6fcb314a1cdb4ab4951a604e54eda4a, type: 2}
+  chunks:
+  - {fileID: 11400000, guid: a6fcb314a1cdb4ab4951a604e54eda4a, type: 2}
+  - {fileID: 11400000, guid: f4a086325805b4869aad8e27dd5f356b, type: 2}
+  - {fileID: 11400000, guid: 42d9264a290ca4a3a9a157b6022d1be0, type: 2}
+  - {fileID: 11400000, guid: 95e86a4af8cd14e36852db1e2d69375c, type: 2}
+  - {fileID: 11400000, guid: f3bf78787105a4bf88e6d0e8d1903035, type: 2}
+  - {fileID: 11400000, guid: c4fab8f43eecd4e4eabbfeec71f1e08b, type: 2}
