@@ -1,9 +1,8 @@
 using UnityEngine;
 
 /// Put on an enemy (frog, eagle...) to make it carry a memory item, and make it stand out:
-/// - a glowing golden outline around its sprite (follows its animation), gently pulsing
-/// - a "blink-blink": every couple of seconds the whole enemy flashes bright gold-white twice
-/// - a light golden tint and little stars twinkling around it
+/// - a soft golden outline around its sprite (follows its animation) that slowly breathes between faint and medium
+/// - a few little stars (sparkleCount) twinkle around it, each at its own random moment and spot
 /// When it is defeated the item pops out (see DroppedItem) and stays until Foxy picks it up.
 public class ItemCarrier : MonoBehaviour
 {
@@ -12,43 +11,30 @@ public class ItemCarrier : MonoBehaviour
     [Header("Outline")]
     public Color outlineColor = new Color(1f, 0.84f, 0.25f);
     [Tooltip("Outline opacity pulses between these two values.")]
-    public Vector2 outlineAlpha = new Vector2(0.45f, 1f);
+    public Vector2 outlineAlpha = new Vector2(0.25f, 0.7f);
     [Tooltip("Adds a fainter second ring outside the outline, like a soft glow.")]
     public bool outerGlow = true;
-    public float pulsePeriod = 0.9f;
-
-    [Header("Blink-blink flash")]
-    public Color flashColor = new Color(1f, 0.97f, 0.78f);
-    [Range(0f, 1f)] public float flashStrength = 0.85f;
-    [Tooltip("Seconds from one blink-blink to the next (0 = no flashing).")]
-    public float flashEvery = 1.6f;
-    public int flashCount = 2;
-    [Tooltip("Seconds between the flashes inside one blink-blink.")]
-    public float flashGap = 0.18f;
-    [Tooltip("How long each flash takes to fade out.")]
-    public float flashFade = 0.14f;
-
-    [Header("Tint")]
-    public Color tintColor = new Color(1f, 0.85f, 0.45f);
-    [Range(0f, 1f)] public float tintStrength = 0.3f;
+    [Tooltip("Seconds for one slow breath (faint -> medium -> faint).")]
+    public float pulsePeriod = 2f;
 
     [Header("Twinkle")]
     public Sprite[] sparkleFrames;
     public float sparkleFps = 14f;
-    public Vector2 sparkleDelay = new Vector2(0.25f, 0.8f);
+    [Tooltip("How many stars twinkle around the enemy (each on its own timer, so they don't blink together).")]
+    [Range(1, 5)] public int sparkleCount = 3;
+    [Tooltip("Random wait (seconds) before a star twinkles again.")]
+    public Vector2 sparkleDelay = new Vector2(0.6f, 1.6f);
 
     public float pixelsPerUnit = 16f;
 
     EnemyBase enemy;
     SpriteRenderer sr;
     Collider2D col;
-    SpriteRenderer sparkle;
-    Vector3 sparkleOffset;
-    float nextSparkle, sparkleTime = -1f;
+    class Star { public SpriteRenderer r; public Vector3 offset; public float next, time = -1f; }
+    Star[] stars;
 
     SpriteRenderer[] rings;
     float[] ringWeight;
-    SpriteRenderer flash;
     float phase;
 
     void Awake()
@@ -64,10 +50,15 @@ public class ItemCarrier : MonoBehaviour
 
         if (sparkleFrames != null && sparkleFrames.Length > 0)
         {
-            sparkle = NewRenderer("Carrier Twinkle", 2);
-            sparkle.enabled = false;
+            stars = new Star[Mathf.Max(1, sparkleCount)];
+            for (int k = 0; k < stars.Length; k++)
+            {
+                stars[k] = new Star { r = NewRenderer("Carrier Twinkle", 2) };
+                stars[k].r.enabled = false;
+                // spread the first twinkles out so the stars don't all appear together
+                stars[k].next = Time.time + Random.Range(0f, sparkleDelay.y) + k * 0.25f;
+            }
         }
-        nextSparkle = Time.time + Random.Range(sparkleDelay.x, sparkleDelay.y);
     }
 
     void OnDestroy()
@@ -86,7 +77,7 @@ public class ItemCarrier : MonoBehaviour
     }
 
     /// Outline = copies of the enemy's silhouette, 1 pixel out in 8 directions (plus a fainter 2-pixel ring),
-    /// drawn just behind it. Flash = one silhouette copy drawn on top of it.
+    /// drawn just behind it.
     void BuildOverlays()
     {
         if (!sr) return;
@@ -117,22 +108,18 @@ public class ItemCarrier : MonoBehaviour
             rings[i] = r;
             ringWeight[i] = offsets[i].w;
         }
-        flash = NewRenderer("Carrier Flash", 1);
-        flash.sharedMaterial = mat;
     }
 
     void LateUpdate()   // after the Animator has picked this frame's sprite
     {
         float t = Time.time + phase;
-        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 2f * Mathf.PI / pulsePeriod);
-        float f = FlashAmount(t);
-
-        if (sr) sr.color = Color.Lerp(Color.white, tintColor, tintStrength * pulse);
+        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 2f * Mathf.PI / Mathf.Max(0.1f, pulsePeriod));
+        pulse = pulse * pulse * (3f - 2f * pulse);   // ease in/out: lingers at faint and medium, like breathing
 
         if (rings != null)
         {
-            float a = Mathf.Max(Mathf.Lerp(outlineAlpha.x, outlineAlpha.y, pulse), f);   // outline flares with each flash
-            var c = Color.Lerp(outlineColor, flashColor, f * 0.6f);
+            float a = Mathf.Lerp(outlineAlpha.x, outlineAlpha.y, pulse);
+            var c = outlineColor;
             for (int i = 0; i < rings.Length; i++)
             {
                 Mirror(rings[i]);
@@ -140,27 +127,7 @@ public class ItemCarrier : MonoBehaviour
                 rings[i].color = c;
             }
         }
-        if (flash)
-        {
-            Mirror(flash);
-            var c = flashColor;
-            c.a = f * flashStrength;
-            flash.color = c;
-        }
         UpdateSparkle();
-    }
-
-    /// 0..1: quick bright flashes (flashCount of them) at the start of every flashEvery seconds, each fading out.
-    float FlashAmount(float t)
-    {
-        if (flashEvery <= 0f) return 0f;
-        float local = t % flashEvery;
-        for (int k = 0; k < flashCount; k++)
-        {
-            float s = local - k * flashGap;
-            if (s >= 0f && s < flashFade) return 1f - s / flashFade;
-        }
-        return 0f;
     }
 
     void Mirror(SpriteRenderer r)
@@ -173,30 +140,35 @@ public class ItemCarrier : MonoBehaviour
 
     void UpdateSparkle()
     {
-        if (!sparkle) return;
-        if (sparkleTime < 0f)
+        if (stars == null) return;
+        foreach (var st in stars) UpdateStar(st);
+    }
+
+    void UpdateStar(Star st)
+    {
+        if (st.time < 0f)
         {
-            if (Time.time < nextSparkle) return;
-            sparkleTime = 0f;
+            if (Time.time < st.next) return;
+            st.time = 0f;
             var b = col ? col.bounds : new Bounds(transform.position, Vector3.one);
             // a random spot on or just outside the enemy's body
-            sparkleOffset = new Vector3(Random.Range(b.min.x - 0.2f, b.max.x + 0.2f),
-                                        Random.Range(b.min.y, b.max.y + 0.4f)) - transform.position;
-            sparkle.enabled = true;
+            st.offset = new Vector3(Random.Range(b.min.x - 0.2f, b.max.x + 0.2f),
+                                    Random.Range(b.min.y, b.max.y + 0.4f)) - transform.position;
+            st.r.enabled = true;
         }
-        sparkle.transform.position = Snap(transform.position + sparkleOffset);
+        st.r.transform.position = Snap(transform.position + st.offset);
 
-        sparkleTime += Time.deltaTime;
+        st.time += Time.deltaTime;
         int n = sparkleFrames.Length;
-        int step = (int)(sparkleTime * sparkleFps);
+        int step = (int)(st.time * sparkleFps);
         if (step >= n * 2 - 1)
         {
-            sparkle.enabled = false;
-            sparkleTime = -1f;
-            nextSparkle = Time.time + Random.Range(sparkleDelay.x, sparkleDelay.y);
+            st.r.enabled = false;
+            st.time = -1f;
+            st.next = Time.time + Random.Range(sparkleDelay.x, sparkleDelay.y);
             return;
         }
-        sparkle.sprite = sparkleFrames[step < n ? step : n * 2 - 2 - step];
+        st.r.sprite = sparkleFrames[step < n ? step : n * 2 - 2 - step];
     }
 
     void Drop(EnemyBase e)
