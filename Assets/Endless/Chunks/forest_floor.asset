@@ -24,5 +24,6 @@ MonoBehaviour:
   exitHeight: 2
   exitIsOpen: 0
   exitGap: 0
-  obstacleCount: 1
+  obstacleCount: 4
   collectibleCount: 2
+  savedPrefabHash: AC-0F-04-82-C1-A9-CF-D3-EF-6D-AA-6E-98-34-91-F7
