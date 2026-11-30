@@ -35,5 +35,9 @@ public class ChunkDefinition : ScriptableObject
     public int obstacleCount;
     public int collectibleCount;
 
+    /// Fingerprint of the prefab as the workshop last wrote it. If the prefab file no longer matches, it was edited
+    /// directly: saving the workshop won't overwrite it (use Pull Prefab Edits into Workshop first).
+    [HideInInspector] public string savedPrefabHash;
+
     public bool IsSafe => difficulty == ChunkDifficulty.Safe;
 }

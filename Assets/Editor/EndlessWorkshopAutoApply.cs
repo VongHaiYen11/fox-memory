@@ -28,6 +28,7 @@ public static class EndlessWorkshopAutoApply
     }
 
     public static void MarkAllChanged() => allChanged = true;
+    public static void MarkChanged(string chunkName) => changed.Add(chunkName);
 
     static bool IsWorkshop(Scene s) => s.IsValid() && s.path == EndlessChunkBuilder.WorkshopPath;
 

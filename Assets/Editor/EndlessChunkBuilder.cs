@@ -330,11 +330,69 @@ public static class EndlessChunkBuilder
     {
         measuredOk.Clear();
         pendingProblems.Clear();
+        workshopSavedBefore = WorkshopFileTime();   // still the previous save: the scene isn't written yet
         foreach (var chunk in WorkshopChunks(ws))
         {
             bool needed = changed == null || changed.Contains(chunk.name) || !LoadDef(chunk.name) || !LoadDef(chunk.name).prefab;
             if (needed && Measure(chunk, pendingProblems)) measuredOk.Add(chunk.name);
         }
+        int moved = ArrangeWorkshop(ws, onlyIfCrowded: true, undo: false);   // a chunk got wider: keep them apart
+        if (moved > 0) Debug.Log($"[EndlessChunks] Workshop: {moved} chunk(s) moved sideways so no two overlap.");
+    }
+
+    // ================================================================ workshop layout
+    [MenuItem("Fox Memory/Endless/Arrange Workshop", priority = 21)]
+    static void ArrangeFromMenu()
+    {
+        var ws = SceneManager.GetActiveScene();
+        if (ws.path != WorkshopPath) { Debug.LogError("[EndlessChunks] Open the chunk workshop first."); return; }
+        int moved = ArrangeWorkshop(ws, onlyIfCrowded: false, undo: true);
+        if (moved > 0) EditorSceneManager.MarkSceneDirty(ws);
+        Debug.Log($"[EndlessChunks] Workshop arranged: {moved} chunk(s) moved. Save to keep it.");
+    }
+
+    /// Lays the workshop chunks out left to right in their current order, each WorkshopSpacing after the previous
+    /// one's right edge (widths taken from their tiles as they are now). Only sideways: y stays 0, so playtesting
+    /// and falling into pits work as in the game. onlyIfCrowded = do nothing unless two chunks are too close.
+    static int ArrangeWorkshop(Scene ws, bool onlyIfCrowded, bool undo)
+    {
+        var chunks = WorkshopChunks(ws).OrderBy(c => c.transform.position.x).ToList();
+        if (chunks.Count == 0) return 0;
+        var widths = chunks.Select(Width).ToList();
+        if (onlyIfCrowded)
+        {
+            bool crowded = false;
+            for (int i = 1; i < chunks.Count && !crowded; i++)
+                crowded = chunks[i].transform.position.x < chunks[i - 1].transform.position.x + widths[i - 1] + 4f;
+            if (!crowded) return 0;
+        }
+        int moved = 0;
+        float cursor = chunks[0].transform.position.x;
+        for (int i = 0; i < chunks.Count; i++)
+        {
+            var t = chunks[i].transform;
+            float x = i == 0 ? cursor : Mathf.Ceil(cursor);
+            if (Mathf.Abs(t.position.x - x) > 0.001f || Mathf.Abs(t.position.y) > 0.001f)
+            {
+                if (undo) Undo.RecordObject(t, "Arrange workshop");
+                t.position = new Vector3(x, 0f, t.position.z);
+                moved++;
+            }
+            cursor = x + widths[i] + WorkshopSpacing;
+        }
+        return moved;
+    }
+
+    /// How wide a workshop chunk is right now: its tiles (any tilemap) plus its exit gap, at least its Length.
+    static float Width(EndlessChunk chunk)
+    {
+        var grid = chunk.GetComponentInChildren<Grid>(true);
+        float cell = grid ? grid.cellSize.x : 1f;
+        int maxCol = -1;
+        foreach (var tm in chunk.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true))
+            foreach (var p in tm.cellBounds.allPositionsWithin)
+                if (p.x > maxCol && tm.HasTile(p)) maxCol = p.x;
+        return Mathf.Max(chunk.length, (maxCol + 1) * cell + chunk.exitGap);
     }
 
     /// After the workshop is written: save the measured chunks as prefabs, rebuild the zones, report.
@@ -376,6 +434,82 @@ public static class EndlessChunkBuilder
     }
 
     static ChunkDefinition LoadDef(string id) => AssetDatabase.LoadAssetAtPath<ChunkDefinition>($"{ChunkDir}/{id}.asset");
+
+    // ================================================================ prefabs edited directly (not in the workshop)
+    static System.DateTime workshopSavedBefore = System.DateTime.MinValue;
+
+    static System.DateTime WorkshopFileTime() =>
+        System.IO.File.Exists(WorkshopPath) ? System.IO.File.GetLastWriteTime(WorkshopPath) : System.DateTime.MinValue;
+
+    static string FileHash(string path)
+    {
+        if (string.IsNullOrEmpty(path) || !System.IO.File.Exists(path)) return "";
+        using (var md5 = System.Security.Cryptography.MD5.Create())
+            return BitConverter.ToString(md5.ComputeHash(System.IO.File.ReadAllBytes(path)));
+    }
+
+    /// True if the chunk's prefab file was changed after the workshop last wrote it (someone edited the prefab itself).
+    /// Uses the fingerprint stored at the last workshop save; for prefabs saved before fingerprints existed, a prefab
+    /// written more than a minute after the workshop's last save counts as edited.
+    public static bool EditedOutsideWorkshop(ChunkDefinition def, System.DateTime workshopSaved)
+    {
+        if (!def || !def.prefab) return false;
+        string path = AssetDatabase.GetAssetPath(def.prefab);
+        if (!System.IO.File.Exists(path)) return false;
+        if (!string.IsNullOrEmpty(def.savedPrefabHash)) return FileHash(path) != def.savedPrefabHash;
+        return workshopSaved != System.DateTime.MinValue &&
+               System.IO.File.GetLastWriteTime(path) > workshopSaved.AddSeconds(60);
+    }
+
+    [MenuItem("Fox Memory/Endless/Pull Prefab Edits into Workshop", priority = 20)]
+    static void PullPrefabEdits()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogError("[EndlessChunks] Exit Play Mode first."); return; }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var savedAt = WorkshopFileTime();
+        var ws = OpenWorkshop(createIfMissing: false);
+        if (!ws.IsValid()) { Debug.LogError("[EndlessChunks] No workshop yet."); return; }
+        var edited = WorkshopChunks(ws).Select(c => (chunk: c, def: LoadDef(c.name)))
+                                       .Where(t => EditedOutsideWorkshop(t.def, savedAt)).ToList();
+        if (edited.Count == 0)
+        {
+            Debug.Log("[EndlessChunks] No prefab was edited outside the workshop: nothing to pull.");
+            return;
+        }
+        string list = string.Join("\n", edited.Select(t => "- " + t.chunk.name));
+        if (!EditorUtility.DisplayDialog("Pull prefab edits into the workshop?",
+                "These chunk prefabs were edited directly, so the workshop has an older version:\n\n" + list +
+                "\n\nThe workshop's copy of each is replaced by the prefab as it is now (your prefab edits). A backup of the " +
+                "workshop is saved first (Assets/Endless/Backups) and Ctrl/Cmd+Z undoes it.",
+                "Pull into the workshop", "Cancel"))
+            return;
+        string backup = BackupWorkshop();
+        foreach (var (old, def) in edited)
+        {
+            var parent = old.transform.parent;
+            int sibling = old.transform.GetSiblingIndex();
+            Vector3 pos = old.transform.position;
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(def.prefab.gameObject, ws);
+            PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.OutermostRoot, InteractionMode.AutomatedAction);
+            go.name = def.id;
+            go.transform.SetParent(parent, false);
+            go.transform.position = pos;
+            go.transform.SetSiblingIndex(sibling);
+            var chunk = go.GetComponent<EndlessChunk>();
+            if (chunk.templates) chunk.templates.gameObject.SetActive(true);   // visible / editable in the workshop
+            Undo.RegisterCreatedObjectUndo(go, "Pull prefab edits");
+            Undo.DestroyObjectImmediate(old.gameObject);
+            def.savedPrefabHash = FileHash(AssetDatabase.GetAssetPath(def.prefab));   // workshop and prefab agree again
+            EditorUtility.SetDirty(def);
+            EndlessWorkshopAutoApply.MarkChanged(def.id);
+        }
+        ArrangeWorkshop(ws, onlyIfCrowded: true, undo: true);   // a pulled chunk may be wider than before
+        AssetDatabase.SaveAssets();
+        EditorSceneManager.MarkSceneDirty(ws);
+        EditorSceneManager.SaveScene(ws);
+        Debug.Log($"[EndlessChunks] Pulled {edited.Count} prefab edit(s) into the workshop ({string.Join(", ", edited.Select(t => t.chunk.name))}). " +
+                  $"Backup of the workshop before: {backup}");
+    }
 
     // ================================================================ workshop scene
     public const string WorkshopPath = RootDir + "/ChunkWorkshop.unity";
@@ -711,6 +845,14 @@ public static class EndlessChunkBuilder
     static ChunkDefinition SavePrefab(EndlessChunk chunk, bool log = true)
     {
         string id = chunk.name;
+        var existingDef = LoadDef(id);
+        if (EditedOutsideWorkshop(existingDef, workshopSavedBefore))
+        {
+            Debug.LogWarning($"[EndlessChunks] {id}: its prefab was edited directly, so the workshop's older copy was NOT " +
+                             "saved over it. Run 'Fox Memory > Endless > Pull Prefab Edits into Workshop' to bring your prefab " +
+                             "edits into the workshop (or delete the prefab file to let the workshop win).");
+            return existingDef;
+        }
         var copy = Object.Instantiate(chunk.gameObject);
         copy.name = id;
         copy.transform.SetParent(null, false);
@@ -749,6 +891,7 @@ public static class EndlessChunkBuilder
         def.exitGap = chunk.exitGap;
         def.obstacleCount = enemies + hazards;
         def.collectibleCount = items;
+        def.savedPrefabHash = FileHash(prefabPath);
         EditorUtility.SetDirty(def);
         if (log) Debug.Log($"[EndlessChunks] {id}: saved ({def.zone}, {def.difficulty}) {def.length:0.##} u, ground {def.entryHeight:0.###} -> " +
                            $"{(def.exitIsOpen ? "gap after " : "")}{def.exitHeight:0.###}, {enemies} enemies, {hazards} hazards, {items} collectibles.");
@@ -811,9 +954,13 @@ public static class EndlessChunkBuilder
     }
 
     /// A slope tile: its collider follows a physics outline with a slanted edge (Sunny Land tiles 11-14, 33...).
+    /// Only a real slope counts: a slanted edge spanning at least half the tile's width and a quarter of its height
+    /// (Sunny Land 11-14: 1 x 0.5 tile, 33: 1 x 1). Ground / platform end caps with small bevelled corners don't.
     static bool IsSlope(TileBase tile)
     {
         if (!(tile is Tile t) || !t.sprite || t.colliderType != Tile.ColliderType.Sprite) return false;
+        Vector2 size = t.sprite.bounds.size;
+        if (size.x <= 0f || size.y <= 0f) return false;
         var points = new List<Vector2>();
         for (int s = 0; s < t.sprite.GetPhysicsShapeCount(); s++)
         {
@@ -822,7 +969,8 @@ public static class EndlessChunkBuilder
             for (int i = 0; i < points.Count; i++)
             {
                 Vector2 a = points[i], b = points[(i + 1) % points.Count];
-                if (Mathf.Abs(a.x - b.x) > 0.01f && Mathf.Abs(a.y - b.y) > 0.01f) return true;
+                float dx = Mathf.Abs(a.x - b.x) / size.x, dy = Mathf.Abs(a.y - b.y) / size.y;
+                if (dx >= 0.5f && dy >= 0.25f) return true;
             }
         }
         return false;
