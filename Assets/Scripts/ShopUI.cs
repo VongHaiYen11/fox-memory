@@ -56,9 +56,11 @@ public sealed class ShopUI : MonoBehaviour
 
     static bool bootstrapTried;
 
-    static Sprite LoadSprite(string name)
+    StoryDialogTheme theme;
+
+    Sprite LoadSprite(string name, bool useTheme = true)
     {
-        var sprite = Resources.Load<Sprite>(SpriteFolder + name);
+        var sprite = useTheme ? theme.Load(name) : Resources.Load<Sprite>(SpriteFolder + name);
         if (sprite == null)
             Debug.LogWarning($"[ShopUI] Missing 'Assets/Resources/{SpriteFolder}{name}.png'. " +
                              "Run 'Fox Memory > Copy Shop UI Sprites' in the editor.");
@@ -124,6 +126,7 @@ public sealed class ShopUI : MonoBehaviour
     void Awake()
     {
         player = FindAnyObjectByType<FoxyController>();
+        theme = FindAnyObjectByType<StoryChapterFinish>()?.DialogTheme ?? default;
         Build();
         built = true;
         ShopInventory.Changed += RefreshAll;
@@ -248,7 +251,7 @@ public sealed class ShopUI : MonoBehaviour
             hotButtons[i] = button;
 
             var frame = NewRect("Frame", root.transform).AddComponent<Image>();
-            frame.sprite = LoadSprite(SlotSprite);
+            frame.sprite = LoadSprite(SlotSprite, false);
             frame.type = Image.Type.Sliced;
             frame.color = new Color(1f, 1f, 1f, 0.92f);
             Stretch(frame.rectTransform);
@@ -296,7 +299,7 @@ public sealed class ShopUI : MonoBehaviour
         windowImage.sprite = LoadSprite(WindowSprite);
         windowImage.type = Image.Type.Sliced;
 
-        shopTitle = MakeText(window, "Title", "SHOP", 128, font, Ink, TextAnchor.MiddleCenter);
+        shopTitle = MakeText(window, "Title", "SHOP", 128, font, theme.Ink, TextAnchor.MiddleCenter);
         shopTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
         shopTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
         shopTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -437,7 +440,7 @@ public sealed class ShopUI : MonoBehaviour
             itemPreview.rectTransform.pivot = new Vector2(0.5f, 0.5f);
         itemPreview.rectTransform.sizeDelta = new Vector2(76f, 76f);
 
-        itemTitle = MakeText(content, "Name", "", 64, font, Ink, TextAnchor.MiddleCenter);
+        itemTitle = MakeText(content, "Name", "", 64, font, theme.Ink, TextAnchor.MiddleCenter);
         itemTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
         itemTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
         itemTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -445,7 +448,7 @@ public sealed class ShopUI : MonoBehaviour
         itemTitle.rectTransform.sizeDelta = new Vector2(0f, 56f);
         itemTitle.gameObject.AddComponent<BitmapTextPixelScale>();
 
-        ownedLabel = MakeText(content, "Owned", "", 32, font, PaperDim, TextAnchor.MiddleCenter);
+        ownedLabel = MakeText(content, "Owned", "", 32, font, theme.MutedInk, TextAnchor.MiddleCenter);
         ownedLabel.rectTransform.anchorMin = new Vector2(0f, 1f);
         ownedLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
         ownedLabel.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -453,7 +456,7 @@ public sealed class ShopUI : MonoBehaviour
         ownedLabel.rectTransform.sizeDelta = new Vector2(0f, 34f);
         ownedLabel.gameObject.AddComponent<BitmapTextPixelScale>();
 
-        itemDescription = MakeText(content, "Description", "", 32, font, Ink, TextAnchor.UpperCenter);
+        itemDescription = MakeText(content, "Description", "", 32, font, theme.Ink, TextAnchor.UpperCenter);
         itemDescription.rectTransform.anchorMin = new Vector2(0f, 0f);
         itemDescription.rectTransform.anchorMax = new Vector2(1f, 1f);
         itemDescription.rectTransform.offsetMin = new Vector2(0f, 172f);
@@ -584,7 +587,7 @@ public sealed class ShopUI : MonoBehaviour
             // Items are never dimmed; only the price turns red when it cannot be afforded.
             slotIcons[i].color = Color.white;
             slotPriceLabels[i].text = ShopInventory.Price(item).ToString();
-            slotPriceLabels[i].color = ShopInventory.CanAfford(item) ? Ink : new Color(0.72f, 0.25f, 0.22f, 1f);
+            slotPriceLabels[i].color = ShopInventory.CanAfford(item) ? theme.Ink : new Color(0.72f, 0.25f, 0.22f, 1f);
         }
 
         var current = (ShopItem)selected;
@@ -597,11 +600,11 @@ public sealed class ShopUI : MonoBehaviour
 
         buyButton.interactable = canBuy;
         buyLabel.text = "Buy";
-        buyLabel.color = canBuy ? Ink : PaperDim;
+        buyLabel.color = canBuy ? theme.Ink : theme.MutedInk;
 
         // Wallet line just above the button: how many gems Foxy has right now.
         buyHint.text = "You have: " + GameSession.Gems + " gems";
-        buyHint.color = canBuy ? PaperDim : new Color(0.72f, 0.25f, 0.22f, 1f);
+        buyHint.color = canBuy ? theme.MutedInk : new Color(0.72f, 0.25f, 0.22f, 1f);
     }
 
     // ------------------------------------------------------------ helpers
@@ -635,7 +638,7 @@ public sealed class ShopUI : MonoBehaviour
         return text;
     }
 
-    static Button MakeTextButton(Transform parent, string name, string label, Font font)
+    Button MakeTextButton(Transform parent, string name, string label, Font font)
     {
         var go = NewRect(name, parent);
         var image = go.AddComponent<Image>();
@@ -652,14 +655,14 @@ public sealed class ShopUI : MonoBehaviour
         };
         image.sprite = LoadSprite(ButtonNormalSprite);
 
-        var text = MakeText(go.transform, "Label", label, 48, font, Ink, TextAnchor.MiddleCenter);
+        var text = MakeText(go.transform, "Label", label, 48, font, theme.Ink, TextAnchor.MiddleCenter);
         Stretch(text.rectTransform);
         text.gameObject.AddComponent<BitmapTextPixelScale>();
 
         return button;
     }
 
-    static Button MakeIconButton(Transform parent, string name, string spriteName, Vector2 position, float size = 64f)
+    Button MakeIconButton(Transform parent, string name, string spriteName, Vector2 position, float size = 64f)
     {
         var go = NewRect(name, parent);
         var rect = (RectTransform)go.transform;

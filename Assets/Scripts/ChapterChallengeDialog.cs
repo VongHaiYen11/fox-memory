@@ -10,11 +10,15 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
 {
     protected const int RequiredPieces = 4;
     protected const string Art = "ShopUI/";
-    protected static readonly Color Ink = new Color32(66, 38, 34, 255);
+    protected Color Ink => theme.Ink;
+    protected Color MutedInk => theme.MutedInk;
+    private StoryDialogTheme theme;
     protected RectTransform page;
     private RectTransform overlay;
     private Font font;
     private float previousTimeScale;
+
+    internal void SetTheme(StoryDialogTheme value) => theme = value;
 
     protected bool TryOpen(string title)
     {
@@ -130,7 +134,7 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
 
     protected virtual void OnDestroy() => Close();
 
-    protected static Sprite LoadSprite(string name) => Resources.Load<Sprite>(Art + name);
+    protected Sprite LoadSprite(string name) => theme.Load(name);
 
     protected static RectTransform Rect(string name, Transform parent, float x, float y, float width, float height)
     {
@@ -150,7 +154,7 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         return rect;
     }
 
-    protected static Image Frame(Transform parent, string name, string sprite, float x, float y, float width, float height)
+    protected Image Frame(Transform parent, string name, string sprite, float x, float y, float width, float height)
     {
         var image = Rect(name, parent, x, y, width, height).gameObject.AddComponent<Image>();
         image.sprite = LoadSprite(sprite);

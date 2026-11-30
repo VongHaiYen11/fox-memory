@@ -22,15 +22,16 @@ public sealed class LevelIntroDialog : MonoBehaviour
     const string ButtonPressedSprite = "button_cream_pressed";
     const string QuestionSprite = "icon_question";
 
-    static readonly Color Ink = new Color32(0x42, 0x26, 0x22, 255);
-    static readonly Color PaperDim = new Color32(0xD5, 0xCE, 0xBA, 255);
+    StoryDialogTheme theme;
+    Color Ink => theme.Ink;
+    Color PaperDim => theme.MutedInk;
 
     static bool bootstrapTried;
     static bool shownThisScene;
 
-    static Sprite LoadSprite(string name)
+    Sprite LoadSprite(string name)
     {
-        var sprite = Resources.Load<Sprite>(SpriteFolder + name);
+        var sprite = theme.Load(name);
         if (sprite == null)
             Debug.LogWarning($"[LevelIntro] Missing 'Assets/Resources/{SpriteFolder}{name}.png'.");
         return sprite;
@@ -67,6 +68,7 @@ public sealed class LevelIntroDialog : MonoBehaviour
     // ------------------------------------------------------------ build
     void Build()
     {
+        theme = FindAnyObjectByType<StoryChapterFinish>()?.DialogTheme ?? default;
         var font = Resources.Load<Font>(SpriteFolder + "Monogram Bitmap");
         if (font == null)
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -159,7 +161,14 @@ public sealed class LevelIntroDialog : MonoBehaviour
         }
 
         foreach (var carrier in FindObjectsByType<ItemCarrier>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            found.Add(CollectibleKind.Secret);
+        {
+            var item = carrier.itemPrefab;
+            if (item == null || !item.TryGetComponent<Collectible>(out var collectible) ||
+                collectible.type != CollectibleType.Memory)
+                continue;
+            var sprite = item.GetComponentInChildren<SpriteRenderer>()?.sprite;
+            found.Add(LevelCollectibles.Identify(item.name, sprite != null ? sprite.name : null));
+        }
 
         found.Sort((a, b) => a.CompareTo(b));
         return found;
@@ -276,7 +285,7 @@ public sealed class LevelIntroDialog : MonoBehaviour
         return text;
     }
 
-    static Button MakeTextButton(Transform parent, string name, Font font)
+    Button MakeTextButton(Transform parent, string name, Font font)
     {
         var go = NewRect(name, parent);
         var image = go.AddComponent<Image>();

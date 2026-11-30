@@ -14,6 +14,9 @@ public sealed class StoryCompletionDialog : MonoBehaviour
     private bool paused;
     private bool leaving;
 
+    internal Sprite PanelSprite => message.transform.parent.GetComponent<Image>().sprite;
+    internal Color Ink => message.color;
+
     public void Show(int chapter)
     {
         int nextChapter = chapter + 1;

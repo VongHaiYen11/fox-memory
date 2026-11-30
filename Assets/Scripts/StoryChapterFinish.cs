@@ -9,16 +9,28 @@ public sealed class StoryChapterFinish : MonoBehaviour
     private bool finished;
     private Level1Challenge drawing;
     private Level2Challenge rose;
+    private Level3Challenge wheat;
+
+    internal StoryDialogTheme DialogTheme => new StoryDialogTheme(chapter, completionDialog.PanelSprite, completionDialog.Ink);
 
     private void Start()
     {
         if (chapter == 1)
         {
             drawing = gameObject.AddComponent<Level1Challenge>();
+            drawing.SetTheme(DialogTheme);
             drawing.PlaceHints();
         }
         else if (chapter == 2)
+        {
             rose = gameObject.AddComponent<Level2Challenge>();
+            rose.SetTheme(DialogTheme);
+        }
+        else if (chapter == 3)
+        {
+            wheat = gameObject.AddComponent<Level3Challenge>();
+            wheat.SetTheme(DialogTheme);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -31,6 +43,8 @@ public sealed class StoryChapterFinish : MonoBehaviour
             drawing.Open(CompleteChapter);
         else if (rose != null)
             rose.Open(CompleteChapter);
+        else if (wheat != null)
+            wheat.Open(CompleteChapter);
         else
             CompleteChapter();
     }
