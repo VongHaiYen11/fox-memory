@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,6 +11,15 @@ public sealed class QuitConfirmation : MonoBehaviour
     [SerializeField] private CanvasGroup menuButtons;
 
     private Color cancelColor;
+    private Action confirmAction;
+
+    public void ShowFor(Button returnButton, CanvasGroup controls, Action action)
+    {
+        menuQuitButton = returnButton;
+        menuButtons = controls;
+        confirmAction = action;
+        Show();
+    }
 
     public void Show()
     {
@@ -21,6 +31,7 @@ public sealed class QuitConfirmation : MonoBehaviour
 
     public void Cancel()
     {
+        confirmAction = null;
         SetCancelHovered(false);
         dialog.SetActive(false);
         menuButtons.interactable = true;
@@ -36,6 +47,17 @@ public sealed class QuitConfirmation : MonoBehaviour
 
     public void Confirm()
     {
+        if (!dialog.activeSelf)
+            return;
+
+        if (confirmAction != null)
+        {
+            var action = confirmAction;
+            Cancel();
+            action();
+            return;
+        }
+
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
