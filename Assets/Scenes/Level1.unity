@@ -10167,6 +10167,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4687788125779748140, guid: ba70658bf8bddbc459422efb10887880, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2626801867779501899, guid: f36a88177834dec4ea6527ae353cfa79, type: 3}
     - target: {fileID: 6736118984190488874, guid: ba70658bf8bddbc459422efb10887880, type: 3}
       propertyPath: m_Name
       value: Level Settings
@@ -36359,6 +36363,7 @@ MonoBehaviour:
   livesIcon: {fileID: 21300000, guid: 52e44f3993d9b458cb0fb81fd87eaee0, type: 3}
   cherryIcon: {fileID: 21300000, guid: 0a1b4ab9724254f7297bd504529c5892, type: 3}
   gemIcon: {fileID: 21300000, guid: c03c1455bc3d04feeafe1966ef9d543c, type: 3}
+  uiFont: {fileID: 12800000, guid: 1561fecfe502bda42ac16c572b596f12, type: 2}
 --- !u!4 &1367616945
 Transform:
   m_ObjectHideFlags: 0

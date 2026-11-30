@@ -10,7 +10,8 @@ public sealed class StoryChapterFinish : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (finished || other.GetComponentInParent<FoxyController>() == null)
+        var player = other.GetComponentInParent<FoxyController>();
+        if (finished || player == null || player.IsDead || Time.timeScale <= 0f)
             return;
 
         finished = true;

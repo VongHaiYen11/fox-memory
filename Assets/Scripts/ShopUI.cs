@@ -1,0 +1,679 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+/// Shop panel + item hotbar for the four gem-bought power-ups.
+///
+/// Built entirely at runtime from the Cozy Pixel UI Kit sprites in Assets/Resources/ShopUI:
+///   - a cart button (icon_cart = the kit's "icons_sheet_33") sits next to the settings gear,
+///     spaced the same way the HUD counters are spaced on the left;
+///   - the shop window sells 4 items for gems;
+///   - a vertical hotbar on the left edge shows the owned items with their count ("xN");
+///     clicking one uses it and starts its timed effect on Foxy.
+[DefaultExecutionOrder(50)]
+public sealed class ShopUI : MonoBehaviour
+{
+    const string SpriteFolder = "ShopUI/";
+    const string CartSprite = "icon_cart";
+    const string CloseSprite = "icon_close";
+    const string WindowSprite = "window_cream";
+    const string SlotSprite = "slot_cream_normal";
+    const string SlotSelectedSprite = "slot_cream_selected";
+    const string ButtonNormalSprite = "button_cream_normal";
+    const string ButtonHoverSprite = "button_cream_hover";
+    const string ButtonPressedSprite = "button_cream_pressed";
+    const string ButtonDisabledSprite = "button_cream_disabled";
+    const string HudGemSprite = "icon_gem";
+
+    // Match the HUD on the left: icons are 48 px and slots are 150 px apart.
+    const float HudIconSize = 48f;
+    const float HudSlotSpacing = 116f;  // gap between the cart and the gear
+    const float HudTopInset = 20f;
+    const float HudSideInset = 24f;
+    const float CartIconSize = 76f;
+
+    // Hotbar: vertical strip centred on the screen, nudged right so it clears the level edge.
+    const float HotbarSideInset = 36f;
+    const float HotbarRowStep = 76f;
+
+    static readonly string[] ItemSprites = { "item_redpotion", "item_greenpotion", "item_shield", "item_sword" };
+
+    static readonly string[] ItemNames = { "Red Potion", "Green Potion", "Shield", "Sword" };
+
+    static readonly string[] ItemDescriptions =
+    {
+        "Fly freely for 5 seconds: steer left/right and rise or dive.",
+        "Flip gravity for 5 seconds and run along the ceiling.",
+        "No hearts are lost for 10 seconds, though you still get knocked back.",
+        "Enemies die on contact for 12 seconds. A sword follows Foxy.",
+    };
+
+    const int SortingOrder = 300;
+
+    static readonly Color Ink = new Color32(0x42, 0x26, 0x22, 255);
+    static readonly Color PaperDim = new Color32(0xD5, 0xCE, 0xBA, 255);
+
+    static bool bootstrapTried;
+
+    static Sprite LoadSprite(string name)
+    {
+        var sprite = Resources.Load<Sprite>(SpriteFolder + name);
+        if (sprite == null)
+            Debug.LogWarning($"[ShopUI] Missing 'Assets/Resources/{SpriteFolder}{name}.png'. " +
+                             "Run 'Fox Memory > Copy Shop UI Sprites' in the editor.");
+        return sprite;
+    }
+
+    static Font LoadFont()
+    {
+        var font = Resources.Load<Font>(SpriteFolder + "Monogram Bitmap");
+        return font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Bootstrap()
+    {
+        if (bootstrapTried)
+            return;
+        bootstrapTried = true;
+
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += (scene, mode) => CreateForScene();
+        CreateForScene();
+    }
+
+    static void CreateForScene()
+    {
+        if (FindAnyObjectByType<FoxyController>() == null)
+            return; // menus and other non-playable scenes
+
+        if (FindAnyObjectByType<ShopUI>() != null)
+            return;
+
+        new GameObject("Shop UI").AddComponent<ShopUI>();
+    }
+
+    // ------------------------------------------------------------ state
+    GameObject panel;
+    Text shopTitle;
+    readonly Image[] slotFrames = new Image[ShopInventory.ItemCount];
+    readonly Image[] slotIcons = new Image[ShopInventory.ItemCount];
+    readonly Button[] slotButtons = new Button[ShopInventory.ItemCount];
+    readonly Text[] slotPriceLabels = new Text[ShopInventory.ItemCount];
+    Text itemTitle;
+    Text itemDescription;
+    Image itemPreview;
+    Text ownedLabel;
+    Button buyButton;
+    Text buyLabel;
+    Text buyHint;
+
+    // Left-edge hotbar.
+    readonly Image[] hotFrames = new Image[ShopInventory.ItemCount];
+    readonly Image[] hotIcons = new Image[ShopInventory.ItemCount];
+    readonly Text[] hotCounts = new Text[ShopInventory.ItemCount];
+    readonly GameObject[] hotRoots = new GameObject[ShopInventory.ItemCount];
+    readonly Button[] hotButtons = new Button[ShopInventory.ItemCount];
+
+    FoxyController player;
+    bool open;
+    bool built;
+    float previousTimeScale = 1f;
+    int selected;
+
+    void Awake()
+    {
+        player = FindAnyObjectByType<FoxyController>();
+        Build();
+        built = true;
+        ShopInventory.Changed += RefreshAll;
+        GameSession.Changed += RefreshAll;
+        RefreshAll();
+    }
+
+    void OnDestroy()
+    {
+        ShopInventory.Changed -= RefreshAll;
+        GameSession.Changed -= RefreshAll;
+    }
+
+    // ------------------------------------------------------------ build
+    void Build()
+    {
+        var font = LoadFont();
+
+        var canvas = gameObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = SortingOrder;
+
+        var scaler = gameObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 1f;
+
+        gameObject.AddComponent<GraphicRaycaster>();
+
+        if (EventSystem.current == null)
+        {
+            var events = new GameObject("Shop Event System");
+            events.transform.SetParent(transform, false);
+            events.AddComponent<EventSystem>();
+            events.AddComponent<InputSystemUIInputModule>();
+        }
+
+        AddCartButton(font);
+        BuildHotbar(font);
+        panel = BuildPanel(font);
+        panel.SetActive(false);
+    }
+
+    /// Cart sits one HUD slot to the left of the gear; the gear itself is nudged left a little.
+    void AddCartButton(Font font)
+    {
+        RectTransform parent = null;
+        var gear = FindAnyObjectByType<LevelPauseMenu>()?.GearButton;
+        if (gear == null)
+            gear = FindGearButton();
+
+        if (gear != null)
+        {
+            var gearRect = (RectTransform)gear.transform;
+            parent = gearRect.parent as RectTransform;
+
+            // Same right inset as the HUD's 24 px left inset, 72 px lower than the top edge,
+            // then the same 150 px pitch the HUD uses between counters.
+            gearRect.anchorMin = gearRect.anchorMax = gearRect.pivot = new Vector2(1f, 1f);
+            gearRect.anchoredPosition = new Vector2(-HudSideInset, -HudTopInset);
+        }
+
+        if (parent == null)
+            parent = FindHudCanvas();
+        if (parent == null)
+            parent = CreateFallbackCanvas();
+
+        var cart = MakeIconButton(parent, "Shop Cart", CartSprite,
+            new Vector2(-(HudSideInset + HudSlotSpacing), -HudTopInset), CartIconSize);
+        cart.onClick.AddListener(Toggle);
+    }
+
+    static Button FindGearButton()
+    {
+        foreach (var button in FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (button.name == "Settings Gear")
+                return button;
+        return null;
+    }
+
+    static RectTransform FindHudCanvas()
+    {
+        foreach (var candidate in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (candidate.name == "HUD Canvas" && candidate.renderMode == RenderMode.ScreenSpaceOverlay)
+                return (RectTransform)candidate.transform;
+        return null;
+    }
+
+    static RectTransform CreateFallbackCanvas()
+    {
+        var go = new GameObject("Shop Canvas", typeof(RectTransform), typeof(Canvas),
+            typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var canvas = go.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = SortingOrder - 1;
+        var scaler = go.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 1f;
+        return (RectTransform)go.transform;
+    }
+
+    /// Vertical list on the left edge: icon + "xN", click to use. Hidden while empty.
+    void BuildHotbar(Font font)
+    {
+        for (int i = 0; i < ShopInventory.ItemCount; i++)
+        {
+            int index = i;
+
+            var root = NewRect("Hotbar " + i, transform);
+            var rect = (RectTransform)root.transform;
+            // Anchored to the left edge, vertically centred: 4 rows straddle the middle.
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 0.5f);
+            float rowOffset = (1.5f - i) * HotbarRowStep;
+            rect.anchoredPosition = new Vector2(HotbarSideInset, rowOffset);
+            rect.sizeDelta = new Vector2(190f, 80f);
+            hotRoots[i] = root;
+
+            var button = root.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.onClick.AddListener(() => UseFromHotbar(index));
+            hotButtons[i] = button;
+
+            var frame = NewRect("Frame", root.transform).AddComponent<Image>();
+            frame.sprite = LoadSprite(SlotSprite);
+            frame.type = Image.Type.Sliced;
+            frame.color = new Color(1f, 1f, 1f, 0.92f);
+            Stretch(frame.rectTransform);
+            hotFrames[i] = frame;
+
+            var iconGo = NewRect("Icon", root.transform);
+            var iconRect = (RectTransform)iconGo.transform;
+            iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0f, 0.5f);
+            iconRect.anchoredPosition = new Vector2(12f, 0f);
+            iconRect.sizeDelta = new Vector2(52f, 52f);
+            var icon = iconGo.AddComponent<Image>();
+            icon.sprite = LoadSprite(ItemSprites[i]);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            hotIcons[i] = icon;
+
+            var count = MakeText(root.transform, "Count", "x0", 48, font, Ink, TextAnchor.MiddleLeft);
+            count.rectTransform.anchorMin = count.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            count.rectTransform.pivot = new Vector2(0f, 0.5f);
+            count.rectTransform.anchoredPosition = new Vector2(76f, -2f);
+            count.rectTransform.sizeDelta = new Vector2(100f, 60f);
+            count.gameObject.AddComponent<BitmapTextPixelScale>();
+            hotCounts[i] = count;
+        }
+    }
+
+    // ------------------------------------------------------------ shop panel
+    GameObject BuildPanel(Font font)
+    {
+        var root = NewRect("Shop Panel", transform);
+        Stretch((RectTransform)root.transform);
+
+        var dim = root.AddComponent<Image>();
+        dim.color = new Color(0.054f, 0.035f, 0.043f, 0.72f);
+        var dimButton = root.AddComponent<Button>();
+        dimButton.transition = Selectable.Transition.None;
+        dimButton.onClick.AddListener(Close);
+
+        var windowGo = NewRect("Window", root.transform);
+        var window = (RectTransform)windowGo.transform;
+        window.anchorMin = window.anchorMax = window.pivot = new Vector2(0.5f, 0.5f);
+        window.sizeDelta = new Vector2(860f, 740f);
+
+        var windowImage = windowGo.AddComponent<Image>();
+        windowImage.sprite = LoadSprite(WindowSprite);
+        windowImage.type = Image.Type.Sliced;
+
+        shopTitle = MakeText(window, "Title", "SHOP", 128, font, Ink, TextAnchor.MiddleCenter);
+        shopTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
+        shopTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
+        shopTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
+        shopTitle.rectTransform.anchoredPosition = new Vector2(0f, -10f);
+        shopTitle.rectTransform.sizeDelta = new Vector2(-150f, 136f);
+        shopTitle.gameObject.AddComponent<BitmapTextPixelScale>();
+
+        // (The gem balance row was removed: the count now lives in the details panel.)
+
+        var close = MakeIconButton(window, "Close", CloseSprite, new Vector2(-10f, -10f), 56f);
+        close.onClick.AddListener(Close);
+
+        BuildSlots(window, font);
+        BuildDetails(window, font);
+
+
+
+        return root;
+    }
+
+    void BuildSlots(RectTransform window, Font font)
+    {
+        // Left column: the four items stacked vertically, starting below the gem balance.
+        var gridGo = NewRect("Slots", window);
+        var grid = (RectTransform)gridGo.transform;
+        grid.anchorMin = grid.anchorMax = grid.pivot = new Vector2(0f, 1f);
+        grid.anchoredPosition = new Vector2(56f, -176f);
+        grid.sizeDelta = new Vector2(160f, 4f * 100f);
+
+        var layout = gridGo.AddComponent<GridLayoutGroup>();
+        layout.cellSize = new Vector2(160f, 92f);
+        layout.spacing = new Vector2(0f, 8f);
+        layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        layout.constraintCount = 1;
+        layout.childAlignment = TextAnchor.UpperLeft;
+
+        for (int i = 0; i < ShopInventory.ItemCount; i++)
+        {
+            int index = i;
+
+            var slotGo = NewRect("Slot " + i, grid);
+            var frame = slotGo.AddComponent<Image>();
+            frame.sprite = LoadSprite(SlotSprite);
+            frame.type = Image.Type.Sliced;
+            slotFrames[i] = frame;
+
+            var iconGo = NewRect("Icon", slotGo.transform);
+            var icon = iconGo.AddComponent<Image>();
+            icon.sprite = LoadSprite(ItemSprites[i]);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = icon.rectTransform.pivot = new Vector2(0f, 0.5f);
+            icon.rectTransform.anchoredPosition = new Vector2(14f, 0f);
+            icon.rectTransform.sizeDelta = new Vector2(64f, 64f);
+            slotIcons[i] = icon;
+
+            // Price row: gem icon on the left, number to its right (side by side, no overlap).
+            var priceGo = NewRect("Price", slotGo.transform);
+            var priceRect = (RectTransform)priceGo.transform;
+            priceRect.anchorMin = priceRect.anchorMax = priceRect.pivot = new Vector2(0f, 0.5f);
+            priceRect.anchoredPosition = new Vector2(86f, -2f);
+            priceRect.sizeDelta = new Vector2(70f, 40f);
+
+            var gemIcon = NewRect("Gem", priceGo.transform).AddComponent<Image>();
+            gemIcon.sprite = LoadSprite(HudGemSprite);
+            gemIcon.preserveAspect = true;
+            gemIcon.raycastTarget = false;
+            gemIcon.rectTransform.anchorMin = gemIcon.rectTransform.anchorMax = gemIcon.rectTransform.pivot = new Vector2(0f, 0.5f);
+            gemIcon.rectTransform.anchoredPosition = new Vector2(0f, 0f);
+            gemIcon.rectTransform.sizeDelta = new Vector2(30f, 26f);
+
+            var price = MakeText(priceGo.transform, "Value", "", 32, font, Ink, TextAnchor.MiddleLeft);
+            price.rectTransform.anchorMin = price.rectTransform.anchorMax = price.rectTransform.pivot = new Vector2(0f, 0.5f);
+            price.rectTransform.anchoredPosition = new Vector2(38f, -2f);
+            price.rectTransform.sizeDelta = new Vector2(40f, 40f);
+            price.horizontalOverflow = HorizontalWrapMode.Overflow;
+            price.gameObject.AddComponent<BitmapTextPixelScale>();
+            slotPriceLabels[i] = price;
+
+            var button = slotGo.AddComponent<Button>();
+            button.targetGraphic = frame;
+            button.transition = Selectable.Transition.ColorTint;
+            button.colors = new ColorBlock
+            {
+                normalColor = Color.white,
+                highlightedColor = new Color(1f, 0.96f, 0.84f, 1f),
+                pressedColor = new Color(0.9f, 0.84f, 0.7f, 1f),
+                selectedColor = Color.white,
+                disabledColor = new Color(0.8f, 0.8f, 0.8f, 0.6f),
+                colorMultiplier = 1f,
+                fadeDuration = 0.1f,
+            };
+            button.onClick.AddListener(() => Select(index));
+            slotButtons[i] = button;
+        }
+    }
+
+    void BuildDetails(RectTransform window, Font font)
+    {
+        const float pad = 24f;   // inner padding between the frame and its contents
+
+        var detailsGo = NewRect("Details", window);
+        var details = (RectTransform)detailsGo.transform;
+        details.anchorMin = new Vector2(0f, 0f);
+        details.anchorMax = new Vector2(1f, 1f);
+        details.offsetMin = new Vector2(292f, 24f);
+        details.offsetMax = new Vector2(-40f, -176f);
+
+        // Framed background for the whole details column.
+        var detailsBg = detailsGo.AddComponent<Image>();
+        detailsBg.sprite = LoadSprite(WindowSprite);
+        detailsBg.type = Image.Type.Sliced;
+        detailsBg.color = Color.white;
+        detailsBg.raycastTarget = false;
+
+        // Contents live inside a padded child so the Buy button never touches the border.
+        var contentGo = NewRect("Content", details);
+        var content = (RectTransform)contentGo.transform;
+        content.anchorMin = Vector2.zero;
+        content.anchorMax = Vector2.one;
+        content.offsetMin = new Vector2(pad, pad);
+        content.offsetMax = new Vector2(-pad, -pad);
+
+        var previewGo = NewRect("Preview", content);
+        var previewFrame = previewGo.AddComponent<Image>();
+        previewFrame.sprite = LoadSprite(SlotSprite);
+        previewFrame.type = Image.Type.Sliced;
+        previewFrame.rectTransform.anchorMin = previewFrame.rectTransform.anchorMax =
+            previewFrame.rectTransform.pivot = new Vector2(0.5f, 1f);
+        previewFrame.rectTransform.anchoredPosition = Vector2.zero;
+        previewFrame.rectTransform.sizeDelta = new Vector2(104f, 104f);
+
+        var itemGo = NewRect("Item", previewGo.transform);
+        itemPreview = itemGo.AddComponent<Image>();
+        itemPreview.preserveAspect = true;
+        itemPreview.raycastTarget = false;
+        itemPreview.rectTransform.anchorMin = itemPreview.rectTransform.anchorMax =
+            itemPreview.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        itemPreview.rectTransform.sizeDelta = new Vector2(76f, 76f);
+
+        itemTitle = MakeText(content, "Name", "", 64, font, Ink, TextAnchor.MiddleCenter);
+        itemTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
+        itemTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
+        itemTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
+        itemTitle.rectTransform.anchoredPosition = new Vector2(0f, -110f);
+        itemTitle.rectTransform.sizeDelta = new Vector2(0f, 56f);
+        itemTitle.gameObject.AddComponent<BitmapTextPixelScale>();
+
+        ownedLabel = MakeText(content, "Owned", "", 32, font, PaperDim, TextAnchor.MiddleCenter);
+        ownedLabel.rectTransform.anchorMin = new Vector2(0f, 1f);
+        ownedLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
+        ownedLabel.rectTransform.pivot = new Vector2(0.5f, 1f);
+        ownedLabel.rectTransform.anchoredPosition = new Vector2(0f, -166f);
+        ownedLabel.rectTransform.sizeDelta = new Vector2(0f, 34f);
+        ownedLabel.gameObject.AddComponent<BitmapTextPixelScale>();
+
+        itemDescription = MakeText(content, "Description", "", 32, font, Ink, TextAnchor.UpperCenter);
+        itemDescription.rectTransform.anchorMin = new Vector2(0f, 0f);
+        itemDescription.rectTransform.anchorMax = new Vector2(1f, 1f);
+        itemDescription.rectTransform.offsetMin = new Vector2(0f, 172f);
+        itemDescription.rectTransform.offsetMax = new Vector2(0f, -216f);
+        itemDescription.horizontalOverflow = HorizontalWrapMode.Wrap;
+        itemDescription.verticalOverflow = VerticalWrapMode.Truncate;
+        // Wrapped text must be re-laid-out on whole pixels or the lines go soft.
+        var descriptionPixels = itemDescription.gameObject.AddComponent<BitmapTextPixelScale>();
+        descriptionPixels.SetWrapAtPixelSize(true);
+
+        buyButton = MakeTextButton(content, "Buy", "Buy", font);
+        var buyRect = (RectTransform)buyButton.transform;
+        buyRect.anchorMin = buyRect.anchorMax = new Vector2(0.5f, 0f);
+        buyRect.pivot = new Vector2(0.5f, 0f);
+        buyRect.anchoredPosition = new Vector2(0f, 24f);
+        buyRect.sizeDelta = new Vector2(220f, 80f);
+        buyButton.onClick.AddListener(BuySelected);
+        buyLabel = buyButton.GetComponentInChildren<Text>();
+
+        buyHint = MakeText(content, "Buy Hint", "", 32, font, PaperDim, TextAnchor.MiddleCenter);
+        buyHint.rectTransform.anchorMin = buyHint.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+        buyHint.rectTransform.pivot = new Vector2(0.5f, 0f);
+        buyHint.rectTransform.anchoredPosition = new Vector2(0f, 120f);
+        buyHint.rectTransform.sizeDelta = new Vector2(0f, 34f);
+        buyHint.horizontalOverflow = HorizontalWrapMode.Overflow;
+        buyHint.gameObject.AddComponent<BitmapTextPixelScale>();
+    }
+
+    // ------------------------------------------------------------ behaviour
+    void Update()
+    {
+        if (!open) return;
+
+        var keyboard = UnityEngine.InputSystem.Keyboard.current;
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            Close();
+    }
+
+    public void Toggle()
+    {
+        if (open) Close();
+        else Open();
+    }
+
+    public void Open()
+    {
+        if (!built || open || Time.timeScale <= 0f)
+            return;
+
+        open = true;
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        panel.SetActive(true);
+        RefreshAll();
+        Select(0);
+        EventSystem.current?.SetSelectedGameObject(slotButtons[selected].gameObject);
+    }
+
+    public void Close()
+    {
+        if (!open)
+            return;
+
+        open = false;
+        panel.SetActive(false);
+        Time.timeScale = previousTimeScale;
+        EventSystem.current?.SetSelectedGameObject(null);
+    }
+
+    void Select(int index)
+    {
+        selected = Mathf.Clamp(index, 0, ShopInventory.ItemCount - 1);
+        RefreshAll();
+    }
+
+    void BuySelected()
+    {
+        ShopInventory.TryBuy((ShopItem)selected);
+        RefreshAll();
+    }
+
+    void UseFromHotbar(int index)
+    {
+        var item = (ShopItem)index;
+        if (!ShopInventory.TryUse(item))
+            return;
+
+        player ??= FindAnyObjectByType<FoxyController>();
+        player?.ActivatePowerUp(item);
+        RefreshAll();
+    }
+
+    void RefreshAll()
+    {
+        if (!built) return;
+
+        RefreshHotbar();
+        RefreshPanel();
+    }
+
+    void RefreshHotbar()
+    {
+        // Always visible: the slots stay on screen even at x0, dimmed so the player knows
+        // they are empty, and light up as soon as the item is bought.
+        for (int i = 0; i < ShopInventory.ItemCount; i++)
+        {
+            int count = ShopInventory.Count((ShopItem)i);
+            bool has = count > 0;
+
+            hotRoots[i].SetActive(true);
+            hotCounts[i].text = "x" + count;
+            hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.75f);
+            hotCounts[i].color = has ? Ink : PaperDim;
+            hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.55f);
+            hotButtons[i].interactable = has;
+        }
+    }
+
+    void RefreshPanel()
+    {
+        if (panel == null) return;
+
+        for (int i = 0; i < ShopInventory.ItemCount; i++)
+        {
+            var item = (ShopItem)i;
+
+            slotFrames[i].sprite = LoadSprite(i == selected ? SlotSelectedSprite : SlotSprite);
+            // Items are never dimmed; only the price turns red when it cannot be afforded.
+            slotIcons[i].color = Color.white;
+            slotPriceLabels[i].text = ShopInventory.Price(item).ToString();
+            slotPriceLabels[i].color = ShopInventory.CanAfford(item) ? Ink : new Color(0.72f, 0.25f, 0.22f, 1f);
+        }
+
+        var current = (ShopItem)selected;
+        bool canBuy = ShopInventory.CanAfford(current);
+
+        itemTitle.text = ItemNames[selected];
+        itemDescription.text = ItemDescriptions[selected];
+        itemPreview.sprite = LoadSprite(ItemSprites[selected]);
+        ownedLabel.text = $"Owned: x{ShopInventory.Count(current)}";
+
+        buyButton.interactable = canBuy;
+        buyLabel.text = "Buy";
+        buyLabel.color = canBuy ? Ink : PaperDim;
+
+        // Wallet line just above the button: how many gems Foxy has right now.
+        buyHint.text = "You have: " + GameSession.Gems + " gems";
+        buyHint.color = canBuy ? PaperDim : new Color(0.72f, 0.25f, 0.22f, 1f);
+    }
+
+    // ------------------------------------------------------------ helpers
+    static GameObject NewRect(string name, Transform parent)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        return go;
+    }
+
+    static void Stretch(RectTransform rect)
+    {
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+    }
+
+    static Text MakeText(Transform parent, string name, string content, int size, Font font, Color color,
+        TextAnchor alignment)
+    {
+        var go = NewRect(name, parent);
+        var text = go.AddComponent<Text>();
+        text.text = content;
+        text.font = font;
+        text.fontSize = size;
+        text.color = color;
+        text.alignment = alignment;
+        text.raycastTarget = false;
+        text.supportRichText = false;
+        return text;
+    }
+
+    static Button MakeTextButton(Transform parent, string name, string label, Font font)
+    {
+        var go = NewRect(name, parent);
+        var image = go.AddComponent<Image>();
+        image.type = Image.Type.Sliced;
+
+        var button = go.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.transition = Selectable.Transition.SpriteSwap;
+        button.spriteState = new SpriteState
+        {
+            highlightedSprite = LoadSprite(ButtonHoverSprite),
+            pressedSprite = LoadSprite(ButtonPressedSprite),
+            disabledSprite = LoadSprite(ButtonDisabledSprite),
+        };
+        image.sprite = LoadSprite(ButtonNormalSprite);
+
+        var text = MakeText(go.transform, "Label", label, 48, font, Ink, TextAnchor.MiddleCenter);
+        Stretch(text.rectTransform);
+        text.gameObject.AddComponent<BitmapTextPixelScale>();
+
+        return button;
+    }
+
+    static Button MakeIconButton(Transform parent, string name, string spriteName, Vector2 position, float size = 64f)
+    {
+        var go = NewRect(name, parent);
+        var rect = (RectTransform)go.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 1f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = new Vector2(size, size);
+
+        var image = go.AddComponent<Image>();
+        image.sprite = LoadSprite(spriteName);
+        image.preserveAspect = true;
+
+        var button = go.AddComponent<Button>();
+        button.targetGraphic = image;
+
+        return button;
+    }
+}

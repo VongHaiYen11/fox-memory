@@ -12,6 +12,25 @@ public sealed class BitmapTextPixelScale : BaseMeshEffect
     private TextGenerator wrappedText;
     private UIVertex[] wrappedQuad;
 
+    public void SetHalfSteps(bool enabled)
+    {
+        if (allowHalfSteps == enabled)
+            return;
+
+        allowHalfSteps = enabled;
+        graphic.SetVerticesDirty();
+    }
+
+    /// Regenerates wrapped text at whole-pixel scale, so multi-line text stays crisp.
+    public void SetWrapAtPixelSize(bool enabled)
+    {
+        if (wrapAtPixelSize == enabled)
+            return;
+
+        wrapAtPixelSize = enabled;
+        graphic.SetVerticesDirty();
+    }
+
     protected override void OnEnable()
     {
         base.OnEnable();

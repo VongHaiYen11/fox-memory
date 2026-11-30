@@ -18,6 +18,7 @@ public static class GameSession
         Cherries = 0;
         Gems = 0;
         Memories = 0;
+        ShopInventory.Clear();
         Changed?.Invoke();
     }
 
@@ -33,5 +34,15 @@ public static class GameSession
     {
         Hearts = Math.Max(0, hearts);
         Changed?.Invoke();
+    }
+
+    public static bool TrySpendGems(int amount)
+    {
+        if (amount <= 0 || Gems < amount)
+            return false;
+
+        Gems -= amount;
+        Changed?.Invoke();
+        return true;
     }
 }

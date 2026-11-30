@@ -92,7 +92,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15a5558ef1737eb4284e3454e27c085a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BitmapTextPixelScale
-  allowHalfSteps: 0
   wrapAtPixelSize: 0
 --- !u!1 &1154779551820113452
 GameObject:
@@ -622,7 +621,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15a5558ef1737eb4284e3454e27c085a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BitmapTextPixelScale
-  allowHalfSteps: 0
   wrapAtPixelSize: 0
 --- !u!1 &7038606350837069895
 GameObject:
@@ -716,7 +714,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15a5558ef1737eb4284e3454e27c085a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BitmapTextPixelScale
-  allowHalfSteps: 0
   wrapAtPixelSize: 0
 --- !u!1 &7704061640135788352
 GameObject:
@@ -810,7 +807,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15a5558ef1737eb4284e3454e27c085a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BitmapTextPixelScale
-  allowHalfSteps: 0
   wrapAtPixelSize: 0
 --- !u!1 &8486896434045151796
 GameObject:

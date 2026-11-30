@@ -16,6 +16,7 @@ public class Collectible : MonoBehaviour
         if (taken || other.GetComponentInParent<FoxyController>() == null) return;
         taken = true;
         GameSession.Collect(type);
+
         var sr = GetComponent<SpriteRenderer>();
         SpriteFx.Spawn(pickupFx, GetComponent<Collider2D>().bounds.center, pickupFxFps, sr ? sr.sortingOrder + 1 : 30);
         Destroy(gameObject);

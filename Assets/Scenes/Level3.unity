@@ -658,6 +658,7 @@ MonoBehaviour:
   livesIcon: {fileID: 21300000, guid: 52e44f3993d9b458cb0fb81fd87eaee0, type: 3}
   cherryIcon: {fileID: 21300000, guid: 0a1b4ab9724254f7297bd504529c5892, type: 3}
   gemIcon: {fileID: 21300000, guid: c03c1455bc3d04feeafe1966ef9d543c, type: 3}
+  uiFont: {fileID: 12800000, guid: 1561fecfe502bda42ac16c572b596f12, type: 2}
 --- !u!4 &112192586
 Transform:
   m_ObjectHideFlags: 0

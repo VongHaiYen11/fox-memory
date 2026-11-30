@@ -8,6 +8,9 @@ public sealed class LevelPauseMenu : MonoBehaviour
     private const string VolumeKey = "FoxMemory.Audio.Volume";
     private const string UnmutedVolumeKey = "FoxMemory.Audio.LastAudibleVolume";
 
+    /// <summary>The gear button in the top-right corner (used by other UI code to sit next to it).</summary>
+    public Button GearButton => gearButton;
+
     [SerializeField] private GameObject dialog;
     [SerializeField] private Button gearButton;
     [SerializeField] private Button muteButton;
