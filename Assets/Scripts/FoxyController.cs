@@ -33,6 +33,11 @@ public class FoxyController : MonoBehaviour
     public float gravityScale = 3f;
     public float maxFallSpeed = 18f;
 
+    [Header("Auto run")]
+    [Tooltip("Foxy runs right on their own at Run Speed and can't turn back; Jump still works. " +
+             "Switched by the AUTO RUN button / R key (AutoRunToggle).")]
+    public bool autoRun = false;
+
     [Header("Health / combat")]
     public int maxHearts = 3;
     public float stompBounce = 11f;
@@ -41,6 +46,11 @@ public class FoxyController : MonoBehaviour
     public float invulnerableTime = 1.4f;
     public float fallDeathY = -4f;
     public float respawnDelay = 1.2f;
+    [Tooltip("Reload the level Respawn Delay after dying (campaign). Endless Mode turns this off and shows its " +
+             "Game Over screen instead (it listens to Died).")]
+    public bool reloadOnDeath = true;
+    /// Raised once when Foxy dies (last heart lost or fell into a pit).
+    public event System.Action Died;
 
     [Header("Collider (standing / crouching)")]
     public Vector2 standSize = new Vector2(0.8f, 1.3f);
@@ -257,8 +267,10 @@ public class FoxyController : MonoBehaviour
         jumpButtonPressed = false;
 
         float inputX = stunned ? 0f : Mathf.Abs(move.x) > 0.2f ? Mathf.Sign(move.x) : 0f;
+        // Auto Run: always forward at full speed; Left/Right (and crouching, which would stop Foxy) are ignored.
+        if (autoRun && !stunned) inputX = 1f;
 
-        bool wantCrouch = !stunned && grounded && crouchHeld;
+        bool wantCrouch = !stunned && grounded && crouchHeld && !autoRun;
         if (wantCrouch != crouching)
         {
             if (wantCrouch || CanStandUp())
@@ -545,7 +557,8 @@ public class FoxyController : MonoBehaviour
         rb.gravityScale = gravityScale;
         rb.linearVelocity = new Vector2(0f, transform.position.y < fallDeathY ? 0f : 9f);
         col.enabled = false;   // fall out of the level
-        Invoke(nameof(Respawn), respawnDelay);
+        Died?.Invoke();
+        if (reloadOnDeath) Invoke(nameof(Respawn), respawnDelay);
     }
 
     void Respawn() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

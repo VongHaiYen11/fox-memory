@@ -40,6 +40,10 @@ public class ChunkSpawner : MonoBehaviour
     public float despawnBehind = 8f;
     [Tooltip("Invisible wall at the start of the oldest chunk, so Foxy can't run back into removed ground.")]
     public bool backWall = true;
+    [Tooltip("Show the AUTO RUN button (and R key) in this scene: Foxy runs forward on their own until it is switched off.")]
+    public bool autoRunButton = true;
+    [Tooltip("Add the run screen (EndlessRun): distance counter, speed ramp, Game Over with best distance.")]
+    public bool runScreen = true;
     public bool logChunks;
 
     /// Furthest Foxy has got from the start (world units).
@@ -127,6 +131,14 @@ public class ChunkSpawner : MonoBehaviour
 
     void Start()
     {
+        if (runScreen && !FindAnyObjectByType<EndlessRun>())
+        {
+            var run = gameObject.AddComponent<EndlessRun>();
+            run.spawner = this;
+            run.player = player ? player.GetComponent<FoxyController>() : null;
+        }
+        if (autoRunButton && !FindAnyObjectByType<AutoRunToggle>())
+            gameObject.AddComponent<AutoRunToggle>().player = player ? player.GetComponent<FoxyController>() : null;
         // Listeners (background, HUD...) subscribe in their Awake/OnEnable; tell them where the run begins.
         UpdatePlayerZone();
         announcedStart = true;
