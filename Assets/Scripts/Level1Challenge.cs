@@ -3,25 +3,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
-public sealed class Level1Challenge : MonoBehaviour
+public sealed class Level1Challenge : ChapterChallengeDialog
 {
-    internal const int RequiredPieces = 4;
     private const int HintPrice = 5;
-    private const string Art = "ShopUI/";
     private const string FirstSpeech = "My drawing was not a picture of a hat. It was a picture of a boa constrictor digesting an elephant";
     private const string SecondSpeech = "Grown-ups never understand anything by themselves, and it is tiresome for children to be always and forever explaining things to them";
-    private static readonly string[] SignNames = { "sign", "sign - hilltop", "sign - danger ahead" };
-    private static readonly string[] Hints =
-    {
-        "It is not something you wear.",
-        "One animal is hidden inside the other.",
-        "The animal inside has a trunk."
-    };
+    private static readonly string[] SignNames = { "sign", "sign - danger ahead" };
+    private static readonly string[] Hints = { "Animal", "Imagination" };
     private static readonly string[] Answers = { "Boa", "Elephant", "Hat", "Box", "Sheep" };
-    private static readonly Color Ink = new Color32(66, 38, 34, 255);
     private static readonly Color Muted = new Color32(119, 88, 73, 255);
     private static readonly Color Selected = new Color32(179, 224, 159, 255);
 
@@ -29,14 +20,12 @@ public sealed class Level1Challenge : MonoBehaviour
     private readonly GameObject[] markers = new GameObject[Hints.Length];
     private readonly HashSet<int> choices = new HashSet<int>();
     private readonly Image[] answerFrames = new Image[Answers.Length];
-    private RectTransform overlay;
-    private RectTransform page;
-    private Font font;
+    private Texture2D[] answerIcons;
+    private bool boughtHint;
     private Texture2D drawing;
     private Button submit;
     private Text feedback;
-    private float previousTimeScale;
-    private Coroutine typing;
+    private Button search;
     private Action complete;
 
     internal void PlaceHints()
@@ -77,34 +66,12 @@ public sealed class Level1Challenge : MonoBehaviour
 
     internal void Open(Action onComplete)
     {
-        if (overlay != null)
+        if (!TryOpen("Level 1 Challenge"))
             return;
 
         complete = onComplete;
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
-        font = Resources.Load<Font>(Art + "Monogram Bitmap") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         drawing = Resources.Load<Texture2D>(Art + "level1_drawing");
-        overlay = new GameObject("Level 1 Challenge", typeof(RectTransform)).GetComponent<RectTransform>();
-        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(overlay.gameObject, gameObject.scene);
-        var canvas = overlay.gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 330;
-        var scaler = overlay.gameObject.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-        overlay.gameObject.AddComponent<GraphicRaycaster>();
-        if (EventSystem.current == null)
-        {
-            var events = new GameObject("Challenge Event System");
-            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(events, gameObject.scene);
-            events.AddComponent<EventSystem>();
-            events.AddComponent<InputSystemUIInputModule>();
-        }
-
-        var dim = Stretch("Dim", overlay).gameObject.AddComponent<Image>();
-        dim.color = new Color(0.054f, 0.035f, 0.043f, 0.74f);
+        answerIcons ??= DrawingAnswerIcons.Create();
         choices.Clear();
         if (GameSession.PuzzlePieces < RequiredPieces)
             ShowSpeech($"Collect all {RequiredPieces} puzzle pieces to unlock the challenge. You have {GameSession.PuzzlePieces}/{RequiredPieces}.", Close);
@@ -124,7 +91,7 @@ public sealed class Level1Challenge : MonoBehaviour
         divider.raycastTarget = false;
 
         Label(panel, "Question", "What do you think this drawing is about?", 48, -320, 243, 600, 80);
-        ShowDrawing(panel, -320, 83, 580, 215, true);
+        AssembleDrawing(panel);
         BuildHints(panel);
 
         Label(panel, "Instructions", "Select two answers", 48, 330, 245, 520, 64);
@@ -132,28 +99,36 @@ public sealed class Level1Challenge : MonoBehaviour
         {
             int answer = index;
             var button = MakeButton(panel, Answers[index], Answers[index], 48,
-                330, 162 - 70 * index, 434, 60, () => ToggleAnswer(answer));
+                330, 164 - 64 * index, 434, 56, () => ToggleAnswer(answer));
             answerFrames[index] = (Image)button.targetGraphic;
+            var icon = Rect(Answers[index] + " Art", button.transform, -153, 0, 48, 48)
+                .gameObject.AddComponent<RawImage>();
+            icon.texture = answerIcons[index];
+            icon.raycastTarget = false;
         }
 
-        feedback = Label(panel, "Answer Feedback", "", 32, 330, -195, 516, 56);
-        submit = MakeButton(panel, "Check Answer", "Check answer", 48, 330, -280, 374, 76, CheckAnswer);
+        feedback = Label(panel, "Answer Feedback", "", 32, 330, -176, 524, 84);
+        submit = MakeButton(panel, "Check Answer", "Check answer", 48, 330, -263, 374, 69, CheckAnswer);
+        search = MakeButton(panel, "Search for hints", "Back to the trail", 32, 330, -335, 322, 52, Close);
+        search.gameObject.SetActive(false);
         RefreshChoices();
     }
 
     private void BuildHints(RectTransform panel)
     {
-        var hintPanel = Frame(panel, "Hint Panel", "slot_cream_normal", -320, -187, 600, 290).rectTransform;
-        var title = Label(hintPanel, "Hint Title", "", 48, 0, 110, 540, 54);
+        var hintPanel = Frame(panel, "Hint Panel", "slot_cream_normal", -320, -203, 600, 322).rectTransform;
+        var title = Label(hintPanel, "Hint Title", "", 48, 0, 123, 540, 54);
         var rows = new Text[Hints.Length];
         for (int index = 0; index < Hints.Length; index++)
         {
             rows[index] = Label(hintPanel, "Hint " + (index + 1), "", 32,
-                0, 57 - 49 * index, 532, 46, TextAnchor.MiddleLeft);
+                -150, 75 - 46 * index, 232, 44, TextAnchor.MiddleLeft);
         }
 
-        var balance = Label(hintPanel, "Gem Balance", "", 32, -145, -109, 270, 50);
-        var buy = MakeButton(hintPanel, "Buy Hint", $"Buy hint: {HintPrice}", 32, 142, -109, 246, 54);
+        var pictureCaption = Label(hintPanel, "Picture Hint Status", "", 32, 137, 66, 258, 47);
+        var picture = ShowDrawing(hintPanel, 137, -27, 245, 92, new Rect(0, 0, 1, 0.5f));
+        var balance = Label(hintPanel, "Gem Balance", "", 32, -145, -118, 270, 50);
+        var buy = MakeButton(hintPanel, "Buy Hint", $"Buy hint: {HintPrice}", 32, 142, -118, 246, 54);
         buy.onClick.AddListener(BuyHint);
         var gem = Rect("Gem", buy.transform, 82, 0, 30, 30).gameObject.AddComponent<Image>();
         gem.sprite = LoadSprite("icon_gem");
@@ -168,19 +143,21 @@ public sealed class Level1Challenge : MonoBehaviour
             for (int index = 0; index < found.Length; index++)
             {
                 if (found[index]) count++;
-                rows[index].text = $"{index + 1}. " + (found[index] ? Hints[index] : "Not found yet");
+                rows[index].text = found[index] ? Hints[index] : "Not found yet";
                 rows[index].color = found[index] ? Ink : Muted;
             }
-            title.text = $"Hints ({count}/{Hints.Length})";
+            title.text = $"Hints ({count + (boughtHint ? 1 : 0)}/3)";
+            pictureCaption.text = boughtHint ? "Picture hint" : "Picture hint locked";
+            picture.gameObject.SetActive(boughtHint);
             balance.text = $"You have: {GameSession.Gems} gems";
-            buy.interactable = count < Hints.Length && GameSession.Gems >= HintPrice;
+            buy.gameObject.SetActive(!boughtHint);
+            buy.interactable = !boughtHint && GameSession.Gems >= HintPrice;
         }
 
         void BuyHint()
         {
-            int index = Array.IndexOf(found, false);
-            if (index >= 0 && GameSession.TrySpendGems(HintPrice))
-                DiscoverHint(index);
+            if (!boughtHint && GameSession.TrySpendGems(HintPrice))
+                boughtHint = true;
             Refresh();
         }
     }
@@ -194,6 +171,7 @@ public sealed class Level1Challenge : MonoBehaviour
             choices.Add(answer);
         }
         feedback.text = "";
+        search.gameObject.SetActive(false);
         RefreshChoices();
     }
 
@@ -215,7 +193,15 @@ public sealed class Level1Challenge : MonoBehaviour
 
         if (!choices.Contains(0) || !choices.Contains(1))
         {
-            feedback.text = "Not quite. Try another pair!";
+            bool missingFreeHint = Array.IndexOf(found, false) >= 0;
+            feedback.text = "Not quite. Try again for free.";
+            if (missingFreeHint && !boughtHint)
+                feedback.text += "\nFind the missing hints or buy the picture hint.";
+            else if (missingFreeHint)
+                feedback.text += "\nFind the missing hints on the trail.";
+            else if (!boughtHint)
+                feedback.text += "\nYou can buy the picture hint.";
+            search.gameObject.SetActive(missingFreeHint);
             choices.Clear();
             RefreshChoices();
             return;
@@ -224,93 +210,73 @@ public sealed class Level1Challenge : MonoBehaviour
         NewPage("Correct Answer");
         var panel = Frame(page, "Window", "window_cream", 0, 0, 960, 810).rectTransform;
         Label(panel, "Title", "You guessed right!", 80, 0, 334, 840, 102);
-        ShowDrawing(panel, 0, 22, 780, 524, false);
+        ShowDrawing(panel, 0, 22, 780, 524, new Rect(0, 0, 1, 1));
         var next = MakeButton(panel, "Continue", "Continue", 48, 0, -326, 310, 74, () =>
             ShowSpeech(FirstSpeech, () => ShowSpeech(SecondSpeech, Finish)));
         EventSystem.current?.SetSelectedGameObject(next.gameObject);
     }
 
-    private void ShowSpeech(string message, Action next)
+    private void AssembleDrawing(RectTransform parent)
     {
-        NewPage("Speech");
-        var clickArea = page.gameObject.AddComponent<Image>();
-        clickArea.color = Color.clear;
-        var click = page.gameObject.AddComponent<Button>();
-        click.targetGraphic = clickArea;
-        click.transition = Selectable.Transition.None;
+        var mat = DrawingBorder(parent, -320, 95, 528, 198);
+        if (drawing == null)
+            return;
 
-        var bubble = Frame(page, "Speech Bubble", "bubble_cream_left", 0, -232, 1120, 272).rectTransform;
-        var speech = Label(bubble, "Speech Text", "", 48, 0, 27, 992, 146, TextAnchor.UpperLeft);
-        speech.supportRichText = true;
-        var instruction = Label(bubble, "Speech Instruction", "Tap to reveal", 32, 0, -81, 992, 42,
-            TextAnchor.MiddleRight);
-        bool fullyShown = false;
-        typing = StartCoroutine(TypeMessage());
-        click.onClick.AddListener(() =>
+        var pieces = new RectTransform[RequiredPieces];
+        var positions = new Vector2[RequiredPieces];
+        for (int index = 0; index < RequiredPieces; index++)
         {
-            if (fullyShown)
-                next();
-            else
-            {
-                StopCoroutine(typing);
-                Reveal();
-            }
-        });
-        EventSystem.current?.SetSelectedGameObject(click.gameObject);
+            int column = index % 2;
+            int row = index / 2;
+            positions[index] = new Vector2((column - 0.5f) * 264, (row - 0.5f) * 99);
+            var piece = Rect("Drawing Piece " + (index + 1), mat, 0, 0, 264, 99);
+            var art = piece.gameObject.AddComponent<RawImage>();
+            art.texture = drawing;
+            art.uvRect = new Rect(column * 0.5f, 0.5f + row * 0.25f, 0.5f, 0.25f);
+            art.raycastTarget = false;
+            pieces[index] = piece;
+        }
+        StartCoroutine(JoinPieces());
 
-        IEnumerator TypeMessage()
+        IEnumerator JoinPieces()
         {
             float start = Time.unscaledTime;
-            int previousCount = -1;
-            while (true)
+            while (Time.unscaledTime - start < 0.42f)
             {
-                int count = Mathf.FloorToInt((Time.unscaledTime - start) * 42f);
-                if (count >= message.Length)
-                    break;
-                if (count != previousCount)
-                {
-                    speech.text = message.Substring(0, count) + "<color=#00000000>" + message.Substring(count) + "</color>";
-                    previousCount = count;
-                }
+                if (!mat || !mat.gameObject.activeInHierarchy)
+                    yield break;
+                float progress = Mathf.SmoothStep(0f, 1f, (Time.unscaledTime - start) / 0.42f);
+                for (int index = 0; index < pieces.Length; index++)
+                    pieces[index].anchoredPosition = positions[index] + positions[index].normalized * (10f * (1f - progress));
                 yield return null;
             }
-            Reveal();
-        }
-
-        void Reveal()
-        {
-            typing = null;
-            fullyShown = true;
-            speech.text = message;
-            instruction.text = "Tap to continue";
+            if (mat && mat.gameObject.activeInHierarchy)
+                for (int index = 0; index < pieces.Length; index++)
+                    pieces[index].anchoredPosition = positions[index];
         }
     }
 
-    private void ShowDrawing(RectTransform parent, float x, float y, float width, float height, bool topHalf)
+    private RectTransform ShowDrawing(RectTransform parent, float x, float y, float width, float height, Rect uv)
+    {
+        var mat = DrawingBorder(parent, x, y, width, height);
+        if (drawing == null)
+            return mat;
+
+        float aspect = (float)drawing.width / drawing.height * uv.width / uv.height;
+        float imageWidth = Mathf.Min(width, height * aspect);
+        var art = Rect("Drawing", mat, 0, 0, imageWidth, imageWidth / aspect).gameObject.AddComponent<RawImage>();
+        art.texture = drawing;
+        art.uvRect = uv;
+        art.raycastTarget = false;
+        return mat;
+    }
+
+    private static RectTransform DrawingBorder(RectTransform parent, float x, float y, float width, float height)
     {
         var mat = Rect("Drawing Border", parent, x, y, width + 12, height + 12).gameObject.AddComponent<Image>();
         mat.color = new Color32(177, 149, 114, 255);
         mat.raycastTarget = false;
-        if (drawing == null)
-            return;
-
-        float aspect = (float)drawing.width / drawing.height * (topHalf ? 2f : 1f);
-        float imageWidth = Mathf.Min(width, height * aspect);
-        var art = Rect("Drawing", mat.transform, 0, 0, imageWidth, imageWidth / aspect).gameObject.AddComponent<RawImage>();
-        art.texture = drawing;
-        art.uvRect = topHalf ? new Rect(0, 0.5f, 1, 0.5f) : new Rect(0, 0, 1, 1);
-        art.raycastTarget = false;
-    }
-
-    private void NewPage(string name)
-    {
-        EventSystem.current?.SetSelectedGameObject(null);
-        if (page != null)
-        {
-            page.gameObject.SetActive(false);
-            Destroy(page.gameObject);
-        }
-        page = Stretch(name, overlay);
+        return mat.rectTransform;
     }
 
     private void Finish()
@@ -320,83 +286,11 @@ public sealed class Level1Challenge : MonoBehaviour
         onComplete?.Invoke();
     }
 
-    private void Close()
+    protected override void OnDestroy()
     {
-        if (overlay == null)
-            return;
-
-        EventSystem.current?.SetSelectedGameObject(null);
-        overlay.gameObject.SetActive(false);
-        Destroy(overlay.gameObject);
-        overlay = null;
-        complete = null;
-        Time.timeScale = previousTimeScale;
-    }
-
-    private void OnDestroy() => Close();
-
-    private static Sprite LoadSprite(string name) => Resources.Load<Sprite>(Art + name);
-
-    private static RectTransform Rect(string name, Transform parent, float x, float y, float width, float height)
-    {
-        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
-        rect.SetParent(parent, false);
-        rect.anchoredPosition = new Vector2(x, y);
-        rect.sizeDelta = new Vector2(width, height);
-        return rect;
-    }
-
-    private static RectTransform Stretch(string name, Transform parent)
-    {
-        var rect = Rect(name, parent, 0, 0, 0, 0);
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = rect.offsetMax = Vector2.zero;
-        return rect;
-    }
-
-    private static Image Frame(Transform parent, string name, string sprite, float x, float y, float width, float height)
-    {
-        var image = Rect(name, parent, x, y, width, height).gameObject.AddComponent<Image>();
-        image.sprite = LoadSprite(sprite);
-        image.type = Image.Type.Sliced;
-        image.raycastTarget = false;
-        return image;
-    }
-
-    private Text Label(Transform parent, string name, string value, int size, float x, float y, float width, float height,
-        TextAnchor align = TextAnchor.MiddleCenter)
-    {
-        var label = Rect(name, parent, x, y, width, height).gameObject.AddComponent<Text>();
-        label.font = font;
-        label.fontSize = size;
-        label.alignment = align;
-        label.text = value;
-        label.color = Ink;
-        label.raycastTarget = false;
-        label.supportRichText = false;
-        label.gameObject.AddComponent<BitmapTextPixelScale>().SetWrapAtPixelSize(true);
-        return label;
-    }
-
-    private Button MakeButton(Transform parent, string name, string title, int size, float x, float y, float width,
-        float height, Action onClick = null)
-    {
-        var image = Frame(parent, name, "button_cream_normal", x, y, width, height);
-        image.raycastTarget = true;
-        var button = image.gameObject.AddComponent<Button>();
-        button.targetGraphic = image;
-        button.transition = Selectable.Transition.SpriteSwap;
-        button.spriteState = new SpriteState
-        {
-            highlightedSprite = LoadSprite("button_cream_hover"),
-            pressedSprite = LoadSprite("button_cream_pressed"),
-            selectedSprite = LoadSprite("button_cream_hover"),
-            disabledSprite = LoadSprite("button_cream_disabled")
-        };
-        if (onClick != null)
-            button.onClick.AddListener(() => onClick());
-        Label(image.transform, "Label", title, size, 0, 0, width - 16, height - 8);
-        return button;
+        if (answerIcons != null)
+            foreach (var icon in answerIcons)
+                Destroy(icon);
+        base.OnDestroy();
     }
 }

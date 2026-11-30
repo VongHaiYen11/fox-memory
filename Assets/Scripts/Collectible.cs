@@ -18,9 +18,10 @@ public class Collectible : MonoBehaviour
         taken = true;
 
         var sr = GetComponent<SpriteRenderer>();
-        bool isPuzzle = type == CollectibleType.Memory &&
-            LevelCollectibles.Identify(name, sr != null ? sr.sprite?.name : null) == CollectibleKind.Puzzle;
-        GameSession.Collect(type, isPuzzle);
+        var kind = type == CollectibleType.Memory
+            ? LevelCollectibles.Identify(name, sr != null ? sr.sprite?.name : null)
+            : CollectibleKind.Secret;
+        GameSession.Collect(type, kind);
         SpriteFx.Spawn(pickupFx, GetComponent<Collider2D>().bounds.center, pickupFxFps, sr ? sr.sortingOrder + 1 : 30);
         Destroy(gameObject);
     }

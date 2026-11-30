@@ -7,15 +7,18 @@ public sealed class StoryChapterFinish : MonoBehaviour
     [SerializeField] private StoryCompletionDialog completionDialog;
 
     private bool finished;
-    private Level1Challenge challenge;
+    private Level1Challenge drawing;
+    private Level2Challenge rose;
 
     private void Start()
     {
-        if (chapter != 1)
-            return;
-
-        challenge = gameObject.AddComponent<Level1Challenge>();
-        challenge.PlaceHints();
+        if (chapter == 1)
+        {
+            drawing = gameObject.AddComponent<Level1Challenge>();
+            drawing.PlaceHints();
+        }
+        else if (chapter == 2)
+            rose = gameObject.AddComponent<Level2Challenge>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -24,8 +27,10 @@ public sealed class StoryChapterFinish : MonoBehaviour
         if (finished || player == null || player.IsDead || Time.timeScale <= 0f)
             return;
 
-        if (challenge != null)
-            challenge.Open(CompleteChapter);
+        if (drawing != null)
+            drawing.Open(CompleteChapter);
+        else if (rose != null)
+            rose.Open(CompleteChapter);
         else
             CompleteChapter();
     }
