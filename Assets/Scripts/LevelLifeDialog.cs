@@ -136,6 +136,8 @@ public sealed class LevelLifeDialog : MonoBehaviour
         if (buildIndex < 0)
             return;
 
+        // Giving up (or restarting) after dying loses the gems collected in this attempt.
+        GameSession.DiscardPendingGems();
         ResumeTime();
         SceneManager.LoadScene(buildIndex);
     }

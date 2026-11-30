@@ -83,6 +83,8 @@ public sealed class LevelPauseMenu : MonoBehaviour
         if (!paused || sceneIndex < 0)
             return;
 
+        // Restarting or quitting mid-level forfeits the gems picked up in this attempt.
+        GameSession.DiscardPendingGems();
         ResumeTime();
         SaveVolume();
         SceneManager.LoadScene(sceneIndex);

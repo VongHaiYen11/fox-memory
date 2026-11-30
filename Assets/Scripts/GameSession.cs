@@ -1,13 +1,27 @@
 using System;
+using UnityEngine;
 
-/// Score and health for the current run of the level. Reset whenever the level (re)loads.
+/// Score, health and the gem wallet for the current run.
+///
+/// Gems are the game's currency and persist between levels (PlayerPrefs):
+///   - gems picked up during a level are *pending* until that chapter is finished;
+///   - finishing a chapter banks them into the shared wallet;
+///   - dying (and giving up) or restarting throws the pending gems of that attempt away.
 public static class GameSession
 {
+    const string WalletKey = "FoxMemory.Wallet.Gems";
+
     public static int Cherries { get; private set; }
-    public static int Gems { get; private set; }
+    public static int PendingGems { get; private set; }
     public static int Memories { get; private set; }
     public static int Hearts { get; private set; }
     public static int MaxHearts { get; private set; }
+
+    /// Gems already banked from finished levels (saved between sessions).
+    public static int BankedGems => Mathf.Max(0, PlayerPrefs.GetInt(WalletKey, 0));
+
+    /// Total spendable gems: the banked wallet plus what was picked up in this attempt.
+    public static int Gems => BankedGems + PendingGems;
 
     public static event Action Changed;
 
@@ -16,7 +30,7 @@ public static class GameSession
         MaxHearts = maxHearts;
         Hearts = maxHearts;
         Cherries = 0;
-        Gems = 0;
+        PendingGems = 0;   // a new attempt starts with nothing pending; the wallet is kept
         Memories = 0;
         ShopInventory.Clear();
         Changed?.Invoke();
@@ -25,8 +39,39 @@ public static class GameSession
     public static void Collect(CollectibleType type)
     {
         if (type == CollectibleType.Cherry) Cherries++;
-        else if (type == CollectibleType.Gem) Gems++;
+        else if (type == CollectibleType.Gem) PendingGems++;
         else Memories++;
+        Changed?.Invoke();
+    }
+
+    /// Adds this attempt's gems into the shared wallet. Called when a chapter is finished.
+    public static void BankLevelGems()
+    {
+        if (PendingGems <= 0)
+            return;
+
+        PlayerPrefs.SetInt(WalletKey, BankedGems + PendingGems);
+        PlayerPrefs.Save();
+        PendingGems = 0;
+        Changed?.Invoke();
+    }
+
+    /// Throws away the gems collected in this attempt (death / give up / restart).
+    public static void DiscardPendingGems()
+    {
+        if (PendingGems == 0)
+            return;
+
+        PendingGems = 0;
+        Changed?.Invoke();
+    }
+
+    /// Clears the saved wallet (used for testing and for a "new game" option).
+    public static void ResetWallet()
+    {
+        PlayerPrefs.DeleteKey(WalletKey);
+        PlayerPrefs.Save();
+        PendingGems = 0;
         Changed?.Invoke();
     }
 
@@ -36,12 +81,22 @@ public static class GameSession
         Changed?.Invoke();
     }
 
+    /// Spends from this attempt's gems first, then from the saved wallet.
     public static bool TrySpendGems(int amount)
     {
         if (amount <= 0 || Gems < amount)
             return false;
 
-        Gems -= amount;
+        int fromPending = Mathf.Min(PendingGems, amount);
+        PendingGems -= fromPending;
+
+        int fromWallet = amount - fromPending;
+        if (fromWallet > 0)
+        {
+            PlayerPrefs.SetInt(WalletKey, Mathf.Max(0, BankedGems - fromWallet));
+            PlayerPrefs.Save();
+        }
+
         Changed?.Invoke();
         return true;
     }

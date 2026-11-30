@@ -15,6 +15,9 @@ public sealed class StoryChapterFinish : MonoBehaviour
             return;
 
         finished = true;
+
+        // Finishing the chapter keeps the gems collected during this run.
+        GameSession.BankLevelGems();
         StoryProgress.Complete(chapter);
         Instantiate(completionDialog).Show(chapter);
     }
