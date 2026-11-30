@@ -11,7 +11,6 @@ public sealed class LevelPauseMenu : MonoBehaviour
     [SerializeField] private GameObject dialog;
     [SerializeField] private Button gearButton;
     [SerializeField] private Button muteButton;
-    [SerializeField] private Button continueButton;
     [SerializeField] private Button closeButton;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button menuButton;
@@ -40,7 +39,6 @@ public sealed class LevelPauseMenu : MonoBehaviour
         lastAudibleVolume = Mathf.Clamp(PlayerPrefs.GetFloat(UnmutedVolumeKey, 1), 0.01f, 1);
         gearButton.onClick.AddListener(Open);
         muteButton.onClick.AddListener(ToggleMute);
-        continueButton.onClick.AddListener(Continue);
         closeButton.onClick.AddListener(Continue);
         restartButton.onClick.AddListener(() => ConfirmNavigation(restartButton, gameObject.scene.buildIndex,
             "Restart this level?", "Restart"));
@@ -62,7 +60,7 @@ public sealed class LevelPauseMenu : MonoBehaviour
         gearButton.interactable = false;
         dialog.SetActive(true);
         RefreshVolume();
-        EventSystem.current?.SetSelectedGameObject(continueButton.gameObject);
+        EventSystem.current?.SetSelectedGameObject(closeButton.gameObject);
     }
 
     private void Continue()

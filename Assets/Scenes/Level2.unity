@@ -34456,6 +34456,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2222753776711341827, guid: ba70658bf8bddbc459422efb10887880, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5822499262221603389, guid: 986164596fd7c6c4b94ec083acc7972c, type: 2}
+    - target: {fileID: 6601678110428746874, guid: ba70658bf8bddbc459422efb10887880, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3680020171874159925, guid: 986164596fd7c6c4b94ec083acc7972c, type: 2}
+    - target: {fileID: 6735099622261812707, guid: ba70658bf8bddbc459422efb10887880, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3866250756027646142, guid: 986164596fd7c6c4b94ec083acc7972c, type: 2}
     - target: {fileID: 6736118984190488874, guid: ba70658bf8bddbc459422efb10887880, type: 3}
       propertyPath: m_Name
       value: Level Settings
