@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5155cbd1b6dc4fb7ba1c04a61484c98, type: 3}
+  m_Name: Forest
+  m_EditorClassIdentifier: Assembly-CSharp::ZoneDefinition
+  zone: 1
+  displayName: Forest
+  entryChunk: {fileID: 11400000, guid: 88890cf4373da4e3caea965bdeeeed5b, type: 2}
+  chunks:
+  - {fileID: 11400000, guid: 88890cf4373da4e3caea965bdeeeed5b, type: 2}
+  - {fileID: 11400000, guid: c9f43259a54194f3f8154298a836cfd8, type: 2}
+  - {fileID: 11400000, guid: 7d8e066d80e724eee87fa172f2f3185a, type: 2}
+  - {fileID: 11400000, guid: a5735f0d096604709b54eaa0c01a0e75, type: 2}
+  - {fileID: 11400000, guid: 3a08c0488d9244df28bd0ec849f3fd5e, type: 2}
+  - {fileID: 11400000, guid: 120fc512b00f24fbcad0898e033775bf, type: 2}

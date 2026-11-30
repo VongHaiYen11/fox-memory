@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: sunny_hilltop_spikes
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: sunny_hilltop_spikes
+  zone: 0
+  source: Level 1, tile columns 89-146 (extracted)
+  difficulty: 2
+  weight: 1
+  minDifficultyLevel: 1
+  prefab: {fileID: 6436572820891123200, guid: 24d7acb0776cd4b21a34cd3986cc6aa2, type: 3}
+  length: 58
+  entryHeight: 1
+  exitHeight: 3
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 4
+  collectibleCount: 6
+  savedPrefabHash: 3C-4A-F1-FD-0A-A3-5E-AF-4D-CC-8F-CE-CC-22-B6-BD

@@ -12,6 +12,7 @@ public sealed class GameModePicker : MonoBehaviour
         public string title;
         public string description;
         public string scenePath;
+        public Sprite photo;
     }
 
     [Serializable]
@@ -38,6 +39,8 @@ public sealed class GameModePicker : MonoBehaviour
     [SerializeField] private Text previewTitle;
     [SerializeField] private Text previewDescription;
     [SerializeField] private Image previewCard;
+    [SerializeField] private Button previousChapterButton;
+    [SerializeField] private Button nextChapterButton;
     [SerializeField] private LevelPreview[] storyLevels;
 
     private int selectedIndex;
@@ -91,15 +94,25 @@ public sealed class GameModePicker : MonoBehaviour
         modeDescription.text = mode.description;
         if (playLabelSize == 0)
             playLabelSize = startLabel.fontSize;
-        bool showPreview = IsStory;
+        bool showPreview = IsStory || mode.photo != null;
         storyPreview.SetActive(showPreview);
+        previousChapterButton.gameObject.SetActive(IsStory);
+        nextChapterButton.gameObject.SetActive(IsStory);
         var previewRect = (RectTransform)storyPreview.transform;
         float columnCenter = showPreview ? 1f - (previewRect.anchorMin.x + previewRect.anchorMax.x) / 2f : 0.5f;
         CenterColumn((RectTransform)modeTitle.transform.parent, columnCenter);
-        if (showPreview)
+        if (IsStory)
             RefreshPreview();
         else
+        {
+            if (showPreview)
+            {
+                previewTitle.text = $"Best distance: {EndlessRun.BestDistanceMeters} m";
+                previewDescription.text = "Set a new record before you run out of hearts.";
+                UpdatePreviewPhoto(mode.photo, false);
+            }
             RefreshPlayButton();
+        }
     }
 
     private static void CenterColumn(RectTransform rect, float center)
@@ -111,7 +124,7 @@ public sealed class GameModePicker : MonoBehaviour
 
     private void MovePreview(int direction)
     {
-        if (!storyPreview.activeSelf)
+        if (!IsStory)
             return;
 
         previewIndex = (previewIndex + direction + storyLevels.Length) % storyLevels.Length;
@@ -124,11 +137,16 @@ public sealed class GameModePicker : MonoBehaviour
         bool locked = !StoryProgress.IsUnlocked(previewIndex + 1);
         previewTitle.text = level.title;
         previewDescription.text = level.description;
-        previewCard.color = locked ? new Color32(213, 213, 213, 255) : new Color32(255, 248, 226, 255);
-        previewPhoto.sprite = locked ? level.lockedPhoto : level.photo;
-        previewPhoto.enabled = previewPhoto.sprite != null;
-        photoPlaceholder.SetActive(previewPhoto.sprite == null);
+        UpdatePreviewPhoto(locked ? level.lockedPhoto : level.photo, locked);
         RefreshPlayButton();
+    }
+
+    private void UpdatePreviewPhoto(Sprite photo, bool locked)
+    {
+        previewCard.color = locked ? new Color32(213, 213, 213, 255) : new Color32(255, 248, 226, 255);
+        previewPhoto.sprite = photo;
+        previewPhoto.enabled = photo != null;
+        photoPlaceholder.SetActive(photo == null);
     }
 
     private bool IsStory => selectedIndex == 0 && storyLevels.Length > 0;

@@ -112,3 +112,11 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Endless Mode local safety backups
+/[Aa]ssets/Endless/Backups/
+/[Aa]ssets/Endless/Backups.meta
+/EndlessBackups/
+
+# macOS
+.DS_Store

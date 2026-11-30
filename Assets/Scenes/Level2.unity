@@ -5797,24 +5797,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemCarrier
   itemPrefab: {fileID: 1337763354232644857, guid: 6faac7a5f4bf34b3982ab3025efb8970, type: 3}
   outlineColor: {r: 1, g: 0.84, b: 0.25, a: 1}
-  outlineAlpha: {x: 0.45, y: 1}
+  outlineAlpha: {x: 0.25, y: 0.7}
   outerGlow: 1
-  pulsePeriod: 0.9
-  flashColor: {r: 1, g: 0.97, b: 0.78, a: 1}
-  flashStrength: 0.85
-  flashEvery: 1.6
-  flashCount: 2
-  flashGap: 0.18
-  flashFade: 0.14
-  tintColor: {r: 1, g: 0.85, b: 0.45, a: 1}
-  tintStrength: 0.3
+  pulsePeriod: 2
   sparkleFrames:
   - {fileID: 21300000, guid: fcd0171e5328049eaa47f0669b68985f, type: 3}
   - {fileID: 21300000, guid: 5fc3cd5c0cb0048a18189528ba3c1fb9, type: 3}
   - {fileID: 21300000, guid: a7e50406fc7884e6e87de79bce42488a, type: 3}
   - {fileID: 21300000, guid: d4140fb765953477ba6843ff4bee2235, type: 3}
   sparkleFps: 14
-  sparkleDelay: {x: 0.25, y: 0.8}
+  sparkleCount: 3
+  sparkleDelay: {x: 0.6, y: 1.6}
   pixelsPerUnit: 16
 --- !u!1 &137325857
 GameObject:
@@ -17960,24 +17953,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemCarrier
   itemPrefab: {fileID: 8279545764801420931, guid: b44e4fc0304d0458a8b4b90b2c1291b0, type: 3}
   outlineColor: {r: 1, g: 0.84, b: 0.25, a: 1}
-  outlineAlpha: {x: 0.45, y: 1}
+  outlineAlpha: {x: 0.25, y: 0.7}
   outerGlow: 1
-  pulsePeriod: 0.9
-  flashColor: {r: 1, g: 0.97, b: 0.78, a: 1}
-  flashStrength: 0.85
-  flashEvery: 1.6
-  flashCount: 2
-  flashGap: 0.18
-  flashFade: 0.14
-  tintColor: {r: 1, g: 0.85, b: 0.45, a: 1}
-  tintStrength: 0.3
+  pulsePeriod: 2
   sparkleFrames:
   - {fileID: 21300000, guid: fcd0171e5328049eaa47f0669b68985f, type: 3}
   - {fileID: 21300000, guid: 5fc3cd5c0cb0048a18189528ba3c1fb9, type: 3}
   - {fileID: 21300000, guid: a7e50406fc7884e6e87de79bce42488a, type: 3}
   - {fileID: 21300000, guid: d4140fb765953477ba6843ff4bee2235, type: 3}
   sparkleFps: 14
-  sparkleDelay: {x: 0.25, y: 0.8}
+  sparkleCount: 3
+  sparkleDelay: {x: 0.6, y: 1.6}
   pixelsPerUnit: 16
 --- !u!1001 &937588357
 PrefabInstance:

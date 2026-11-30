@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: sunny_bridge_hollow
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: sunny_bridge_hollow
+  zone: 0
+  source: Level 1, tile columns 256-291 (extracted)
+  difficulty: 0
+  weight: 1
+  minDifficultyLevel: 0
+  prefab: {fileID: 2334176250690712676, guid: cb51aebdb86ff40edbecf4695eff5e56, type: 3}
+  length: 36
+  entryHeight: 4
+  exitHeight: 4
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 0
+  collectibleCount: 3
+  savedPrefabHash: 9E-75-92-9A-BC-41-3F-82-AE-B9-31-5D-E6-E6-44-7A

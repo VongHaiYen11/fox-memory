@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: field_floating_garden
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: field_floating_garden
+  zone: 2
+  source: Level 3, tile columns 107-150 (extracted)
+  difficulty: 3
+  weight: 1
+  minDifficultyLevel: 2
+  prefab: {fileID: 2645861426070561722, guid: b260fbd9ca2a74d379f614a4d79bbab5, type: 3}
+  length: 49.5
+  entryHeight: 3.375
+  exitHeight: 3.375
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 5
+  collectibleCount: 5
+  savedPrefabHash: 9D-A9-94-86-F0-63-BF-14-F6-01-9D-8B-B8-4D-2A-72

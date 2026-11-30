@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c38f3f3c57d4ef7b3317b8f64ff255, type: 3}
+  m_Name: forest_root_steps
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkDefinition
+  id: forest_root_steps
+  zone: 1
+  source: Designed for Endless Mode from Level 2 tiles
+  difficulty: 2
+  weight: 1
+  minDifficultyLevel: 1
+  prefab: {fileID: 6915115186698044248, guid: f6c83cc76401848a6997443fcc181da3, type: 3}
+  length: 43
+  entryHeight: 1
+  exitHeight: 2
+  exitIsOpen: 0
+  exitGap: 0
+  obstacleCount: 2
+  collectibleCount: 6
+  savedPrefabHash: BD-35-AA-23-1A-41-89-2B-55-C2-4B-9F-F1-C2-90-44

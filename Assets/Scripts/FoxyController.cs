@@ -16,6 +16,8 @@ public class FoxyController : MonoBehaviour
     [Header("Movement")]
     public float runSpeed = 7f;
     public float groundAcceleration = 70f;
+    [Tooltip("Run at the same forward speed on slopes as on flat ground (off = slopes slow Foxy down).")]
+    public bool keepSpeedOnSlopes;
     public float airAcceleration = 40f;
     public float jumpHeight = 3.6f;
     [Tooltip("Share of upward speed kept when Jump is released early (lower = shorter taps).")]
@@ -32,6 +34,11 @@ public class FoxyController : MonoBehaviour
     public float gravityScale = 3f;
     public float maxFallSpeed = 18f;
 
+    [Header("Auto run")]
+    [Tooltip("Foxy runs right on their own at Run Speed and can't turn back; Jump still works. " +
+             "Switched by the AUTO RUN button / R key (AutoRunToggle).")]
+    public bool autoRun = false;
+
     [Header("Health / combat")]
     public int maxHearts = 3;
     public float stompBounce = 11f;
@@ -42,6 +49,11 @@ public class FoxyController : MonoBehaviour
     public float respawnDelay = 1.2f;
     [Tooltip("Safety cap (seconds) while waiting for the death pose; the dialog opens as soon as the clip finishes.")]
     public float deathPoseTime = 2f;
+    [Tooltip("Reload the level Respawn Delay after dying (campaign). Endless Mode turns this off and shows its " +
+             "Game Over screen instead (it listens to Died).")]
+    public bool reloadOnDeath = true;
+    /// Raised once when Foxy dies (last heart lost or fell into a pit).
+    public event System.Action Died;
 
     [Header("Collider (standing / crouching)")]
     public Vector2 standSize = new Vector2(0.8f, 1.3f);
@@ -466,9 +478,10 @@ public class FoxyController : MonoBehaviour
         jumpButtonPressed = false;
 
         float inputX = stunned ? 0f : Mathf.Abs(move.x) > 0.2f ? Mathf.Sign(move.x) : 0f;
+        // Auto Run: always forward at full speed; Left/Right (and crouching, which would stop Foxy) are ignored.
+        if (autoRun && !stunned) inputX = 1f;
 
-        bool wantCrouch = !stunned && grounded && crouchHeld;
-        if (IsFlying) wantCrouch = false;
+        bool wantCrouch = !stunned && grounded && crouchHeld && !autoRun && !IsFlying;
         if (wantCrouch != crouching)
         {
             if (wantCrouch || CanStandUp())
@@ -541,7 +554,7 @@ public class FoxyController : MonoBehaviour
             rb.gravityScale = 0f;
             Vector2 along = new Vector2(groundNormal.y, -groundNormal.x);
             if (IsGravityFlipped) along = -along;   // hanging from a ceiling must not mirror left/right
-            v = along * v.x;
+            v = keepSpeedOnSlopes ? along * (v.x / along.x) : along * v.x;
         }
         else
         {
@@ -890,9 +903,10 @@ public class FoxyController : MonoBehaviour
         col.enabled = false;
         ClearPowerUps();
         if (sr) sr.color = new Color(srColor.r, srColor.g, srColor.b, 1f);
+        Died?.Invoke();
         if (lifeDialog == null)
             lifeDialog = FindAnyObjectByType<LevelLifeDialog>();
-        if (lifeDialog != null && lifeDialog.gameObject.scene == gameObject.scene)
+        if (reloadOnDeath && lifeDialog != null && lifeDialog.gameObject.scene == gameObject.scene)
         {
             rb.linearVelocity = Vector2.zero;
             // Let the hurt/death animation finish before asking about reviving.
@@ -901,7 +915,7 @@ public class FoxyController : MonoBehaviour
         }
 
         rb.linearVelocity = new Vector2(0f, rb.position.y < fallDeathY ? 0f : 9f);
-        Invoke(nameof(Respawn), respawnDelay);
+        if (reloadOnDeath) Invoke(nameof(Respawn), respawnDelay);
     }
 
     /// Waits for the death pose to play out, then shows the revive dialog.

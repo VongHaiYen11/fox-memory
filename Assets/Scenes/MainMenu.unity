@@ -2757,15 +2757,19 @@ MonoBehaviour:
     description: Follow the fox through three chapters. Finish each one to unlock
       the next.
     scenePath: Assets/Scenes/Level1.unity
-  - title: Endless Mode
-    description: See how far you can go in a single run.
-    scenePath: 
+    photo: {fileID: 0}
+  - title: Endless Run
+    description: Run through three worlds. Press R to toggle Auto Run.
+    scenePath: Assets/Scenes/Endless.unity
+    photo: {fileID: 21300000, guid: 4387ca8aed8079b4e9eff3150ce9008c, type: 3}
   storyPreview: {fileID: 1256852260}
   previewPhoto: {fileID: 1337990582}
   photoPlaceholder: {fileID: 757176757}
   previewTitle: {fileID: 375409126}
   previewDescription: {fileID: 855226137}
   previewCard: {fileID: 84456373}
+  previousChapterButton: {fileID: 616921777}
+  nextChapterButton: {fileID: 1980924450}
   storyLevels:
   - title: The Drawing
     description: Find four pieces and uncover the secret behind a drawing.

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5155cbd1b6dc4fb7ba1c04a61484c98, type: 3}
+  m_Name: Field
+  m_EditorClassIdentifier: Assembly-CSharp::ZoneDefinition
+  zone: 2
+  displayName: Field
+  entryChunk: {fileID: 11400000, guid: 3d62f0ad3990a441c80e7f456814b8ba, type: 2}
+  chunks:
+  - {fileID: 11400000, guid: 3d62f0ad3990a441c80e7f456814b8ba, type: 2}
+  - {fileID: 11400000, guid: fb5317b3c3d434f898aa4cb53cf7eae2, type: 2}
+  - {fileID: 11400000, guid: a6ca49d0277d449ebbeed3a7be056112, type: 2}
+  - {fileID: 11400000, guid: c079e1e062ab44ec989e642336d40ba6, type: 2}
+  - {fileID: 11400000, guid: 94a5639247a2946eb8311f9662f732a0, type: 2}

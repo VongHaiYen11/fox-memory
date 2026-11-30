@@ -57,9 +57,8 @@ public sealed class LevelIntroDialog : MonoBehaviour
         if (shownThisScene || FindAnyObjectByType<LevelIntroDialog>() != null)
             return;
 
-        var foxy = FindAnyObjectByType<FoxyController>();
-        if (foxy == null)
-            return; // menus and other non-playable scenes
+        if (FindAnyObjectByType<FoxyController>() == null || FindAnyObjectByType<StoryChapterFinish>() == null)
+            return;
 
         shownThisScene = true;
         new GameObject("Level Intro").AddComponent<LevelIntroDialog>().Build();

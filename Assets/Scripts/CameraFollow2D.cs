@@ -27,6 +27,9 @@ public class CameraFollow2D : MonoBehaviour
              "pits still work. Foxy and enemies can't go past them.")]
     public bool wallsAtLimits = false;
     public float wallThickness = 2f;
+    [Tooltip("Endless Mode: no left/right limits from the tilemaps (the level keeps growing). The left limit " +
+             "is set while playing through SetLeftLimit; there is no right limit and no level walls.")]
+    public bool unboundedX = false;
 
     Camera cam;
     Vector3 velocity;
@@ -59,12 +62,15 @@ public class CameraFollow2D : MonoBehaviour
             var wb = new Bounds(tm.transform.TransformPoint(lb.center), Vector3.Scale(lb.size, tm.transform.lossyScale));
             if (!any) { b = wb; any = true; } else b.Encapsulate(wb);
         }
-        if (any) { minX = b.min.x; maxX = b.max.x; }
+        if (any && !unboundedX) { minX = b.min.x; maxX = b.max.x; }
         if (extendTopOverTiles && any) BuildColumnTops(b);
-        if (wallsAtLimits) BuildWalls();
+        if (wallsAtLimits && !unboundedX) BuildWalls();
 
         if (target) transform.position = Clamp(Desired(0f));
     }
+
+    /// Endless Mode: the view never shows anything left of x (the start of the oldest chunk still placed).
+    public void SetLeftLimit(float x) => minX = x;
 
     Vector3 Desired(float look)
     {
