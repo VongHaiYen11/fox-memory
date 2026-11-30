@@ -20,6 +20,8 @@ public sealed class GameModePicker : MonoBehaviour
         public string title;
         public string description;
         public Sprite photo;
+        public Sprite lockedPhoto;
+        public string scenePath;
     }
 
     [SerializeField] private CanvasGroup menuButtons;
@@ -35,13 +37,21 @@ public sealed class GameModePicker : MonoBehaviour
     [SerializeField] private GameObject photoPlaceholder;
     [SerializeField] private Text previewTitle;
     [SerializeField] private Text previewDescription;
+    [SerializeField] private Image previewCard;
     [SerializeField] private LevelPreview[] storyLevels;
 
     private int selectedIndex;
     private int previewIndex;
+    private int playLabelSize;
+    private bool hasOpened;
 
     public void Show()
     {
+        if (!hasOpened && storyLevels.Length > 0)
+        {
+            previewIndex = Mathf.Min(StoryProgress.LatestUnlocked, storyLevels.Length) - 1;
+            hasOpened = true;
+        }
         menuButtons.interactable = false;
         gameObject.SetActive(true);
         Refresh();
@@ -63,7 +73,7 @@ public sealed class GameModePicker : MonoBehaviour
 
     public void StartSelected()
     {
-        int buildIndex = GetBuildIndex(modes[selectedIndex]);
+        int buildIndex = GetSelectedBuildIndex();
         if (buildIndex >= 0)
             SceneManager.LoadScene(buildIndex);
     }
@@ -79,12 +89,14 @@ public sealed class GameModePicker : MonoBehaviour
         var mode = modes[selectedIndex];
         modeTitle.text = mode.title;
         modeDescription.text = mode.description;
-        startButton.interactable = GetBuildIndex(mode) >= 0;
-        startLabel.text = startButton.interactable ? "Play" : "Coming Soon";
-        bool showPreview = selectedIndex == 0 && storyLevels.Length > 0;
+        if (playLabelSize == 0)
+            playLabelSize = startLabel.fontSize;
+        bool showPreview = IsStory;
         storyPreview.SetActive(showPreview);
         if (showPreview)
             RefreshPreview();
+        else
+            RefreshPlayButton();
     }
 
     private void MovePreview(int direction)
@@ -99,17 +111,32 @@ public sealed class GameModePicker : MonoBehaviour
     private void RefreshPreview()
     {
         var level = storyLevels[previewIndex];
+        bool locked = !StoryProgress.IsUnlocked(previewIndex + 1);
         previewTitle.text = level.title;
-        previewDescription.text = level.description;
-        previewPhoto.sprite = level.photo;
-        previewPhoto.enabled = level.photo != null;
-        photoPlaceholder.SetActive(level.photo == null);
+        previewDescription.text = locked ? "Finish the previous chapter to unlock this" : level.description;
+        previewCard.color = locked ? new Color32(213, 213, 213, 255) : new Color32(255, 248, 226, 255);
+        previewPhoto.sprite = locked ? level.lockedPhoto : level.photo;
+        previewPhoto.enabled = previewPhoto.sprite != null;
+        photoPlaceholder.SetActive(previewPhoto.sprite == null);
+        RefreshPlayButton();
     }
 
-    private static int GetBuildIndex(Mode mode)
+    private bool IsStory => selectedIndex == 0 && storyLevels.Length > 0;
+
+    private void RefreshPlayButton()
     {
-        return string.IsNullOrEmpty(mode.scenePath)
-            ? -1
-            : SceneUtility.GetBuildIndexByScenePath(mode.scenePath);
+        bool available = GetSelectedBuildIndex() >= 0;
+        startButton.interactable = available;
+        startLabel.text = available ? "Play" : IsStory ? "Locked" : "Coming Soon";
+        startLabel.fontSize = available ? playLabelSize : Mathf.Min(48, playLabelSize);
+    }
+
+    private int GetSelectedBuildIndex()
+    {
+        if (IsStory && !StoryProgress.IsUnlocked(previewIndex + 1))
+            return -1;
+
+        string path = IsStory ? storyLevels[previewIndex].scenePath : modes[selectedIndex].scenePath;
+        return string.IsNullOrEmpty(path) ? -1 : SceneUtility.GetBuildIndexByScenePath(path);
     }
 }

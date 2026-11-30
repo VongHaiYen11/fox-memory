@@ -4,8 +4,13 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Text))]
 public sealed class BitmapTextPixelScale : BaseMeshEffect
 {
+    [SerializeField] private bool allowHalfSteps;
+    [SerializeField] private bool wrapAtPixelSize;
+
     private Text label;
     private float lastCanvasScale;
+    private TextGenerator wrappedText;
+    private UIVertex[] wrappedQuad;
 
     protected override void OnEnable()
     {
@@ -34,6 +39,16 @@ public sealed class BitmapTextPixelScale : BaseMeshEffect
         if (pixelsPerTexel <= 0f)
             return;
 
+        int stepsPerPixel = allowHalfSteps ? 2 : 1;
+        if (wrapAtPixelSize && label.horizontalOverflow == HorizontalWrapMode.Wrap)
+        {
+            int steps = Mathf.Max(stepsPerPixel, Mathf.RoundToInt(pixelsPerTexel * stepsPerPixel));
+            pixelsPerTexel = (float)steps / stepsPerPixel;
+            RebuildWrappedText(vertices, rect.rect.size, canvasScale / pixelsPerTexel);
+            if (vertices.currentVertCount == 0)
+                return;
+        }
+
         var vertex = new UIVertex();
         Vector2 minimum = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
         Vector2 maximum = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
@@ -53,9 +68,10 @@ public sealed class BitmapTextPixelScale : BaseMeshEffect
         float width = 2f * Mathf.Min(center.x - bounds.xMin, bounds.xMax - center.x);
         float height = 2f * Mathf.Min(center.y - bounds.yMin, bounds.yMax - center.y);
         float fitScale = Mathf.Min(width / size.x, height / size.y);
-        int nearest = Mathf.RoundToInt(pixelsPerTexel);
-        int largestThatFits = Mathf.FloorToInt(pixelsPerTexel * fitScale + 0.0001f);
-        float scale = Mathf.Max(1, Mathf.Min(nearest, largestThatFits)) / pixelsPerTexel;
+        float requestedSteps = pixelsPerTexel * stepsPerPixel;
+        int nearest = Mathf.RoundToInt(requestedSteps);
+        int largestThatFits = Mathf.FloorToInt(requestedSteps * fitScale + 0.0001f);
+        float scale = Mathf.Max(stepsPerPixel, Mathf.Min(nearest, largestThatFits)) / requestedSteps;
 
         vertices.PopulateUIVertex(ref vertex, 0);
         Vector2 first = center + ((Vector2)vertex.position - center) * scale;
@@ -71,6 +87,26 @@ public sealed class BitmapTextPixelScale : BaseMeshEffect
                 Mathf.Round(relativePixels.x), Mathf.Round(relativePixels.y)) / canvasScale;
             vertex.position = new Vector3(position.x, position.y, vertex.position.z);
             vertices.SetUIVertex(vertex, i);
+        }
+    }
+
+    private void RebuildWrappedText(VertexHelper vertices, Vector2 size, float pixelsPerUnit)
+    {
+        wrappedText ??= new TextGenerator();
+        wrappedQuad ??= new UIVertex[4];
+        var settings = label.GetGenerationSettings(size);
+        settings.scaleFactor = pixelsPerUnit;
+        wrappedText.Populate(label.text, settings);
+        var generated = wrappedText.verts;
+        vertices.Clear();
+        for (int i = 0; i + 3 < generated.Count; i += 4)
+        {
+            for (int j = 0; j < wrappedQuad.Length; j++)
+            {
+                wrappedQuad[j] = generated[i + j];
+                wrappedQuad[j].position /= pixelsPerUnit;
+            }
+            vertices.AddUIVertexQuad(wrappedQuad);
         }
     }
 
