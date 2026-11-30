@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,6 +40,8 @@ public class FoxyController : MonoBehaviour
     public float invulnerableTime = 1.4f;
     public float fallDeathY = -4f;
     public float respawnDelay = 1.2f;
+    [Tooltip("Safety cap (seconds) while waiting for the death pose; the dialog opens as soon as the clip finishes.")]
+    public float deathPoseTime = 2f;
 
     [Header("Collider (standing / crouching)")]
     public Vector2 standSize = new Vector2(0.8f, 1.3f);
@@ -136,6 +139,7 @@ public class FoxyController : MonoBehaviour
     static readonly int ClimbId = Animator.StringToHash("Climb");
     static readonly int AirJumpId = Animator.StringToHash("AirJump");
     static readonly int JumpStateId = Animator.StringToHash("Jump");
+    const string DeathStateName = "Hurt";
 
     void Awake()
     {
@@ -891,12 +895,48 @@ public class FoxyController : MonoBehaviour
         if (lifeDialog != null && lifeDialog.gameObject.scene == gameObject.scene)
         {
             rb.linearVelocity = Vector2.zero;
-            lifeDialog.Show(this);
+            // Let the hurt/death animation finish before asking about reviving.
+            StartCoroutine(ShowDeathDialogAfterPose());
             return;
         }
 
         rb.linearVelocity = new Vector2(0f, rb.position.y < fallDeathY ? 0f : 9f);
         Invoke(nameof(Respawn), respawnDelay);
+    }
+
+    /// Waits for the death pose to play out, then shows the revive dialog.
+    IEnumerator ShowDeathDialogAfterPose()
+    {
+        if (anim == null)
+        {
+            lifeDialog?.Show(this);
+            yield break;
+        }
+
+        // 1) Wait until the Animator has actually switched into the death pose.
+        float guard = 0f;
+        while (guard < deathPoseTime && !anim.GetCurrentAnimatorStateInfo(0).IsName(DeathStateName))
+        {
+            guard += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        // 2) Let one full pass of that clip play (+ a small beat so the last frame reads).
+        float clipLength = anim.GetCurrentAnimatorStateInfo(0).length;
+        float holdFor = Mathf.Min(clipLength + 0.25f, deathPoseTime);
+
+        float waited = 0f;
+        while (waited < holdFor)
+        {
+            waited += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        // The player may already have been revived through another path.
+        if (!dead || lifeDialog == null)
+            yield break;
+
+        lifeDialog.Show(this);
     }
 
     public bool TryRevive(int gemCost)
