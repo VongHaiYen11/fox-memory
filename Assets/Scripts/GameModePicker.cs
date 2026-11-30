@@ -93,10 +93,20 @@ public sealed class GameModePicker : MonoBehaviour
             playLabelSize = startLabel.fontSize;
         bool showPreview = IsStory;
         storyPreview.SetActive(showPreview);
+        var previewRect = (RectTransform)storyPreview.transform;
+        float columnCenter = showPreview ? 1f - (previewRect.anchorMin.x + previewRect.anchorMax.x) / 2f : 0.5f;
+        CenterColumn((RectTransform)modeTitle.transform.parent, columnCenter);
         if (showPreview)
             RefreshPreview();
         else
             RefreshPlayButton();
+    }
+
+    private static void CenterColumn(RectTransform rect, float center)
+    {
+        float halfWidth = (rect.anchorMax.x - rect.anchorMin.x) / 2f;
+        rect.anchorMin = new Vector2(center - halfWidth, rect.anchorMin.y);
+        rect.anchorMax = new Vector2(center + halfWidth, rect.anchorMax.y);
     }
 
     private void MovePreview(int direction)
@@ -113,7 +123,7 @@ public sealed class GameModePicker : MonoBehaviour
         var level = storyLevels[previewIndex];
         bool locked = !StoryProgress.IsUnlocked(previewIndex + 1);
         previewTitle.text = level.title;
-        previewDescription.text = locked ? "Finish the previous chapter to unlock this" : level.description;
+        previewDescription.text = level.description;
         previewCard.color = locked ? new Color32(213, 213, 213, 255) : new Color32(255, 248, 226, 255);
         previewPhoto.sprite = locked ? level.lockedPhoto : level.photo;
         previewPhoto.enabled = previewPhoto.sprite != null;
