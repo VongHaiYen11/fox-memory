@@ -14,6 +14,7 @@ public static class GameSession
     public static int Cherries { get; private set; }
     public static int PendingGems { get; private set; }
     public static int Memories { get; private set; }
+    public static int PuzzlePieces { get; private set; }
     public static int Hearts { get; private set; }
     public static int MaxHearts { get; private set; }
 
@@ -32,15 +33,20 @@ public static class GameSession
         Cherries = 0;
         PendingGems = 0;   // a new attempt starts with nothing pending; the wallet is kept
         Memories = 0;
+        PuzzlePieces = 0;
         ShopInventory.Clear();
         Changed?.Invoke();
     }
 
-    public static void Collect(CollectibleType type)
+    public static void Collect(CollectibleType type, bool isPuzzle = false)
     {
         if (type == CollectibleType.Cherry) Cherries++;
         else if (type == CollectibleType.Gem) PendingGems++;
-        else Memories++;
+        else
+        {
+            Memories++;
+            if (isPuzzle) PuzzlePieces++;
+        }
         Changed?.Invoke();
     }
 

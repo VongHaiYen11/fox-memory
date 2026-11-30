@@ -7,6 +7,16 @@ public sealed class StoryChapterFinish : MonoBehaviour
     [SerializeField] private StoryCompletionDialog completionDialog;
 
     private bool finished;
+    private Level1Challenge challenge;
+
+    private void Start()
+    {
+        if (chapter != 1)
+            return;
+
+        challenge = gameObject.AddComponent<Level1Challenge>();
+        challenge.PlaceHints();
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -14,8 +24,18 @@ public sealed class StoryChapterFinish : MonoBehaviour
         if (finished || player == null || player.IsDead || Time.timeScale <= 0f)
             return;
 
-        finished = true;
+        if (challenge != null)
+            challenge.Open(CompleteChapter);
+        else
+            CompleteChapter();
+    }
 
+    private void CompleteChapter()
+    {
+        if (finished)
+            return;
+
+        finished = true;
         // Finishing the chapter keeps the gems collected during this run.
         GameSession.BankLevelGems();
         StoryProgress.Complete(chapter);

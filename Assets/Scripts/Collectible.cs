@@ -13,11 +13,14 @@ public class Collectible : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (taken || other.GetComponentInParent<FoxyController>() == null) return;
+        var player = other.GetComponentInParent<FoxyController>();
+        if (taken || player == null || player.IsDead) return;
         taken = true;
-        GameSession.Collect(type);
 
         var sr = GetComponent<SpriteRenderer>();
+        bool isPuzzle = type == CollectibleType.Memory &&
+            LevelCollectibles.Identify(name, sr != null ? sr.sprite?.name : null) == CollectibleKind.Puzzle;
+        GameSession.Collect(type, isPuzzle);
         SpriteFx.Spawn(pickupFx, GetComponent<Collider2D>().bounds.center, pickupFxFps, sr ? sr.sortingOrder + 1 : 30);
         Destroy(gameObject);
     }
