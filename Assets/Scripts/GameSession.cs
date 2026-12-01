@@ -1,7 +1,10 @@
 using System;
 using UnityEngine;
 
-/// Score, health and the gem wallet for the current run.
+/// Blood (health), cherry power, collectibles and the gem wallet for the current run.
+///
+/// Blood: enemies and spikes each take a different amount; at 0 Foxy dies.
+/// Power: every cherry fills the power bar; Foxy spends it to run faster and jump higher (hold Sprint / Shift).
 ///
 /// Gems are the game's currency and persist between levels (PlayerPrefs):
 ///   - gems picked up during a level are *pending* until that chapter is finished;
@@ -12,14 +15,18 @@ public static class GameSession
     const string WalletKey = "FoxMemory.Wallet.Gems";
     static int collectedKinds;
 
-    public static int Cherries { get; private set; }
     public static int PendingGems { get; private set; }
     public static int Memories { get; private set; }
     public static int PuzzlePieces { get; private set; }
     /// Every story chapter hides this many puzzle pieces; all of them unlock its challenge.
     public const int PiecesPerLevel = 4;
-    public static int Hearts { get; private set; }
-    public static int MaxHearts { get; private set; }
+    public static int Blood { get; private set; }
+    public static int MaxBlood { get; private set; }
+
+    public const float MaxPower = 100f;
+    public const float PowerPerCherry = 10f;
+    /// Changes every frame while boosting, so it does not raise Changed; the HUD reads it each frame.
+    public static float Power { get; private set; }
 
     /// Gems already banked from finished levels (saved between sessions).
     public static int BankedGems => Mathf.Max(0, PlayerPrefs.GetInt(WalletKey, 0));
@@ -31,11 +38,11 @@ public static class GameSession
 
     public static bool HasCollected(CollectibleKind kind) => (collectedKinds & (1 << (int)kind)) != 0;
 
-    public static void Reset(int maxHearts)
+    public static void Reset(int maxBlood)
     {
-        MaxHearts = maxHearts;
-        Hearts = maxHearts;
-        Cherries = 0;
+        MaxBlood = Mathf.Max(1, maxBlood);
+        Blood = MaxBlood;
+        Power = 0f;
         PendingGems = 0;   // a new attempt starts with nothing pending; the wallet is kept
         Memories = 0;
         PuzzlePieces = 0;
@@ -46,7 +53,7 @@ public static class GameSession
 
     public static void Collect(CollectibleType type, CollectibleKind kind = CollectibleKind.Secret)
     {
-        if (type == CollectibleType.Cherry) Cherries++;
+        if (type == CollectibleType.Cherry) Power = Mathf.Min(MaxPower, Power + PowerPerCherry);
         else if (type == CollectibleType.Gem) PendingGems++;
         else
         {
@@ -88,10 +95,28 @@ public static class GameSession
         Changed?.Invoke();
     }
 
-    public static void SetHearts(int hearts)
+    public static void SetBlood(int blood)
     {
-        Hearts = Math.Max(0, hearts);
+        Blood = Mathf.Clamp(blood, 0, MaxBlood);
         Changed?.Invoke();
+    }
+
+    /// Uses up to `amount` power (the boost drains it over time). Returns false when there is none left.
+    public static bool DrainPower(float amount)
+    {
+        if (Power <= 0f)
+            return false;
+        Power = Mathf.Max(0f, Power - amount);
+        return true;
+    }
+
+    /// Spends exactly `amount` power (a boosted jump), or nothing if there is not enough.
+    public static bool TrySpendPower(float amount)
+    {
+        if (Power < amount)
+            return false;
+        Power -= amount;
+        return true;
     }
 
     /// Spends from this attempt's gems first, then from the saved wallet.

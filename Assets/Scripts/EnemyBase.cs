@@ -13,6 +13,13 @@ public abstract class EnemyBase : MonoBehaviour
     public float patrolRange = 3f;
     public Sprite[] deathFx;
     public float deathFxFps = 14f;
+    [Tooltip("Blood Foxy loses when this enemy hits them (out of 100). 0 = this enemy type's default " +
+             "(opossum 15, frog 20, eagle 25).")]
+    [SerializeField] int damageOverride;
+
+    /// Blood this enemy takes from Foxy per hit.
+    public int Damage => damageOverride > 0 ? damageOverride : DefaultDamage;
+    protected virtual int DefaultDamage => 20;
 
     public bool IsDead { get; private set; }
     /// Raised when the enemy is defeated, just before it is removed (e.g. ItemCarrier drops its item).

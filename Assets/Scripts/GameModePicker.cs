@@ -126,7 +126,7 @@ public sealed class GameModePicker : MonoBehaviour
             if (showPreview)
             {
                 previewTitle.text = $"Best distance: {EndlessRun.BestDistanceMeters} m";
-                previewDescription.text = "Set a new record before you run out of hearts.";
+                previewDescription.text = "Set a new record before you run out of blood.";
                 UpdatePreviewPhoto(mode.photo, false);
             }
             RefreshPlayButton();

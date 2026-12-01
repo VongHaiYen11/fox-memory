@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D), typeof(Animator))]
 public class FoxyController : MonoBehaviour
 {
-    [Header("Input (Player map: Move, Jump, Crouch)")]
+    [Header("Input (Player map: Move, Jump, Crouch, Sprint)")]
     public InputActionAsset actions;
 
     [Header("Movement")]
@@ -39,8 +39,19 @@ public class FoxyController : MonoBehaviour
              "Switched by the AUTO RUN button / R key (AutoRunToggle).")]
     public bool autoRun = false;
 
+    [Header("Power boost (hold Sprint / Shift; uses the cherry power bar)")]
+    [Tooltip("Run speed multiplier while boosting.")]
+    public float boostSpeedMultiplier = 1.4f;
+    [Tooltip("Jump height multiplier for a jump (or double jump) started while boosting.")]
+    public float boostJumpMultiplier = 1.3f;
+    [Tooltip("Power used per second while running with the boost (out of 100).")]
+    public float boostDrainPerSecond = 20f;
+    [Tooltip("Power used by one boosted jump (out of 100).")]
+    public float boostJumpCost = 10f;
+
     [Header("Health / combat")]
-    public int maxHearts = 3;
+    [Tooltip("Full blood bar. Each enemy / spike takes its own amount (EnemyBase / Hazard damage).")]
+    public int maxBlood = 100;
     public float stompBounce = 11f;
     public Vector2 knockback = new Vector2(6f, 8f);
     public float hurtStunTime = 0.45f;
@@ -52,7 +63,7 @@ public class FoxyController : MonoBehaviour
     [Tooltip("Reload the level Respawn Delay after dying (campaign). Endless Mode turns this off and shows its " +
              "Game Over screen instead (it listens to Died).")]
     public bool reloadOnDeath = true;
-    /// Raised once when Foxy dies (last heart lost or fell into a pit).
+    /// Raised once when Foxy dies (blood ran out or fell into a pit).
     public event System.Action Died;
 
     [Header("Collider (standing / crouching)")]
@@ -97,7 +108,8 @@ public class FoxyController : MonoBehaviour
     Animator anim;
     SpriteRenderer sr;
     CameraFollow2D cameraFollow;
-    InputAction moveAction, jumpAction, crouchAction;
+    InputAction moveAction, jumpAction, crouchAction, sprintAction;
+    bool boostHeld;
 
     Vector2 move;
     bool jumpHeld, jumpPressed, crouchHeld;
@@ -176,6 +188,7 @@ public class FoxyController : MonoBehaviour
             moveAction = map?.FindAction("Move");
             jumpAction = map?.FindAction("Jump");
             crouchAction = map?.FindAction("Crouch");
+            sprintAction = map?.FindAction("Sprint");
         }
 
         foreach (var p in anim.parameters)
@@ -184,7 +197,7 @@ public class FoxyController : MonoBehaviour
             if (p.nameHash == AirJumpId) hasAirJumpParam = true;
         }
 
-        GameSession.Reset(maxHearts);
+        GameSession.Reset(maxBlood);
     }
 
     void OnEnable() { actions?.FindActionMap("Player", false)?.Enable(); }
@@ -209,6 +222,7 @@ public class FoxyController : MonoBehaviour
             jumpButtonPressed |= scriptedJump && !scriptedJumpPrev;
             scriptedJumpPrev = scriptedJump;
             crouchHeld = scriptedMove.y < -0.5f;
+            boostHeld = false;
             return;
         }
 
@@ -219,6 +233,7 @@ public class FoxyController : MonoBehaviour
             jumpPressed |= jumpAction != null && jumpAction.WasPressedThisFrame();
             jumpButtonPressed |= jumpAction != null && jumpAction.WasPressedThisFrame();
             crouchHeld = (crouchAction != null && crouchAction.IsPressed()) || move.y < -0.5f;
+            boostHeld = sprintAction != null && sprintAction.IsPressed();
         }
         else
         {
@@ -234,6 +249,7 @@ public class FoxyController : MonoBehaviour
                 jumpHeld = kb.spaceKey.isPressed;
                 jumpPressed |= kb.spaceKey.wasPressedThisFrame;
                 jumpButtonPressed |= kb.spaceKey.wasPressedThisFrame;
+                boostHeld = kb.leftShiftKey.isPressed;
             }
             move = new Vector2(x, y);
             crouchHeld = y < -0.5f;
@@ -526,18 +542,22 @@ public class FoxyController : MonoBehaviour
         if (grounded) { airJumpsLeft = maxAirJumps; airBoost = false; }
         if (stunned) airBoost = false;
 
+        // Power boost: holding Sprint (Shift) spends cherry power to run faster while moving.
+        bool boosting = boostHeld && !stunned && inputX != 0f && GameSession.DrainPower(boostDrainPerSecond * dt);
+        float speed = runSpeed * (boosting ? boostSpeedMultiplier : 1f);
+
         Vector2 v = rb.linearVelocity;
         if (!stunned)
         {
             if (airBoost)
             {
                 // After a double jump: faster in the air, and keep the momentum when no key is held.
-                if (inputX != 0f) v.x = Mathf.MoveTowards(v.x, inputX * runSpeed * airJumpSpeedMultiplier, airAcceleration * dt);
+                if (inputX != 0f) v.x = Mathf.MoveTowards(v.x, inputX * speed * airJumpSpeedMultiplier, airAcceleration * dt);
             }
             else
             {
-                float accel = grounded ? groundAcceleration : airAcceleration;
-                v.x = Mathf.MoveTowards(v.x, inputX * runSpeed, accel * dt);
+                float accel = (grounded ? groundAcceleration : airAcceleration) * (boosting ? boostSpeedMultiplier : 1f);
+                v.x = Mathf.MoveTowards(v.x, inputX * speed, accel * dt);
             }
         }
 
@@ -546,7 +566,7 @@ public class FoxyController : MonoBehaviour
         {
             if (coyoteTimer > 0f)
             {
-                v.y = Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight) * (IsGravityFlipped ? -1f : 1f);
+                v.y = Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight * BoostedJump()) * (IsGravityFlipped ? -1f : 1f);
                 if (logJumps) Debug.Log($"[Foxy] Jump! vy={v.y:F1}");
                 StartJump();
                 fullJump = false;
@@ -554,12 +574,12 @@ public class FoxyController : MonoBehaviour
             else if (airJumpsLeft > 0)
             {
                 airJumpsLeft--;
-                v.y = Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * airJumpHeight) * (IsGravityFlipped ? -1f : 1f);
+                v.y = Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * airJumpHeight * BoostedJump()) * (IsGravityFlipped ? -1f : 1f);
                 if (inputX != 0f)
                 {
                     // Left/right held: boost forward and play the roll spin.
                     facing = (int)inputX;
-                    v.x = inputX * runSpeed * airJumpSpeedMultiplier;
+                    v.x = inputX * speed * airJumpSpeedMultiplier;
                     airBoost = true;
                     if (hasAirJumpParam) anim.SetTrigger(AirJumpId);
                 }
@@ -599,6 +619,9 @@ public class FoxyController : MonoBehaviour
         rb.linearVelocity = v;
         velocityBeforePhysics = v;
     }
+
+    /// Jump height multiplier: boosted (and paid for with power) while Sprint is held and there is enough power.
+    float BoostedJump() => boostHeld && GameSession.TrySpendPower(boostJumpCost) ? boostJumpMultiplier : 1f;
 
     void StartJump()
     {
@@ -874,12 +897,12 @@ public class FoxyController : MonoBehaviour
         else
         {
             float side = Mathf.Sign(transform.position.x - enemy.transform.position.x);
-            TakeDamage(side == 0 ? -facing : side);
+            TakeDamage(enemy.Damage, side == 0 ? -facing : side);
         }
     }
 
-    /// side: +1 knocks Foxy to the right, -1 to the left.
-    public void TakeDamage(float side)
+    /// Takes `amount` blood. side: +1 knocks Foxy to the right, -1 to the left.
+    public void TakeDamage(int amount, float side)
     {
         if (dead || Time.timeScale <= 0f || IsInvulnerable) return;
         EndClimb();
@@ -887,8 +910,8 @@ public class FoxyController : MonoBehaviour
         bool shielded = IsShielded;
         if (!shielded)
         {
-            GameSession.SetHearts(GameSession.Hearts - 1);
-            if (GameSession.Hearts <= 0) { Die(); return; }
+            GameSession.SetBlood(GameSession.Blood - Mathf.Max(0, amount));
+            if (GameSession.Blood <= 0) { Die(); return; }
             GameAudio.Play(Sfx.Hurt);
         }
 
@@ -911,7 +934,7 @@ public class FoxyController : MonoBehaviour
         revivePosition = rb.position.y < fallDeathY ? lastGroundedPosition : rb.position;
         dead = true;
         GameAudio.Play(Sfx.Hurt);
-        GameSession.SetHearts(0);
+        GameSession.SetBlood(0);
         if (sr) sr.enabled = true;
         anim.SetBool(HurtId, true);
         anim.SetFloat(SpeedId, 0f);
@@ -986,7 +1009,7 @@ public class FoxyController : MonoBehaviour
         col.enabled = true;
         anim.SetBool(HurtId, false);
         dead = false;
-        GameSession.SetHearts(maxHearts);
+        GameSession.SetBlood(maxBlood);
         return true;
     }
 

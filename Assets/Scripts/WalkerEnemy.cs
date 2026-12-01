@@ -4,6 +4,8 @@ using UnityEngine;
 /// turning early at walls, other enemies and ledges.
 public class WalkerEnemy : EnemyBase
 {
+    protected override int DefaultDamage => 15;
+
     public float speed = 2.2f;
 
     void FixedUpdate()

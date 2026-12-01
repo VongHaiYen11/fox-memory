@@ -4,6 +4,8 @@ using UnityEngine;
 /// Uses a kinematic body, so it ignores gravity but still blocks and hurts Foxy.
 public class EagleEnemy : EnemyBase
 {
+    protected override int DefaultDamage => 25;
+
     public float speed = 2.5f;
     public float bobHeight = 0.35f;
     public float bobSpeed = 2.5f;

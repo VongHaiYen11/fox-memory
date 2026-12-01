@@ -40,7 +40,7 @@ public sealed class ShopUI : MonoBehaviour
     {
         "Fly freely for 5 seconds: steer left/right and rise or dive.",
         "Flip gravity for 5 seconds and run along the ceiling.",
-        "No hearts are lost for 10 seconds, though you still get knocked back.",
+        "No blood is lost for 10 seconds, though you still get knocked back.",
         "Enemies die on contact for 12 seconds. A sword follows Foxy.",
     };
 

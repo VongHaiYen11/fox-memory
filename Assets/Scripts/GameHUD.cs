@@ -2,7 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// On-screen counters: hearts (Foxy icon), cherries, gems and, in story chapters, puzzle pieces (x/4).
+/// On-screen HUD: a blood bar (health) and a power bar (filled by cherries, spent on the Shift boost),
+/// then counters for gems and, in story chapters, puzzle pieces (x/4).
 /// Finding the last piece shows a check mark on the counter and a short "Congratulations!" ribbon.
 /// Builds its own Canvas at runtime.
 public class GameHUD : MonoBehaviour
@@ -13,12 +14,24 @@ public class GameHUD : MonoBehaviour
     internal const float TopInset = 20f;
     internal const float IconSize = 48f;
 
+    [Tooltip("No longer shown (the blood bar replaced the hearts counter); kept so scene references stay valid.")]
     public Sprite livesIcon;
     public Sprite cherryIcon;
     public Sprite gemIcon;
     [SerializeField] private Font uiFont;
 
-    Text livesText, cherryText, gemText, pieceText;
+    // Bars: the kit frame is 144x24 px with a 132x12 fill, drawn at 1.5x.
+    const float BarScale = 1.5f;
+    const float BarIconWidth = 40f;
+    const float BarRowPitch = 42f;
+    const float BlockGap = 30f;
+    static readonly float BarWidth = 144f * BarScale;
+    static readonly float BarHeight = 24f * BarScale;
+    static readonly float BarInset = 6f * BarScale;
+
+    Text gemText, pieceText;
+    Image bloodFill, bloodTrail, powerFill;
+    float shownBlood = -1f, trailBlood = -1f, trailHold;
     Image pieceCheck;
     RectTransform banner;
     Coroutine bannerRoutine;
@@ -37,9 +50,17 @@ public class GameHUD : MonoBehaviour
         scaler.matchWidthOrHeight = 1f;
 
         var font = uiFont;
-        livesText = Counter(canvasGo.transform, livesIcon, 0, font);
-        cherryText = Counter(canvasGo.transform, cherryIcon, 1, font);
-        gemText = Counter(canvasGo.transform, gemIcon, 2, font);
+        var bars = new GameObject("Bars", typeof(RectTransform)).GetComponent<RectTransform>();
+        bars.SetParent(canvasGo.transform, false);
+        bars.anchorMin = bars.anchorMax = bars.pivot = new Vector2(0f, 1f);
+        bars.anchoredPosition = new Vector2(SideInset, -TopInset);
+        bars.sizeDelta = new Vector2(BarIconWidth + BarWidth, BarRowPitch + BarHeight);
+        bloodFill = Bar(bars, "Blood", Resources.Load<Sprite>("ShopUI/icon_heart"), "ShopUI/bar_hp_full", 0, out bloodTrail);
+        powerFill = Bar(bars, "Power", cherryIcon, "ShopUI/bar_xp_full", 1, out _);
+        BoostHint(bars, font);
+
+        float countersX = SideInset + BarIconWidth + BarWidth + BlockGap;
+        gemText = Counter(canvasGo.transform, gemIcon, countersX, "Gems", font);
 
         // Story chapters only (they end at a StoryChapterFinish); Endless has no puzzle pieces.
         if (FindAnyObjectByType<StoryChapterFinish>() != null)
@@ -48,7 +69,8 @@ public class GameHUD : MonoBehaviour
 
     void BuildPieceCounter(Transform canvas, Font font)
     {
-        pieceText = Counter(canvas, Resources.Load<Sprite>("ShopUI/item_puzzle"), 3, font);
+        float x = SideInset + BarIconWidth + BarWidth + BlockGap + CounterPitch;
+        pieceText = Counter(canvas, Resources.Load<Sprite>("ShopUI/item_puzzle"), x, "Pieces", font);
         pieceText.rectTransform.sizeDelta = new Vector2(110f, 48f);
 
         var icon = (RectTransform)pieceText.transform.parent.Find("Icon");
@@ -91,11 +113,100 @@ public class GameHUD : MonoBehaviour
     void OnEnable() { GameSession.Changed += Refresh; Refresh(); }
     void OnDisable() { GameSession.Changed -= Refresh; }
 
+    /// One bar row: icon on the left, kit frame, and a horizontally filled bar inside it.
+    /// `trail` is a pale copy behind the fill that lags behind, so a hit shows how much blood it took.
+    static Image Bar(RectTransform parent, string name, Sprite icon, string fillSprite, int row, out Image trail)
+    {
+        float y = -row * BarRowPitch - BarHeight * 0.5f;
+
+        var iconImage = new GameObject(name + " Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        iconImage.rectTransform.SetParent(parent, false);
+        iconImage.rectTransform.anchorMin = iconImage.rectTransform.anchorMax = new Vector2(0f, 1f);
+        iconImage.rectTransform.anchoredPosition = new Vector2(BarIconWidth * 0.4f, y);
+        iconImage.rectTransform.sizeDelta = new Vector2(32f, 32f);
+        iconImage.sprite = icon;
+        iconImage.preserveAspect = true;
+        iconImage.raycastTarget = false;
+        iconImage.enabled = icon != null;
+
+        var frame = new GameObject(name + " Bar", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        frame.rectTransform.SetParent(parent, false);
+        frame.rectTransform.anchorMin = frame.rectTransform.anchorMax = new Vector2(0f, 1f);
+        frame.rectTransform.pivot = new Vector2(0f, 0.5f);
+        frame.rectTransform.anchoredPosition = new Vector2(BarIconWidth, y);
+        frame.rectTransform.sizeDelta = new Vector2(BarWidth, BarHeight);
+        frame.sprite = Resources.Load<Sprite>("ShopUI/bar_frame_cream");
+        frame.type = Image.Type.Sliced;
+        frame.raycastTarget = false;
+
+        var sprite = Resources.Load<Sprite>(fillSprite);
+        trail = FillImage(frame.rectTransform, name + " Trail", sprite, new Color(1f, 1f, 1f, 0.55f));
+        return FillImage(frame.rectTransform, name + " Fill", sprite, Color.white);
+    }
+
+    /// "Shift: boost" under the power bar, so players know how to spend it.
+    static void BoostHint(RectTransform bars, Font font)
+    {
+        var hint = new GameObject("Boost Hint", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+        hint.rectTransform.SetParent(bars, false);
+        hint.rectTransform.anchorMin = hint.rectTransform.anchorMax = hint.rectTransform.pivot = new Vector2(0f, 1f);
+        hint.rectTransform.anchoredPosition = new Vector2(BarIconWidth + 4f, -(BarRowPitch + BarHeight) - 2f);
+        hint.rectTransform.sizeDelta = new Vector2(BarWidth, 28f);
+        hint.font = font;
+        hint.fontSize = 32;
+        hint.alignment = TextAnchor.MiddleLeft;
+        hint.color = Color.white;
+        hint.text = "Shift: boost";
+        hint.raycastTarget = false;
+        var outline = hint.gameObject.AddComponent<Outline>();
+        outline.effectColor = new Color(0.17f, 0.11f, 0.22f, 1f);
+        outline.effectDistance = new Vector2(2f, -2f);
+        hint.gameObject.AddComponent<BitmapTextPixelScale>();
+    }
+
+    static Image FillImage(RectTransform frame, string name, Sprite sprite, Color color)
+    {
+        var fill = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        fill.rectTransform.SetParent(frame, false);
+        fill.rectTransform.anchorMin = Vector2.zero;
+        fill.rectTransform.anchorMax = Vector2.one;
+        fill.rectTransform.offsetMin = new Vector2(BarInset, BarInset);
+        fill.rectTransform.offsetMax = new Vector2(-BarInset, -BarInset);
+        fill.sprite = sprite;
+        fill.color = color;
+        fill.type = Image.Type.Filled;
+        fill.fillMethod = Image.FillMethod.Horizontal;
+        fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+        fill.raycastTarget = false;
+        return fill;
+    }
+
+    void LateUpdate()
+    {
+        if (bloodFill == null) return;
+
+        // Blood: the bar drops quickly; the pale trail waits a moment, then drains to match.
+        float blood = GameSession.MaxBlood > 0 ? (float)GameSession.Blood / GameSession.MaxBlood : 0f;
+        if (shownBlood < 0f) shownBlood = trailBlood = blood;
+        float dt = Time.unscaledDeltaTime;
+        shownBlood = Mathf.MoveTowards(shownBlood, blood, dt * 2.5f);
+        if (blood > trailBlood) { trailBlood = blood; trailHold = 0f; }
+        else if (blood < trailBlood)
+        {
+            trailHold += dt;
+            if (trailHold > 0.4f) trailBlood = Mathf.MoveTowards(trailBlood, blood, dt * 0.8f);
+        }
+        else trailHold = 0f;
+        bloodFill.fillAmount = shownBlood;
+        bloodTrail.fillAmount = trailBlood;
+
+        powerFill.fillAmount = GameSession.Power / GameSession.MaxPower;
+        bloodTrail.enabled = trailBlood > shownBlood + 0.001f;
+    }
+
     void Refresh()
     {
-        if (livesText == null) return;
-        livesText.text = "x " + GameSession.Hearts;
-        cherryText.text = "x " + GameSession.Cherries;
+        if (gemText == null) return;
         gemText.text = "x " + GameSession.Gems;
         RefreshPieces();
     }
@@ -132,19 +243,19 @@ public class GameHUD : MonoBehaviour
         bannerRoutine = null;
     }
 
-    static Text Counter(Transform parent, Sprite icon, int slot, Font font)
+    static Text Counter(Transform parent, Sprite icon, float x, string name, Font font)
     {
-        var row = new GameObject("Counter " + slot, typeof(RectTransform));
+        var row = new GameObject(name + " Counter", typeof(RectTransform));
         var rt = (RectTransform)row.transform;
         rt.SetParent(parent, false);
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-        rt.anchoredPosition = new Vector2(SideInset + slot * CounterPitch, -TopInset);
+        rt.anchoredPosition = new Vector2(x, -TopInset);
         rt.sizeDelta = new Vector2(140f, 48f);
 
         var img = new GameObject("Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         img.rectTransform.SetParent(rt, false);
         img.rectTransform.anchorMin = img.rectTransform.anchorMax = img.rectTransform.pivot = new Vector2(0f, 0.5f);
-        img.rectTransform.anchoredPosition = new Vector2(0f, slot == 0 ? 4f : 0f);
+        img.rectTransform.anchoredPosition = Vector2.zero;
         img.rectTransform.sizeDelta = new Vector2(IconSize, IconSize);
         img.sprite = icon;
         img.preserveAspect = true;

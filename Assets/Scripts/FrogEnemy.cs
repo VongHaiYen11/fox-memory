@@ -5,6 +5,8 @@ using UnityEngine;
 /// Animator parameters: Grounded, VelY.
 public class FrogEnemy : EnemyBase
 {
+    protected override int DefaultDamage => 20;
+
     public Vector2 idleTimeRange = new Vector2(1.2f, 2.2f);
     public float hopSpeedX = 2.4f;
     public float hopSpeedY = 7.5f;
