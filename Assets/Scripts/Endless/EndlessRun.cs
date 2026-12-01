@@ -17,7 +17,6 @@ public class EndlessRun : MonoBehaviour
     [Header("Game over")]
     public float gameOverDelay = 1.2f;
 
-    const string BestKey = "FoxMemory.Endless.BestDistance";
     const string Art = "ShopUI/";
     static readonly Color Ink = new Color32(43, 28, 25, 255);
 
@@ -36,7 +35,14 @@ public class EndlessRun : MonoBehaviour
 
     public float SpeedMultiplier { get; private set; } = 1f;
     public int DistanceMeters => spawner != null ? spawner.DistanceMeters : 0;
-    public static int BestDistanceMeters => Mathf.FloorToInt(PlayerPrefs.GetFloat(BestKey, 0f));
+    public static int BestDistanceMeters
+    {
+        get
+        {
+            var scores = EndlessLeaderboard.Read();
+            return scores.Count == 0 ? 0 : scores[0];
+        }
+    }
     public bool IsOver => over;
 
     void Start()
@@ -97,15 +103,13 @@ public class EndlessRun : MonoBehaviour
 
     void ShowGameOver()
     {
-        bool newBest = DistanceMeters > BestDistanceMeters;
-        if (newBest)
-        {
-            PlayerPrefs.SetFloat(BestKey, DistanceMeters);
-            PlayerPrefs.Save();
-        }
+        if (overlay.activeSelf)
+            return;
 
-        resultText.text = $"Distance: {DistanceMeters} m\n" +
-            $"Best: {BestDistanceMeters} m" + (newBest ? "  -  New record!" : "") + "\n" +
+        int distance = DistanceMeters;
+        var scores = EndlessLeaderboard.Record(distance, out bool newBest);
+        resultText.text = $"Distance: {distance} m\n" +
+            $"Best: {scores[0]} m" + (newBest ? "  -  New record!" : "") + "\n" +
             $"Cherries: {GameSession.Cherries}    Gems found: {GameSession.PendingGems}";
         GameSession.DiscardPendingGems();
         distanceText.gameObject.SetActive(false);

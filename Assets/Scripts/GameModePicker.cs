@@ -69,6 +69,24 @@ public sealed class GameModePicker : MonoBehaviour
         EventSystem.current?.SetSelectedGameObject(menuPlayButton.gameObject);
     }
 
+    public void ShowLeaderboard()
+    {
+        if (!menuButtons.interactable)
+            return;
+
+        var canvas = menuButtons.GetComponentInParent<Canvas>();
+        if (canvas == null)
+            return;
+
+        var previousSelection = EventSystem.current?.currentSelectedGameObject;
+        menuButtons.interactable = false;
+        EndlessLeaderboardPanel.Show(canvas.transform, () =>
+        {
+            menuButtons.interactable = true;
+            EventSystem.current?.SetSelectedGameObject(previousSelection);
+        });
+    }
+
     public void Previous() => Move(-1);
     public void Next() => Move(1);
     public void PreviousLevel() => MovePreview(-1);
