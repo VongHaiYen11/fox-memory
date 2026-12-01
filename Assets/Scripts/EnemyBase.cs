@@ -61,6 +61,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         if (IsDead) return;
         IsDead = true;
+        GameAudio.Play(Sfx.Explosion);
         Died?.Invoke(this);
         SpriteFx.Spawn(deathFx, col.bounds.center, deathFxFps, sr ? sr.sortingOrder + 1 : 30);
         Destroy(gameObject);

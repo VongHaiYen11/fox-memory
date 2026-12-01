@@ -101,7 +101,7 @@ public class FoxyController : MonoBehaviour
 
     Vector2 move;
     bool jumpHeld, jumpPressed, crouchHeld;
-    bool jumpButtonPressed;   // the Jump button itself (Space / gamepad), not Up - used to jump off ladders
+    bool jumpButtonPressed;   // the Jump button itself (Space), not Up - used to jump off ladders
     bool grounded, jumping, crouching, dead;
 
     // Ladders
@@ -324,6 +324,7 @@ public class FoxyController : MonoBehaviour
         if (dead)
             return;
 
+        GameAudio.Play(Sfx.PowerUp);
         switch (item)
         {
             case ShopItem.RedPotion:
@@ -601,6 +602,7 @@ public class FoxyController : MonoBehaviour
 
     void StartJump()
     {
+        GameAudio.Play(Sfx.Jump);
         jumping = true;
         jumpTime = 0f;
         grounded = false;
@@ -887,6 +889,7 @@ public class FoxyController : MonoBehaviour
         {
             GameSession.SetHearts(GameSession.Hearts - 1);
             if (GameSession.Hearts <= 0) { Die(); return; }
+            GameAudio.Play(Sfx.Hurt);
         }
 
         hurtTimer = shielded ? hurtStunTime * 0.5f : hurtStunTime;
@@ -907,6 +910,7 @@ public class FoxyController : MonoBehaviour
         EndClimb();
         revivePosition = rb.position.y < fallDeathY ? lastGroundedPosition : rb.position;
         dead = true;
+        GameAudio.Play(Sfx.Hurt);
         GameSession.SetHearts(0);
         if (sr) sr.enabled = true;
         anim.SetBool(HurtId, true);

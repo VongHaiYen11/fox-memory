@@ -22,6 +22,7 @@ public class Collectible : MonoBehaviour
             ? LevelCollectibles.Identify(name, sr != null ? sr.sprite?.name : null)
             : CollectibleKind.Secret;
         GameSession.Collect(type, kind);
+        GameAudio.Play(type == CollectibleType.Memory ? Sfx.PowerUp : Sfx.Coin);
         SpriteFx.Spawn(pickupFx, GetComponent<Collider2D>().bounds.center, pickupFxFps, sr ? sr.sortingOrder + 1 : 30);
         Destroy(gameObject);
     }
