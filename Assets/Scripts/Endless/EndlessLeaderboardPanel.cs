@@ -32,7 +32,7 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
         dim.color = new Color32(14, 9, 11, 185);
 
         var window = Frame(transform, "Leaderboard Window", "window_cream", 0, 0, 820, 710).rectTransform;
-        Label(window, "Title", "Top 5 Distances", 112, 0, 263, 688, 136);
+        Label(window, "Title", "Ranking", 112, 0, 263, 688, 136);
         var scores = EndlessLeaderboard.Read();
         Label(window, "Subtitle", scores.Count > 0 ? "Endless Run - Local records" : "No finished Endless runs yet",
             48, 0, 165, 682, 48).color = MutedInk;
@@ -46,7 +46,7 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
                 hasScore ? Ink : MutedInk;
         }
 
-        var backImage = Frame(window, "Leaderboard Back", "button_cream_normal", 0, -250, 274, 98);
+        var backImage = Frame(window, "Leaderboard Back", "button_cream_normal", 0, -250, 274, 116);
         backImage.raycastTarget = true;
         var back = backImage.gameObject.AddComponent<Button>();
         back.targetGraphic = backImage;
@@ -58,7 +58,7 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
             selectedSprite = Resources.Load<Sprite>(Art + "button_cream_hover")
         };
         back.onClick.AddListener(Close);
-        Label(backImage.transform, "Label", "Back", 80, 0, 0, 248, 88);
+        Label(backImage.transform, "Label", "Back", 96, 0, 0, 248, 104);
         EventSystem.current?.SetSelectedGameObject(back.gameObject);
     }
 
