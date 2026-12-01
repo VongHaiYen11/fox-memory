@@ -22,6 +22,12 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
 
     private void Build(Action close)
     {
+        const float subtitleY = 165f;
+        const float subtitleHeight = 48f;
+        const float backY = -250f;
+        const float backHeight = 116f;
+        const float rowPitch = 63f;
+
         onClose = close;
         font = Resources.Load<Font>(Art + "Monogram Bitmap") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
@@ -35,18 +41,21 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
         Label(window, "Title", "Ranking", 112, 0, 263, 688, 136);
         var scores = EndlessLeaderboard.Read();
         Label(window, "Subtitle", scores.Count > 0 ? "Endless Run - Local records" : "No finished Endless runs yet",
-            48, 0, 165, 682, 48).color = MutedInk;
+            48, 0, subtitleY, 682, subtitleHeight).color = MutedInk;
 
+        float rankingCenter = ((subtitleY - subtitleHeight * 0.5f) + (backY + backHeight * 0.5f)) * 0.5f;
+        float firstRowY = rankingCenter + (EndlessLeaderboard.Capacity - 1) * rowPitch * 0.5f;
         for (int index = 0; index < EndlessLeaderboard.Capacity; index++)
         {
-            var row = Frame(window, $"Rank {index + 1}", "slot_cream_normal", 0, 111 - index * 63, 602, 54).rectTransform;
-            Label(row, "Place", $"#{index + 1}", 48, -242, 0, 72, 50);
+            var row = Frame(window, $"Rank {index + 1}", "slot_cream_normal", 0, firstRowY - index * rowPitch, 602, 54).rectTransform;
+            Label(row, "Place", $"#{index + 1}", 48, -242, 0, 72, 50).alignByGeometry = true;
             bool hasScore = index < scores.Count;
-            Label(row, "Distance", hasScore ? $"{scores[index]} m" : "--", 48, 18, 0, 430, 50).color =
-                hasScore ? Ink : MutedInk;
+            var distance = Label(row, "Distance", hasScore ? $"{scores[index]} m" : "--", 48, 18, 0, 430, 50);
+            distance.alignByGeometry = true;
+            distance.color = hasScore ? Ink : MutedInk;
         }
 
-        var backImage = Frame(window, "Leaderboard Back", "button_cream_normal", 0, -250, 274, 116);
+        var backImage = Frame(window, "Leaderboard Back", "button_cream_normal", 0, backY, 274, backHeight);
         backImage.raycastTarget = true;
         var back = backImage.gameObject.AddComponent<Button>();
         back.targetGraphic = backImage;
@@ -58,7 +67,8 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
             selectedSprite = Resources.Load<Sprite>(Art + "button_cream_hover")
         };
         back.onClick.AddListener(Close);
-        Label(backImage.transform, "Label", "Back", 96, 0, 0, 248, 104);
+        var backLabel = Label(backImage.transform, "Label", "Back", 96, 0, 0, 248, 104);
+        backLabel.alignByGeometry = true;
         EventSystem.current?.SetSelectedGameObject(back.gameObject);
     }
 

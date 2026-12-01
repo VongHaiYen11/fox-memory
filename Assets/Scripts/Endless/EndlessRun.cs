@@ -109,8 +109,7 @@ public class EndlessRun : MonoBehaviour
         int distance = DistanceMeters;
         var scores = EndlessLeaderboard.Record(distance, out bool newBest);
         resultText.text = $"Distance: {distance} m\n" +
-            $"Best: {scores[0]} m" + (newBest ? "  -  New record!" : "") + "\n" +
-            $"Cherries: {GameSession.Cherries}    Gems found: {GameSession.PendingGems}";
+            $"Best: {scores[0]} m" + (newBest ? "  -  New record!" : "");
         GameSession.DiscardPendingGems();
         distanceText.gameObject.SetActive(false);
         canvas.sortingOrder = 340;
@@ -170,15 +169,14 @@ public class EndlessRun : MonoBehaviour
         dim.rectTransform.offsetMin = dim.rectTransform.offsetMax = Vector2.zero;
         dim.color = new Color32(14, 9, 11, 185);
 
-        var panel = Frame(overlay.transform, "Game Over", "window_cream", Vector2.zero, new Vector2(628, 398));
+        var panel = Frame(overlay.transform, "Game Over", "window_cream", Vector2.zero, new Vector2(628, 344));
         var center = new Vector2(0.5f, 0.5f);
-        Label(panel.rectTransform, "Title", "Game Over", 80, center, new Vector2(0, 134), new Vector2(520, 76));
-        resultText = Label(panel.rectTransform, "Result", "", 48, center, new Vector2(0, 29), new Vector2(554, 128));
-        Label(panel.rectTransform, "Gem Note", "Gems found are not banked.", 32, center, new Vector2(0, -60), new Vector2(530, 38));
+        Label(panel.rectTransform, "Title", "Game Over", 80, center, new Vector2(0, 112), new Vector2(520, 76));
+        resultText = Label(panel.rectTransform, "Result", "", 48, center, new Vector2(0, 21), new Vector2(554, 104));
         AddButton(panel.rectTransform, "Main Menu", -142, () =>
             Navigate(SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/MainMenu.unity")));
         AddButton(panel.rectTransform, "Restart", 142, Restart);
-        Label(panel.rectTransform, "Hint", "Enter / Space to restart", 32, center, new Vector2(0, -166), new Vector2(480, 37));
+        Label(panel.rectTransform, "Hint", "Enter / Space to restart", 32, center, new Vector2(0, -135), new Vector2(480, 37));
 
         overlay.SetActive(false);
         AutoRunToggle.EnsureEventSystem();
@@ -187,7 +185,7 @@ public class EndlessRun : MonoBehaviour
     void AddButton(Transform parent, string title, float x, System.Action action)
     {
         var size = new Vector2(239, 58);
-        var image = Frame(parent, title, "button_cream_normal", new Vector2(x, -117), size);
+        var image = Frame(parent, title, "button_cream_normal", new Vector2(x, -78), size);
         var button = image.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -198,7 +196,8 @@ public class EndlessRun : MonoBehaviour
             pressedSprite = Resources.Load<Sprite>(Art + "button_cream_pressed")
         };
         button.onClick.AddListener(() => action());
-        Label(image.transform, "Label", title, 48, new Vector2(0.5f, 0.5f), Vector2.zero, size);
+        var label = Label(image.transform, "Label", title, 48, new Vector2(0.5f, 0.5f), Vector2.zero, size);
+        label.alignByGeometry = true;
     }
 
     static Image Frame(Transform parent, string name, string sprite, Vector2 position, Vector2 size)
