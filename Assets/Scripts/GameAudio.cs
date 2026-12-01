@@ -1,0 +1,153 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public enum Sfx { Jump, Coin, Hurt, PowerUp, Explosion, Tap }
+
+/// Background music per scene plus one-shot sound effects. Created automatically before the first scene loads
+/// and kept across scene loads, so music keeps playing through respawns (a reload of the same scene).
+/// Clips live in Resources/Audio/Music and Resources/Audio/Sfx. The pause menu's volume slider sets
+/// AudioListener.volume, which covers everything played here.
+public sealed class GameAudio : MonoBehaviour
+{
+    private const float MusicVolume = 0.45f;
+    private const float FadeTime = 0.6f;
+
+    private static readonly Dictionary<string, string> SceneMusic = new Dictionary<string, string>
+    {
+        { "MainMenu", "happywalking" },
+        { "Level1", "exploration" },
+        { "Level2", "magic cliffs" },
+        { "Level3", "summer nights" },
+        { "Endless", "hurry_up_and_run" },
+    };
+
+    private static readonly Dictionary<Sfx, (string clip, float volume)> Effects = new Dictionary<Sfx, (string, float)>
+    {
+        { Sfx.Jump, ("jump", 0.5f) },
+        { Sfx.Coin, ("coin", 0.6f) },
+        { Sfx.Hurt, ("hurt", 0.8f) },
+        { Sfx.PowerUp, ("power_up", 0.7f) },
+        { Sfx.Explosion, ("explosion", 0.6f) },
+        { Sfx.Tap, ("tap", 0.7f) },
+    };
+
+    private static GameAudio instance;
+    private readonly Dictionary<Sfx, AudioClip> clips = new Dictionary<Sfx, AudioClip>();
+    private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+    private AudioSource music, effects;
+    private AudioListener fallbackListener;
+    private string currentTrack;
+    private float fadeTarget = MusicVolume;
+
+    public static void Play(Sfx sfx)
+    {
+        if (instance != null && instance.clips.TryGetValue(sfx, out var clip) && clip != null)
+            instance.effects.PlayOneShot(clip, Effects[sfx].volume);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Create()
+    {
+        if (instance != null)
+            return;
+        var go = new GameObject("Game Audio");
+        DontDestroyOnLoad(go);
+        instance = go.AddComponent<GameAudio>();
+    }
+
+    private void Awake()
+    {
+        music = gameObject.AddComponent<AudioSource>();
+        music.loop = true;
+        music.playOnAwake = false;
+        music.ignoreListenerPause = true;
+        effects = gameObject.AddComponent<AudioSource>();
+        effects.playOnAwake = false;
+        effects.ignoreListenerPause = true;
+        foreach (var effect in Effects)
+            clips[effect.Key] = Resources.Load<AudioClip>("Audio/Sfx/" + effect.Value.clip);
+
+        fallbackListener = gameObject.AddComponent<AudioListener>();
+        fallbackListener.enabled = false;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        if (instance == this)
+            instance = null;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (mode != LoadSceneMode.Single)
+            return;
+
+        // Some scenes (Level 1) have no AudioListener on their camera; use ours there.
+        fallbackListener.enabled = false;
+        fallbackListener.enabled = FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 0;
+
+        if (SceneMusic.TryGetValue(scene.name, out var track))
+            PlayMusic(track);
+        else
+            fadeTarget = 0f;
+    }
+
+    private void PlayMusic(string track)
+    {
+        fadeTarget = MusicVolume;
+        if (track == currentTrack && music.isPlaying)
+            return;
+
+        var clip = Resources.Load<AudioClip>("Audio/Music/" + track);
+        if (clip == null)
+            return;
+        currentTrack = track;
+        music.clip = clip;
+        music.volume = 0f;
+        music.Play();
+    }
+
+    private void Update()
+    {
+        // Unscaled so the music still fades while a dialog has paused the game.
+        music.volume = Mathf.MoveTowards(music.volume, fadeTarget, Time.unscaledDeltaTime * MusicVolume / FadeTime);
+        if (fadeTarget <= 0f && music.volume <= 0f && music.isPlaying)
+        {
+            music.Stop();
+            currentTrack = null;
+        }
+
+        PlayTapOnUIPress();
+    }
+
+    /// One tap sound for every UI button, including the ones dialogs build at runtime.
+    private void PlayTapOnUIPress()
+    {
+        Vector2 position;
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            position = Mouse.current.position.ReadValue();
+        else if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
+            position = Touchscreen.current.primaryTouch.position.ReadValue();
+        else
+            return;
+
+        var events = EventSystem.current;
+        if (events == null)
+            return;
+
+        uiHits.Clear();
+        events.RaycastAll(new PointerEventData(events) { position = position }, uiHits);
+        if (uiHits.Count == 0)
+            return;
+
+        var selectable = uiHits[0].gameObject.GetComponentInParent<Selectable>();
+        if (selectable != null && selectable.IsInteractable())
+            Play(Sfx.Tap);
+    }
+}

@@ -318,6 +318,7 @@ public class FoxyController : MonoBehaviour
     /// Turns a power-up on (also refreshing its timer when used again).
     public void ActivatePowerUp(ShopItem item)
     {
+        GameAudio.Play(Sfx.PowerUp);
         switch (item)
         {
             case ShopItem.RedPotion:
@@ -572,6 +573,7 @@ public class FoxyController : MonoBehaviour
 
     void StartJump()
     {
+        GameAudio.Play(Sfx.Jump);
         jumping = true;
         jumpTime = 0f;
         grounded = false;
@@ -853,6 +855,7 @@ public class FoxyController : MonoBehaviour
 
         GameSession.SetHearts(GameSession.Hearts - 1);
         if (GameSession.Hearts <= 0) { Die(); return; }
+        GameAudio.Play(Sfx.Hurt);
 
         hurtTimer = hurtStunTime;
         invulnerableTimer = invulnerableTime;
@@ -895,6 +898,7 @@ public class FoxyController : MonoBehaviour
         EndClimb();
         revivePosition = rb.position.y < fallDeathY ? lastGroundedPosition : rb.position;
         dead = true;
+        GameAudio.Play(Sfx.Hurt);
         GameSession.SetHearts(0);
         if (sr) sr.enabled = true;
         anim.SetBool(HurtId, true);
