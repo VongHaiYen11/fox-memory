@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public abstract class ChapterChallengeDialog : MonoBehaviour
 {
-    protected const int RequiredPieces = 4;
+    protected const int RequiredPieces = GameSession.PiecesPerLevel;
     protected const string Art = "ShopUI/";
     protected Color Ink => theme.Ink;
     protected Color MutedInk => theme.MutedInk;

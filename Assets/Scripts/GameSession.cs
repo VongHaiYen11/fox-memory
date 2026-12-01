@@ -16,6 +16,8 @@ public static class GameSession
     public static int PendingGems { get; private set; }
     public static int Memories { get; private set; }
     public static int PuzzlePieces { get; private set; }
+    /// Every story chapter hides this many puzzle pieces; all of them unlock its challenge.
+    public const int PiecesPerLevel = 4;
     public static int Hearts { get; private set; }
     public static int MaxHearts { get; private set; }
 

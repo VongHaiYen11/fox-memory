@@ -1,7 +1,10 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// On-screen counters: hearts (Foxy icon), cherries and gems. Builds its own Canvas at runtime.
+/// On-screen counters: hearts (Foxy icon), cherries, gems and, in story chapters, puzzle pieces (x/4).
+/// Finding the last piece shows a check mark on the counter and a short "Congratulations!" ribbon.
+/// Builds its own Canvas at runtime.
 public class GameHUD : MonoBehaviour
 {
     internal const float ReferenceHeight = 720f;
@@ -15,7 +18,11 @@ public class GameHUD : MonoBehaviour
     public Sprite gemIcon;
     [SerializeField] private Font uiFont;
 
-    Text livesText, cherryText, gemText;
+    Text livesText, cherryText, gemText, pieceText;
+    Image pieceCheck;
+    RectTransform banner;
+    Coroutine bannerRoutine;
+    int shownPieces = -1;
 
     void Awake()
     {
@@ -33,6 +40,52 @@ public class GameHUD : MonoBehaviour
         livesText = Counter(canvasGo.transform, livesIcon, 0, font);
         cherryText = Counter(canvasGo.transform, cherryIcon, 1, font);
         gemText = Counter(canvasGo.transform, gemIcon, 2, font);
+
+        // Story chapters only (they end at a StoryChapterFinish); Endless has no puzzle pieces.
+        if (FindAnyObjectByType<StoryChapterFinish>() != null)
+            BuildPieceCounter(canvasGo.transform, font);
+    }
+
+    void BuildPieceCounter(Transform canvas, Font font)
+    {
+        pieceText = Counter(canvas, Resources.Load<Sprite>("ShopUI/item_puzzle"), 3, font);
+        pieceText.rectTransform.sizeDelta = new Vector2(110f, 48f);
+
+        var icon = (RectTransform)pieceText.transform.parent.Find("Icon");
+        pieceCheck = new GameObject("Check", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        pieceCheck.rectTransform.SetParent(icon, false);
+        pieceCheck.rectTransform.anchorMin = pieceCheck.rectTransform.anchorMax = new Vector2(1f, 0f);
+        pieceCheck.rectTransform.anchoredPosition = new Vector2(-4f, 6f);
+        pieceCheck.rectTransform.sizeDelta = new Vector2(30f, 27f);
+        pieceCheck.sprite = Resources.Load<Sprite>("ShopUI/icon_check");
+        pieceCheck.preserveAspect = true;
+        pieceCheck.raycastTarget = false;
+        pieceCheck.gameObject.SetActive(false);
+
+        banner = new GameObject("Pieces Complete Banner", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        banner.SetParent(canvas, false);
+        banner.anchorMin = banner.anchorMax = banner.pivot = new Vector2(0.5f, 1f);
+        banner.anchoredPosition = new Vector2(0f, -TopInset - 70f);
+        banner.sizeDelta = new Vector2(420f, 90f);
+        var ribbon = banner.GetComponent<Image>();
+        ribbon.sprite = Resources.Load<Sprite>("ShopUI/ribbon_cream");
+        ribbon.type = Image.Type.Sliced;
+        ribbon.raycastTarget = false;
+
+        var message = new GameObject("Text", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+        message.rectTransform.SetParent(banner, false);
+        message.rectTransform.anchorMin = Vector2.zero;
+        message.rectTransform.anchorMax = Vector2.one;
+        message.rectTransform.offsetMin = new Vector2(30f, 8f);
+        message.rectTransform.offsetMax = new Vector2(-30f, -8f);
+        message.font = font;
+        message.fontSize = 48;
+        message.alignment = TextAnchor.MiddleCenter;
+        message.color = new Color32(92, 58, 38, 255);
+        message.text = "Congratulations!";
+        message.raycastTarget = false;
+        message.gameObject.AddComponent<BitmapTextPixelScale>();
+        banner.gameObject.SetActive(false);
     }
 
     void OnEnable() { GameSession.Changed += Refresh; Refresh(); }
@@ -44,6 +97,39 @@ public class GameHUD : MonoBehaviour
         livesText.text = "x " + GameSession.Hearts;
         cherryText.text = "x " + GameSession.Cherries;
         gemText.text = "x " + GameSession.Gems;
+        RefreshPieces();
+    }
+
+    void RefreshPieces()
+    {
+        if (pieceText == null) return;
+        int pieces = Mathf.Min(GameSession.PuzzlePieces, GameSession.PiecesPerLevel);
+        bool complete = pieces >= GameSession.PiecesPerLevel;
+        pieceText.text = pieces + "/" + GameSession.PiecesPerLevel;
+        pieceCheck.gameObject.SetActive(complete);
+
+        // Celebrate only when the last piece is picked up now, not when the HUD first shows a finished count.
+        if (complete && shownPieces >= 0 && shownPieces < GameSession.PiecesPerLevel)
+        {
+            if (bannerRoutine != null) StopCoroutine(bannerRoutine);
+            bannerRoutine = StartCoroutine(ShowBanner());
+        }
+        shownPieces = pieces;
+    }
+
+    IEnumerator ShowBanner()
+    {
+        banner.gameObject.SetActive(true);
+        for (float t = 0f; t < 0.25f; t += Time.unscaledDeltaTime)
+        {
+            float s = Mathf.SmoothStep(0.6f, 1f, t / 0.25f) + Mathf.Sin(t / 0.25f * Mathf.PI) * 0.08f;
+            banner.localScale = new Vector3(s, s, 1f);
+            yield return null;
+        }
+        banner.localScale = Vector3.one;
+        yield return new WaitForSecondsRealtime(2.5f);
+        banner.gameObject.SetActive(false);
+        bannerRoutine = null;
     }
 
     static Text Counter(Transform parent, Sprite icon, int slot, Font font)
