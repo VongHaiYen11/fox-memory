@@ -89,8 +89,17 @@ public sealed class GameAudio : MonoBehaviour
             return;
 
         // Some scenes (Level 1) have no AudioListener on their camera; use ours there.
-        fallbackListener.enabled = false;
-        fallbackListener.enabled = FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 0;
+        // FindObjectsByType also returns disabled listeners (including ours), so count only other enabled ones.
+        bool sceneHasListener = false;
+        foreach (var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
+        {
+            if (listener != fallbackListener && listener.isActiveAndEnabled)
+            {
+                sceneHasListener = true;
+                break;
+            }
+        }
+        fallbackListener.enabled = !sceneHasListener;
 
         if (SceneMusic.TryGetValue(scene.name, out var track))
             PlayMusic(track);
