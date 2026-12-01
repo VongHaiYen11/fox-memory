@@ -16,6 +16,7 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
     protected RectTransform page;
     private RectTransform overlay;
     private Font font;
+    protected Font DialogFont => font ??= Resources.Load<Font>(Art + "Monogram Bitmap") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
     private float previousTimeScale;
 
     internal void SetTheme(StoryDialogTheme value) => theme = value;
@@ -27,7 +28,6 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
 
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
-        font = Resources.Load<Font>(Art + "Monogram Bitmap") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         overlay = new GameObject(title, typeof(RectTransform)).GetComponent<RectTransform>();
         SceneManager.MoveGameObjectToScene(overlay.gameObject, gameObject.scene);
         var canvas = overlay.gameObject.AddComponent<Canvas>();
@@ -38,17 +38,22 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
         overlay.gameObject.AddComponent<GraphicRaycaster>();
-        if (EventSystem.current == null)
-        {
-            var events = new GameObject("Challenge Event System");
-            SceneManager.MoveGameObjectToScene(events, gameObject.scene);
-            events.AddComponent<EventSystem>();
-            events.AddComponent<InputSystemUIInputModule>();
-        }
+        EnsureEventSystem();
 
         var dim = Stretch("Dim", overlay).gameObject.AddComponent<Image>();
         dim.color = new Color(0.054f, 0.035f, 0.043f, 0.74f);
         return true;
+    }
+
+    protected void EnsureEventSystem()
+    {
+        if (EventSystem.current != null)
+            return;
+
+        var events = new GameObject("Challenge Event System");
+        SceneManager.MoveGameObjectToScene(events, gameObject.scene);
+        events.AddComponent<EventSystem>();
+        events.AddComponent<InputSystemUIInputModule>();
     }
 
     protected void ShowSpeech(string message, Action next)
@@ -167,7 +172,7 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         TextAnchor align = TextAnchor.MiddleCenter)
     {
         var label = Rect(name, parent, x, y, width, height).gameObject.AddComponent<Text>();
-        label.font = font;
+        label.font = DialogFont;
         label.fontSize = size;
         label.alignment = align;
         label.text = value;

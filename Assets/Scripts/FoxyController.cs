@@ -100,7 +100,7 @@ public class FoxyController : MonoBehaviour
 
     Vector2 move;
     bool jumpHeld, jumpPressed, crouchHeld;
-    bool jumpButtonPressed;   // the Jump button itself (Space / gamepad), not Up - used to jump off ladders
+    bool jumpButtonPressed;   // the Jump button itself (Space), not Up - used to jump off ladders
     bool grounded, jumping, crouching, dead;
 
     // Ladders

@@ -107,7 +107,7 @@ public sealed class LevelIntroDialog : MonoBehaviour
         frame.sprite = LoadSprite(WindowSprite);
         frame.type = Image.Type.Sliced;
 
-        var title = MakeText(window, "Title", "Select to unlock challenge", 96, font, Ink, TextAnchor.MiddleCenter);
+        var title = MakeText(window, "Title", "Collect to unlock challenge", 96, font, Ink, TextAnchor.MiddleCenter);
         var titleRect = title.rectTransform;
         titleRect.anchorMin = new Vector2(0f, 1f);
         titleRect.anchorMax = new Vector2(1f, 1f);
