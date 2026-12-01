@@ -154,8 +154,8 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         {
             if (paid)
             {
-                Label(panel, "Hint Text", "Here is half of the drawing.", 48, 0, 150, 800, 60);
-                ShowDrawing(panel, 0, -10, 640, 240, new Rect(0, 0, 1, 0.5f));
+                Label(panel, "Hint Text", "Here is part of the drawing.", 48, 0, 160, 800, 60);
+                ShowPictureHint(panel, 0, -38, 386, 290);
             }
             else
             {
@@ -286,7 +286,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         }
 
         var pictureCaption = Label(hintPanel, "Picture Hint Status", "", 32, 137, 66, 258, 47);
-        var picture = ShowDrawing(hintPanel, 137, -27, 245, 92, new Rect(0, 0, 1, 0.5f));
+        var picture = ShowPictureHint(hintPanel, 137, -24, 160, 120);
         var balance = Label(hintPanel, "Gem Balance", "", 32, -145, -118, 270, 50);
         var buy = MakeButton(hintPanel, "Buy Hint", $"Buy hint: {HintPrice}", 32, 142, -118, 246, 54);
         buy.onClick.AddListener(BuyHint);
@@ -428,6 +428,33 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         art.texture = drawing;
         art.uvRect = uv;
         art.raycastTarget = false;
+        return mat;
+    }
+
+    /// The paid picture hint: the whole drawing, with the left half of the elephant (bottom left) covered.
+    private RectTransform ShowPictureHint(RectTransform parent, float x, float y, float width, float height)
+    {
+        var mat = ShowDrawing(parent, x, y, width, height, new Rect(0, 0, 1, 1));
+        var art = mat.Find("Drawing") as RectTransform;
+        if (art == null)
+            return mat;
+
+        var cover = Rect("Cover", art, 0, 0, 0, 0);
+        cover.anchorMin = Vector2.zero;
+        cover.anchorMax = new Vector2(0.46f, 0.5f);
+        cover.offsetMin = cover.offsetMax = Vector2.zero;
+        var coverImage = cover.gameObject.AddComponent<Image>();
+        coverImage.color = new Color32(177, 149, 114, 255);
+        coverImage.raycastTarget = false;
+
+        var mark = Rect("Hidden", cover, 0, 0, 0, 0);
+        mark.anchorMin = mark.anchorMax = new Vector2(0.5f, 0.5f);
+        float size = Mathf.Min(width * 0.46f, height * 0.5f) * 0.55f;
+        mark.sizeDelta = new Vector2(size, size);
+        var markImage = mark.gameObject.AddComponent<Image>();
+        markImage.sprite = LoadSprite("icon_question");
+        markImage.preserveAspect = true;
+        markImage.raycastTarget = false;
         return mat;
     }
 
