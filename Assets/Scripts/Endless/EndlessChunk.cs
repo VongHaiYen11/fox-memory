@@ -10,8 +10,7 @@ public interface IChunkVariant
     bool Apply(EndlessChunk chunk, System.Random rng);
 }
 
-/// Root of an Endless Mode chunk. Lives in Assets/Endless/ChunkWorkshop.unity while it is reviewed / edited,
-/// and becomes a prefab with Fox Memory > Endless > Save / Apply workshop chunks.
+/// Root of an Endless Mode chunk prefab (Assets/Endless/Chunks/Prefabs); edit the prefabs directly.
 /// The entry edge is at local x = 0 and the exit edge at local x = length. Chunks are only ever moved
 /// sideways, so entryHeight / exitHeight are world heights of the ground surface at those edges.
 ///
@@ -37,7 +36,7 @@ public class EndlessChunk : MonoBehaviour
     [Tooltip("Child holding the enemy / collectible templates (active in the workshop, inactive in the prefab).")]
     public Transform templates;
 
-    [Header("Workshop (copied to the ChunkDefinition when saved)")]
+    [Header("Chunk info (keep in sync with its ChunkDefinition)")]
     public EndlessZone zone;
     public ChunkDifficulty difficulty = ChunkDifficulty.Easy;
     [Tooltip("Every visit to the zone starts with this chunk (one Safe chunk per zone).")]

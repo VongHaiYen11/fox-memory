@@ -1,9 +1,8 @@
 using UnityEngine;
 
 /// One Endless Mode chunk variant: the prefab to place, plus the data ChunkSelector uses to pick it.
-/// Made and kept up to date by Fox Memory > Endless > Save Workshop Chunks as Prefabs. Saving again refreshes
-/// zone, difficulty (both set on the chunk in the workshop) and the measured fields; weight and minimum level
-/// are tuned here and kept.
+/// The definitions and prefabs in Assets/Endless/Chunks are edited directly (the chunk workshop tools were removed);
+/// weight and minimum level are tuned here.
 [CreateAssetMenu(menuName = "Fox Memory/Endless/Chunk Definition", fileName = "Chunk")]
 public class ChunkDefinition : ScriptableObject
 {
@@ -35,8 +34,7 @@ public class ChunkDefinition : ScriptableObject
     public int obstacleCount;
     public int collectibleCount;
 
-    /// Fingerprint of the prefab as the workshop last wrote it. If the prefab file no longer matches, it was edited
-    /// directly: saving the workshop won't overwrite it (use Pull Prefab Edits into Workshop first).
+    /// Fingerprint of the prefab as the old chunk workshop last wrote it. No longer used; kept so existing assets load unchanged.
     [HideInInspector] public string savedPrefabHash;
 
     public bool IsSafe => difficulty == ChunkDifficulty.Safe;
