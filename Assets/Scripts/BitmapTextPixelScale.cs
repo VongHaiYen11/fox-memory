@@ -83,30 +83,48 @@ public sealed class BitmapTextPixelScale : BaseMeshEffect
         if (size.x <= 0f || size.y <= 0f)
             return;
 
+        // Fit against the whole rect, not distances from the text's centre: the bitmap font has no ascent, so
+        // top-aligned text pokes out above its rect and used to be shrunk to the smallest size because of it.
+        // Text that pokes out but fits is moved back inside instead.
         var bounds = rect.rect;
-        float width = 2f * Mathf.Min(center.x - bounds.xMin, bounds.xMax - center.x);
-        float height = 2f * Mathf.Min(center.y - bounds.yMin, bounds.yMax - center.y);
-        float fitScale = Mathf.Min(width / size.x, height / size.y);
+        float fitScale = Mathf.Min(bounds.width / size.x, bounds.height / size.y);
         float requestedSteps = pixelsPerTexel * stepsPerPixel;
         int nearest = Mathf.RoundToInt(requestedSteps);
         int largestThatFits = Mathf.FloorToInt(requestedSteps * fitScale + 0.0001f);
         float scale = Mathf.Max(stepsPerPixel, Mathf.Min(nearest, largestThatFits)) / requestedSteps;
 
+        Vector2 scaledMin = center + (minimum - center) * scale;
+        Vector2 scaledMax = center + (maximum - center) * scale;
+        Vector2 inside = new Vector2(ShiftInside(scaledMin.x, scaledMax.x, bounds.xMin, bounds.xMax),
+            ShiftInside(scaledMin.y, scaledMax.y, bounds.yMin, bounds.yMax));
+
         vertices.PopulateUIVertex(ref vertex, 0);
-        Vector2 first = center + ((Vector2)vertex.position - center) * scale;
+        Vector2 first = center + inside + ((Vector2)vertex.position - center) * scale;
         Vector2 screen = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(first));
         Vector2 snapped = new Vector2(Mathf.Round(screen.x), Mathf.Round(screen.y));
         Vector2 adjustment = (snapped - screen) / canvasScale;
         for (int i = 0; i < vertices.currentVertCount; i++)
         {
             vertices.PopulateUIVertex(ref vertex, i);
-            Vector2 position = center + ((Vector2)vertex.position - center) * scale + adjustment;
+            Vector2 position = center + inside + ((Vector2)vertex.position - center) * scale + adjustment;
             Vector2 relativePixels = (position - first - adjustment) * canvasScale;
             position = first + adjustment + new Vector2(
                 Mathf.Round(relativePixels.x), Mathf.Round(relativePixels.y)) / canvasScale;
             vertex.position = new Vector3(position.x, position.y, vertex.position.z);
             vertices.SetUIVertex(vertex, i);
         }
+    }
+
+    /// How far to move a span [min, max] so it lies inside [lower, upper]; 0 if it already does or is too big to fit.
+    private static float ShiftInside(float min, float max, float lower, float upper)
+    {
+        if (max - min > upper - lower)
+            return 0f;
+        if (min < lower)
+            return lower - min;
+        if (max > upper)
+            return upper - max;
+        return 0f;
     }
 
     private void RebuildWrappedText(VertexHelper vertices, Vector2 size, float pixelsPerUnit)

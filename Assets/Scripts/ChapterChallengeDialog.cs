@@ -65,10 +65,11 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         click.targetGraphic = clickArea;
         click.transition = Selectable.Transition.None;
 
-        var bubble = Frame(page, "Speech Bubble", "bubble_cream_left", 0, -232, 1120, 272).rectTransform;
-        var speech = Label(bubble, "Speech Text", "", 48, 0, 27, 992, 146, TextAnchor.UpperLeft);
+        // Tall enough for 5 lines at size 48 (about 55 characters per line), the longest chapter quote.
+        var bubble = Frame(page, "Speech Bubble", "bubble_cream_left", 0, -206, 1120, 330).rectTransform;
+        var speech = Label(bubble, "Speech Text", "", 48, 0, 38, 992, 196, TextAnchor.UpperLeft);
         speech.supportRichText = true;
-        var instruction = Label(bubble, "Speech Instruction", "Tap to reveal", 32, 0, -81, 992, 42,
+        var instruction = Label(bubble, "Speech Instruction", "Tap to reveal", 32, 0, -110, 992, 42,
             TextAnchor.MiddleRight);
         bool fullyShown = false;
         Coroutine typing = StartCoroutine(TypeMessage());
