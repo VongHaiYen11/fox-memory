@@ -26,16 +26,11 @@ public sealed class ShopUI : MonoBehaviour
     const string ButtonDisabledSprite = "button_cream_disabled";
     const string HudGemSprite = "icon_gem";
 
-    // Match the HUD on the left: icons are 48 px and slots are 150 px apart.
-    const float HudIconSize = 48f;
-    const float HudSlotSpacing = 116f;  // gap between the cart and the gear
-    const float HudTopInset = 20f;
-    const float HudSideInset = 24f;
     const float CartIconSize = 76f;
 
     // Hotbar: vertical strip centred on the screen, nudged right so it clears the level edge.
     const float HotbarSideInset = 36f;
-    const float HotbarRowStep = 76f;
+    const float HotbarRowStep = 88f;
 
     static readonly string[] ItemSprites = { "item_redpotion", "item_greenpotion", "item_shield", "item_sword" };
 
@@ -164,39 +159,45 @@ public sealed class ShopUI : MonoBehaviour
             events.AddComponent<InputSystemUIInputModule>();
         }
 
-        AddCartButton(font);
+        AddCartButton();
         BuildHotbar(font);
         panel = BuildPanel(font);
         panel.SetActive(false);
     }
 
     /// Cart sits one HUD slot to the left of the gear; the gear itself is nudged left a little.
-    void AddCartButton(Font font)
+    void AddCartButton()
     {
-        RectTransform parent = null;
         var gear = FindAnyObjectByType<LevelPauseMenu>()?.GearButton;
         if (gear == null)
             gear = FindGearButton();
 
-        if (gear != null)
-        {
-            var gearRect = (RectTransform)gear.transform;
-            parent = gearRect.parent as RectTransform;
-
-            // Same right inset as the HUD's 24 px left inset, 72 px lower than the top edge,
-            // then the same 150 px pitch the HUD uses between counters.
-            gearRect.anchorMin = gearRect.anchorMax = gearRect.pivot = new Vector2(1f, 1f);
-            gearRect.anchoredPosition = new Vector2(-HudSideInset, -HudTopInset);
-        }
-
+        var gearRect = gear != null ? (RectTransform)gear.transform : null;
+        var parent = gearRect != null ? gearRect.parent as RectTransform : null;
         if (parent == null)
             parent = FindHudCanvas();
         if (parent == null)
             parent = CreateFallbackCanvas();
 
-        var cart = MakeIconButton(parent, "Shop Cart", CartSprite,
-            new Vector2(-(HudSideInset + HudSlotSpacing), -HudTopInset), CartIconSize);
+        var scaler = parent.GetComponentInParent<CanvasScaler>();
+        float units = scaler != null ? scaler.referenceResolution.y / GameHUD.ReferenceHeight : 1f;
+        float cartSize = CartIconSize * units * (GameHUD.ReferenceHeight / 1080f);
+        float centerY = -(GameHUD.TopInset + GameHUD.IconSize * 0.5f) * units;
+        float centerX = -GameHUD.SideInset * units - (gearRect != null ? gearRect.rect.width : cartSize) * 0.5f;
+        if (gearRect != null)
+            PositionHudIcon(gearRect, centerX, centerY);
+
+        var cart = MakeIconButton(parent, "Shop Cart", CartSprite, Vector2.zero, cartSize);
+        PositionHudIcon((RectTransform)cart.transform,
+            centerX - (gearRect != null ? GameHUD.CounterPitch * units : 0f), centerY);
         cart.onClick.AddListener(Toggle);
+    }
+
+    static void PositionHudIcon(RectTransform rect, float centerX, float centerY)
+    {
+        rect.anchorMin = rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(centerX, centerY);
     }
 
     static Button FindGearButton()
@@ -229,7 +230,7 @@ public sealed class ShopUI : MonoBehaviour
         return (RectTransform)go.transform;
     }
 
-    /// Vertical list on the left edge: icon + "xN", click to use. Hidden while empty.
+    /// Vertical list on the left edge: icon + "xN", click to use.
     void BuildHotbar(Font font)
     {
         for (int i = 0; i < ShopInventory.ItemCount; i++)
@@ -299,12 +300,12 @@ public sealed class ShopUI : MonoBehaviour
         windowImage.sprite = LoadSprite(WindowSprite);
         windowImage.type = Image.Type.Sliced;
 
-        shopTitle = MakeText(window, "Title", "SHOP", 128, font, theme.Ink, TextAnchor.MiddleCenter);
+        shopTitle = MakeText(window, "Title", "SHOP", 144, font, theme.Ink, TextAnchor.MiddleCenter);
         shopTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
         shopTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
         shopTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
         shopTitle.rectTransform.anchoredPosition = new Vector2(0f, -10f);
-        shopTitle.rectTransform.sizeDelta = new Vector2(-150f, 136f);
+        shopTitle.rectTransform.sizeDelta = new Vector2(-150f, 150f);
         shopTitle.gameObject.AddComponent<BitmapTextPixelScale>();
 
         // (The gem balance row was removed: the count now lives in the details panel.)
@@ -540,13 +541,15 @@ public sealed class ShopUI : MonoBehaviour
 
     void UseFromHotbar(int index)
     {
-        var item = (ShopItem)index;
-        if (!ShopInventory.TryUse(item))
+        if (open || Time.timeScale <= 0f)
             return;
 
-        player ??= FindAnyObjectByType<FoxyController>();
-        player?.ActivatePowerUp(item);
-        RefreshAll();
+        if (player == null)
+            player = FindAnyObjectByType<FoxyController>();
+
+        var item = (ShopItem)index;
+        if (player != null && !player.IsDead && ShopInventory.TryUse(item))
+            player.ActivatePowerUp(item);
     }
 
     void RefreshAll()

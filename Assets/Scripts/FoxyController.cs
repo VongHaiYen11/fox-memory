@@ -96,6 +96,7 @@ public class FoxyController : MonoBehaviour
     CapsuleCollider2D col;
     Animator anim;
     SpriteRenderer sr;
+    CameraFollow2D cameraFollow;
     InputAction moveAction, jumpAction, crouchAction;
 
     Vector2 move;
@@ -131,8 +132,8 @@ public class FoxyController : MonoBehaviour
     Transform flyPivot;
     SpriteRenderer flySprite;
     Color srColor = Color.white;
-    bool wasFlying, wasFlipped, wasFlyingPose;
-    float flySign = 1f;
+    bool gravityPoseFlipped, wasFlyingPose;
+    float GravitySign => IsGravityFlipped ? -1f : 1f;
 
     // Scripted input (used by the automated play-mode smoke test)
     bool scripted;
@@ -160,6 +161,7 @@ public class FoxyController : MonoBehaviour
         col = GetComponent<CapsuleCollider2D>();
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
+        cameraFollow = Camera.main?.GetComponent<CameraFollow2D>();
 
         rb.gravityScale = gravityScale;
         rb.freezeRotation = true;
@@ -253,7 +255,7 @@ public class FoxyController : MonoBehaviour
         // Variable jump height: releasing Jump while rising cuts the jump short
         // (but a quick tap still gets a readable hop).
         if (jumping) jumpTime += Time.deltaTime;
-        if (jumping && !fullJump && !jumpHeld && rb.linearVelocity.y > 0f && jumpTime >= minJumpHoldTime)
+        if (jumping && !fullJump && !jumpHeld && rb.linearVelocity.y * GravitySign > 0f && jumpTime >= minJumpHoldTime)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * jumpReleaseKeep);
             jumping = false;
@@ -290,26 +292,27 @@ public class FoxyController : MonoBehaviour
     /// Counts the shop power-ups down and keeps their visuals in sync.
     void TickPowerUps(float deltaTime)
     {
+        bool wasFlying = IsFlying;
+        bool wasFlipped = IsGravityFlipped;
         flyingTimeLeft = Mathf.Max(0f, flyingTimeLeft - deltaTime);
         shieldTimeLeft = Mathf.Max(0f, shieldTimeLeft - deltaTime);
         swordTimeLeft = Mathf.Max(0f, swordTimeLeft - deltaTime);
         flipTimeLeft = Mathf.Max(0f, flipTimeLeft - deltaTime);
 
-        bool flying = flyingTimeLeft > 0f;
-        bool flipped = flipTimeLeft > 0f;
-
-        if (wasFlying && !flying)
+        if (wasFlying && !IsFlying)
         {
-            rb.gravityScale = flipped ? -gravityScale : gravityScale;
-            flySign = 1f;
+            rb.gravityScale = gravityScale;
             // Falling straight down when flight ends is less jarring than keeping the last speed.
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Min(rb.linearVelocity.y, 0f));
         }
-        wasFlying = flying;
 
-        if (wasFlipped && !flipped)
-            rb.gravityScale = flying ? 0f : gravityScale;
-        wasFlipped = flipped;
+        if (wasFlipped && !IsGravityFlipped)
+        {
+            SetGravityPose(false);
+            grounded = jumping = false;
+            coyoteTimer = jumpBufferTimer = 0f;
+            rb.gravityScale = gravityScale;
+        }
 
         UpdateShieldFx();
         UpdateSwordFx();
@@ -318,19 +321,26 @@ public class FoxyController : MonoBehaviour
     /// Turns a power-up on (also refreshing its timer when used again).
     public void ActivatePowerUp(ShopItem item)
     {
+        if (dead)
+            return;
+
         switch (item)
         {
             case ShopItem.RedPotion:
-                // "Up" (W / up arrow) is always up on screen while flying.
+                ResetMovementForPotion();
+                flipTimeLeft = 0f;
+                SetGravityPose(false);
                 flyingTimeLeft = FlyDuration;
                 rb.gravityScale = 0f;
                 rb.linearVelocity = Vector2.zero;
-                flySign = IsGravityFlipped ? -1f : 1f;
                 break;
             case ShopItem.GreenPotion:
+                ResetMovementForPotion();
                 flipTimeLeft = FlipDuration;
                 flyingTimeLeft = 0f;
+                SetGravityPose(true);
                 rb.gravityScale = -gravityScale;
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Max(0f, rb.linearVelocity.y));
                 break;
             case ShopItem.Shield:
                 shieldTimeLeft = ShieldDuration;
@@ -341,6 +351,18 @@ public class FoxyController : MonoBehaviour
         }
     }
 
+    void ResetMovementForPotion()
+    {
+        EndClimb();
+        grounded = jumping = airBoost = false;
+        coyoteTimer = jumpBufferTimer = 0f;
+        if (crouching)
+        {
+            crouching = false;
+            SetColliderSize(standSize);
+        }
+    }
+
     /// Standing height, used to place the shield/sword effects above Foxy.
     float EffectTopHeight() => standSize.y;
 
@@ -348,7 +370,8 @@ public class FoxyController : MonoBehaviour
     void ClearPowerUps()
     {
         flyingTimeLeft = shieldTimeLeft = swordTimeLeft = flipTimeLeft = 0f;
-        wasFlying = wasFlipped = wasFlyingPose = false;
+        SetGravityPose(false);
+        wasFlyingPose = false;
         if (shieldFx != null) shieldFx.enabled = false;
         if (swordPivot != null) swordPivot.gameObject.SetActive(false);
         if (sr != null) sr.color = new Color(srColor.r, srColor.g, srColor.b, srColor.a);
@@ -375,7 +398,7 @@ public class FoxyController : MonoBehaviour
             go.transform.SetParent(transform, false);
             shieldFx = go.AddComponent<SpriteRenderer>();
             var sprite = Resources.Load<Sprite>("ShopUI/fx_shield");
-            if (sprite == null) sprite = Resources.Load<Sprite>("ShopUI/icon_shield");
+            if (sprite == null) sprite = Resources.Load<Sprite>("ShopUI/item_shield");
             shieldFx.sprite = sprite;
             if (sr != null) shieldFx.sortingLayerID = sr.sortingLayerID;
             shieldFx.sortingOrder = sr != null ? sr.sortingOrder + 2 : 22;
@@ -384,7 +407,7 @@ public class FoxyController : MonoBehaviour
 
         shieldFx.enabled = Mathf.Repeat(shieldTimeLeft, 0.5f) > 0.18f;
         float shieldHeight = EffectTopHeight();
-        shieldFx.transform.localPosition = new Vector3(0f, shieldHeight, 0f);
+        shieldFx.transform.localPosition = new Vector3(0f, shieldHeight * GravitySign, 0f);
         shieldFx.transform.localScale = Vector3.one * 1.15f;
     }
 
@@ -403,7 +426,7 @@ public class FoxyController : MonoBehaviour
             swordPivot = go.transform;
             swordFx = new GameObject("Sprite").AddComponent<SpriteRenderer>();
             swordFx.transform.SetParent(swordPivot, false);
-            swordFx.sprite = Resources.Load<Sprite>("ShopUI/icon_sword");
+            swordFx.sprite = Resources.Load<Sprite>("ShopUI/fx_sword") ?? Resources.Load<Sprite>("ShopUI/item_sword");
             if (sr != null) swordFx.sortingLayerID = sr.sortingLayerID;
             swordFx.sortingOrder = sr != null ? sr.sortingOrder + 1 : 21;
         }
@@ -411,7 +434,7 @@ public class FoxyController : MonoBehaviour
         swordPivot.gameObject.SetActive(true);
         // The sword hovers in front of Foxy and swings gently; it mirrors with the facing direction.
         float swing = Mathf.Sin(Time.time * 9f) * 18f;
-        swordPivot.localPosition = new Vector3(0.55f * facing, EffectTopHeight() * 0.8f, 0f);
+        swordPivot.localPosition = new Vector3(0.55f * facing, EffectTopHeight() * 0.8f * GravitySign, 0f);
         swordPivot.localRotation = Quaternion.Euler(0f, 0f, facing > 0 ? -35f + swing : 35f - swing);
         swordPivot.localScale = new Vector3(facing > 0 ? 1f : -1f, 1f, 1f);
     }
@@ -422,14 +445,15 @@ public class FoxyController : MonoBehaviour
         float dt = Time.fixedDeltaTime;
 
         grounded = CheckGround();
-        if (grounded && rb.position.y > fallDeathY)
+        if (grounded && !IsGravityFlipped && !IsFlying && rb.position.y > fallDeathY)
             lastGroundedPosition = rb.position;
-        if (grounded && rb.linearVelocity.y <= 0.01f) jumping = false;
+        if (grounded && rb.linearVelocity.y * GravitySign <= 0.01f) jumping = false;
         coyoteTimer = grounded ? coyoteTime : coyoteTimer - dt;
         jumpBufferTimer -= dt;
         hurtTimer -= dt;
 
         bool stunned = hurtTimer > 0f;
+        RestoreIgnoredPlatform();
 
         // ---- red potion: free flight (no gravity), steer left/right and up/down.
         if (IsFlying)
@@ -446,20 +470,25 @@ public class FoxyController : MonoBehaviour
                 SetColliderSize(standSize);
             }
 
-            float steer = stunned ? 0f : Mathf.Abs(move.x) > 0.2f ? Mathf.Sign(move.x) : 0f;
-            float lift = stunned ? 0f : Mathf.Abs(move.y) > 0.2f ? Mathf.Sign(move.y) : 0f;
+            if (stunned)
+            {
+                velocityBeforePhysics = rb.linearVelocity;
+                return;
+            }
+
+            float steer = Mathf.Abs(move.x) > 0.2f ? Mathf.Sign(move.x) : 0f;
+            float lift = Mathf.Abs(move.y) > 0.2f ? Mathf.Sign(move.y) : 0f;
             if (steer != 0f) facing = (int)steer;
 
-            var fly = new Vector2(steer * runSpeed, lift * flySpeed * flySign);
+            var fly = new Vector2(steer * runSpeed, lift * flySpeed);
             rb.linearVelocity = fly;
             velocityBeforePhysics = fly;
             return;
         }
 
         // ---- ladders
-        RestoreIgnoredPlatform();
         if (climbing && (stunned || ladder == null)) EndClimb();
-        if (!climbing && !stunned && ladder != null && WantsToClimb()) StartClimb();
+        if (!climbing && !stunned && !IsGravityFlipped && ladder != null && WantsToClimb()) StartClimb();
         if (climbing)
         {
             bool jumpOff = jumpButtonPressed;
@@ -546,7 +575,7 @@ public class FoxyController : MonoBehaviour
         }
 
         // Green potion flips gravity: normal = +gravityScale, flipped = -gravityScale.
-        float gravSign = IsGravityFlipped ? -1f : 1f;
+        float gravSign = GravitySign;
 
         if (grounded && !jumping && !stunned)
         {
@@ -670,7 +699,21 @@ public class FoxyController : MonoBehaviour
     {
         Vector2 down = IsGravityFlipped ? Vector2.up : Vector2.down;
         Vector2 up = -down;
-        if (rb.linearVelocity.y > 0.1f && jumping) return false;
+        if (rb.linearVelocity.y * GravitySign > 0.1f && jumping) return false;
+
+        if (IsGravityFlipped && cameraFollow != null && (cameraFollow.unboundedX || !cameraFollow.wallsAtLimits))
+        {
+            float ceiling = cameraFollow.maxTop;
+            if (cameraFollow.limitToBackground != null)
+                ceiling = Mathf.Min(ceiling, cameraFollow.limitToBackground.bounds.max.y);
+
+            if (rb.position.y >= ceiling - 0.08f)
+            {
+                rb.position = new Vector2(rb.position.x, ceiling);
+                groundNormal = Vector2.down;
+                return true;
+            }
+        }
 
         int n = col.Cast(down, solidFilter, hits, 0.08f);
         for (int i = 0; i < n; i++)
@@ -687,7 +730,7 @@ public class FoxyController : MonoBehaviour
     bool CanStandUp()
     {
         float extra = standSize.y - crouchSize.y;
-        int n = col.Cast(Vector2.up, solidFilter, hits, extra);
+        int n = col.Cast(Vector2.up * GravitySign, solidFilter, hits, extra);
         for (int i = 0; i < n; i++)
             if (!hits[i].collider.isTrigger && hits[i].collider.GetComponent<PlatformEffector2D>() == null) return false;
         return true;
@@ -699,7 +742,20 @@ public class FoxyController : MonoBehaviour
         // by a separate child sprite, so the physics body never changes shape mid-power-up.
         col.direction = CapsuleDirection2D.Vertical;
         col.size = size;
-        col.offset = new Vector2(0f, size.y * 0.5f);
+        col.offset = new Vector2(0f, size.y * (gravityPoseFlipped ? -0.5f : 0.5f));
+    }
+
+    void SetGravityPose(bool flipped)
+    {
+        if (gravityPoseFlipped == flipped)
+            return;
+
+        var oldOffset = col.offset;
+        gravityPoseFlipped = flipped;
+        SetColliderSize(col.size);
+        rb.position += (Vector2)transform.TransformVector(oldOffset - col.offset);
+        if (sr != null)
+            sr.flipY = flipped;
     }
 
     /// Red potion pose: a child copy of the sprite lies flat and points the way Foxy moves,
@@ -774,7 +830,7 @@ public class FoxyController : MonoBehaviour
         }
 
         anim.SetFloat(SpeedId, (grounded || IsFlying) ? Mathf.Abs(rb.linearVelocity.x) : 0f);
-        anim.SetFloat(VelYId, rb.linearVelocity.y);
+        anim.SetFloat(VelYId, rb.linearVelocity.y * GravitySign);
         anim.SetBool(GroundedId, grounded);
         anim.SetBool(CrouchId, crouching);
         anim.SetBool(LookUpId, false);   // Up arrow is Jump, so the look-up pose is not used
@@ -794,9 +850,6 @@ public class FoxyController : MonoBehaviour
         var enemy = c.collider.GetComponentInParent<EnemyBase>();
         if (enemy == null || enemy.IsDead) return;
 
-        float feet = col.bounds.min.y;
-        float enemyTop = c.collider.bounds.max.y;
-        bool fromAbove = feet >= enemyTop - 0.3f && velocityBeforePhysics.y <= 0.5f;
         // Sword: every enemy Foxy touches dies with its normal death effect.
         if (HasSword)
         {
@@ -804,22 +857,16 @@ public class FoxyController : MonoBehaviour
             return;
         }
 
-        // Green potion: "from above" is really "from below" when gravity is upside down.
-        if (IsGravityFlipped && fromAbove && velocityBeforePhysics.y >= -0.5f)
-        {
-            enemy.Stomp();
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -stompBounce);
-            velocityBeforePhysics = rb.linearVelocity;
-            return;
-        }
-
-        if (fromAbove)
+        bool fromFeet = IsGravityFlipped
+            ? col.bounds.max.y <= c.collider.bounds.min.y + 0.3f
+            : col.bounds.min.y >= c.collider.bounds.max.y - 0.3f;
+        if (fromFeet && velocityBeforePhysics.y * GravitySign <= 0.5f)
         {
             enemy.Stomp();
             jumping = jumpHeld;   // holding Jump gives a higher bounce
             if (!IsFlying)
-                rb.gravityScale = IsGravityFlipped ? -gravityScale : gravityScale;
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, stompBounce * (IsGravityFlipped ? -1f : 1f));
+                rb.gravityScale = gravityScale * GravitySign;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, stompBounce * GravitySign);
             velocityBeforePhysics = rb.linearVelocity;
         }
         else
@@ -832,61 +879,26 @@ public class FoxyController : MonoBehaviour
     /// side: +1 knocks Foxy to the right, -1 to the left.
     public void TakeDamage(float side)
     {
-        if (dead || Time.timeScale <= 0f) return;
-
-        // The shield lets Foxy walk through spikes/enemies without losing hearts.
-        if (IsShielded)
-        {
-            if (hurtTimer > 0f) return;
-            hurtTimer = hurtStunTime * 0.5f;
-            invulnerableTimer = 0.4f;
-            rb.linearVelocity = new Vector2(side * knockback.x, knockback.y * (IsGravityFlipped ? -1f : 1f));
-            velocityBeforePhysics = rb.linearVelocity;
-            return;
-        }
-
-        if (IsInvulnerable) return;
+        if (dead || Time.timeScale <= 0f || IsInvulnerable) return;
         EndClimb();
 
-        // Sword: touching an enemy cuts it down instead of hurting Foxy.
-        if (HasSword && TrySlashNearby(side)) return;
+        bool shielded = IsShielded;
+        if (!shielded)
+        {
+            GameSession.SetHearts(GameSession.Hearts - 1);
+            if (GameSession.Hearts <= 0) { Die(); return; }
+        }
 
-        GameSession.SetHearts(GameSession.Hearts - 1);
-        if (GameSession.Hearts <= 0) { Die(); return; }
-
-        hurtTimer = hurtStunTime;
-        invulnerableTimer = invulnerableTime;
+        hurtTimer = shielded ? hurtStunTime * 0.5f : hurtStunTime;
+        invulnerableTimer = shielded ? 0.4f : invulnerableTime;
         jumping = false;
         crouching = false;
         SetColliderSize(standSize);
         if (!IsFlying)
-            rb.gravityScale = IsGravityFlipped ? -gravityScale : gravityScale;
-        rb.linearVelocity = new Vector2(side * knockback.x, knockback.y * (IsGravityFlipped ? -1f : 1f));
+            rb.gravityScale = gravityScale * GravitySign;
+        rb.linearVelocity = new Vector2(side * knockback.x, knockback.y * GravitySign);
         velocityBeforePhysics = rb.linearVelocity;
         facing = side > 0 ? -1 : 1;   // face the thing that hit us
-    }
-
-    /// While the sword is active, any enemy touching Foxy dies with its normal death effect.
-    bool TrySlashNearby(float side)
-    {
-        bool killed = false;
-        var filter = new ContactFilter2D { useTriggers = false };
-        var found = new Collider2D[8];
-        int n = Physics2D.OverlapCircle(transform.position + new Vector3(0f, EffectTopHeight() * 0.5f, 0f),
-            1.1f, filter, found);
-
-        for (int i = 0; i < n; i++)
-        {
-            var enemy = found[i].GetComponentInParent<EnemyBase>();
-            if (enemy == null || enemy.IsDead) continue;
-            enemy.Stomp();
-            killed = true;
-        }
-
-        if (killed)
-            rb.linearVelocity = new Vector2(-side * knockback.x * 0.5f, rb.linearVelocity.y);
-
-        return killed;
     }
 
     public void Die()

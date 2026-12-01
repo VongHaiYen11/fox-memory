@@ -4,6 +4,12 @@ using UnityEngine.UI;
 /// On-screen counters: hearts (Foxy icon), cherries and gems. Builds its own Canvas at runtime.
 public class GameHUD : MonoBehaviour
 {
+    internal const float ReferenceHeight = 720f;
+    internal const float CounterPitch = 150f;
+    internal const float SideInset = 24f;
+    internal const float TopInset = 20f;
+    internal const float IconSize = 48f;
+
     public Sprite livesIcon;
     public Sprite cherryIcon;
     public Sprite gemIcon;
@@ -20,7 +26,7 @@ public class GameHUD : MonoBehaviour
         canvas.sortingOrder = 100;
         var scaler = canvasGo.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1280, 720);
+        scaler.referenceResolution = new Vector2(1280, ReferenceHeight);
         scaler.matchWidthOrHeight = 1f;
 
         var font = uiFont;
@@ -46,14 +52,14 @@ public class GameHUD : MonoBehaviour
         var rt = (RectTransform)row.transform;
         rt.SetParent(parent, false);
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-        rt.anchoredPosition = new Vector2(24f + slot * 150f, -20f);
+        rt.anchoredPosition = new Vector2(SideInset + slot * CounterPitch, -TopInset);
         rt.sizeDelta = new Vector2(140f, 48f);
 
         var img = new GameObject("Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         img.rectTransform.SetParent(rt, false);
         img.rectTransform.anchorMin = img.rectTransform.anchorMax = img.rectTransform.pivot = new Vector2(0f, 0.5f);
         img.rectTransform.anchoredPosition = new Vector2(0f, slot == 0 ? 4f : 0f);
-        img.rectTransform.sizeDelta = new Vector2(48f, 48f);
+        img.rectTransform.sizeDelta = new Vector2(IconSize, IconSize);
         img.sprite = icon;
         img.preserveAspect = true;
         img.enabled = icon != null;
