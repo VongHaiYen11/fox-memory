@@ -108,7 +108,10 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         if (prompt == null)
             return;
 
-        bool show = nearHint >= 0 && markers[nearHint] != null && Time.timeScale > 0f;
+        // In 2 Players, only while Foxy is playing (Space also starts a turn on the handover screen).
+        var match = TwoPlayerMatch.Active;
+        bool foxyCanAct = match == null || match.Phase == TwoPlayerPhase.FoxyTurn;
+        bool show = nearHint >= 0 && markers[nearHint] != null && Time.timeScale > 0f && foxyCanAct;
         if (prompt.gameObject.activeSelf != show)
         {
             prompt.gameObject.SetActive(show);

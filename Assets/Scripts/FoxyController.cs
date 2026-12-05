@@ -85,6 +85,8 @@ public class FoxyController : MonoBehaviour
     public bool IsClimbing => climbing;
     public bool IsDead => dead;
     public bool IsInvulnerable => invulnerableTimer > 0f;
+    /// Two-player mode: frozen in place (mid-air too) while the villain builds.
+    public bool IsFrozen => frozen;
 
     [Header("Shop power-ups")]
     [Tooltip("Up/down speed while the red potion makes Foxy fly.")]
@@ -115,6 +117,9 @@ public class FoxyController : MonoBehaviour
     bool jumpHeld, jumpPressed, crouchHeld;
     bool jumpButtonPressed;   // the Jump button itself (Space), not Up - used to jump off ladders
     bool grounded, jumping, crouching, dead;
+    bool frozen;
+    int unfrozenFrame = -1;
+    Vector2 frozenVelocity;
 
     // Ladders
     Ladder ladder;            // ladder Foxy is currently overlapping
@@ -210,6 +215,32 @@ public class FoxyController : MonoBehaviour
         scriptedJump = jump;
     }
 
+    /// Two-player mode: stops Foxy exactly where they are (physics, animation, timers) and later
+    /// carries on with the same speed, so a jump frozen in mid-air finishes after the villain's turn.
+    public void SetFrozen(bool value)
+    {
+        if (frozen == value || rb == null || dead) return;
+        frozen = value;
+        if (frozen)
+        {
+            frozenVelocity = rb.linearVelocity;
+            rb.simulated = false;
+            anim.speed = 0f;
+            if (sr) sr.enabled = true;   // don't stay hidden if frozen mid-blink
+            move = Vector2.zero;
+            jumpHeld = jumpPressed = jumpButtonPressed = false;
+        }
+        else
+        {
+            rb.simulated = true;
+            rb.linearVelocity = frozenVelocity;
+            velocityBeforePhysics = frozenVelocity;
+            anim.speed = 1f;
+            jumpBufferTimer = 0f;
+            unfrozenFrame = Time.frameCount;   // the key that started the turn must not also jump
+        }
+    }
+
     // ------------------------------------------------------------------ input
     void ReadInput()
     {
@@ -263,7 +294,7 @@ public class FoxyController : MonoBehaviour
     // ------------------------------------------------------------------ loop
     void Update()
     {
-        if (dead || Time.timeScale <= 0f) return;
+        if (dead || frozen || Time.timeScale <= 0f || Time.frameCount == unfrozenFrame) return;
 
         ReadInput();
         if (jumpPressed) { jumpBufferTimer = jumpBufferTime; jumpPressed = false; }
@@ -458,7 +489,7 @@ public class FoxyController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (dead) return;
+        if (dead || frozen) return;
         float dt = Time.fixedDeltaTime;
 
         grounded = CheckGround();

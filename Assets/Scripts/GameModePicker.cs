@@ -48,6 +48,23 @@ public sealed class GameModePicker : MonoBehaviour
     private int playLabelSize;
     private bool hasOpened;
 
+    [Header("2 Players (Story only)")]
+    [Tooltip("Made by Fox Memory > 2 Players > Add Menu Controls. Move, resize and restyle freely; keep the " +
+             "button and the seconds box inside this row (the row is hidden for Endless Run). " +
+             "Left empty, the game builds a default row when the menu opens.")]
+    [SerializeField] private GameObject twoPlayerRow;
+    [SerializeField] private Button twoPlayerButton;
+    [SerializeField] private Text twoPlayerLabel;
+    [Tooltip("Optional: shows the kit's slate toggle switch (toggle_slate_on / _off) for the 2 Players state.")]
+    [SerializeField] private Image twoPlayerSwitch;
+    [SerializeField] private InputField secondsField;
+    // Plain label: the slate switch beside it shows On / Off.
+    private const string TwoPlayerText = "2 Players";
+
+    private bool twoPlayerWired;
+
+    public bool HasTwoPlayerControls => twoPlayerRow != null;
+
     public void Show()
     {
         if (!hasOpened && storyLevels.Length > 0)
@@ -57,6 +74,9 @@ public sealed class GameModePicker : MonoBehaviour
         }
         menuButtons.interactable = false;
         gameObject.SetActive(true);
+        if (twoPlayerRow == null)
+            CreateTwoPlayerControls();
+        WireTwoPlayerControls();
         Refresh();
         EventSystem.current?.SetSelectedGameObject(
             startButton.interactable ? startButton.gameObject : nextButton.gameObject);
@@ -113,6 +133,8 @@ public sealed class GameModePicker : MonoBehaviour
         if (playLabelSize == 0)
             playLabelSize = startLabel.fontSize;
         bool showPreview = IsStory || mode.photo != null;
+        if (twoPlayerRow != null)
+            twoPlayerRow.SetActive(IsStory);
         storyPreview.SetActive(showPreview);
         previousChapterButton.gameObject.SetActive(IsStory);
         nextChapterButton.gameObject.SetActive(IsStory);
@@ -173,8 +195,146 @@ public sealed class GameModePicker : MonoBehaviour
     {
         bool available = GetSelectedBuildIndex() >= 0;
         startButton.interactable = available;
-        startLabel.text = available ? "Play" : IsStory ? "Locked" : "Coming Soon";
+        startLabel.text = available ? "Play"
+            : IsStory ? "Locked" : "Coming Soon";
         startLabel.fontSize = available ? playLabelSize : Mathf.Min(48, playLabelSize);
+    }
+
+    // ------------------------------------------------------------------ two players
+    private void ToggleTwoPlayer()
+    {
+        TwoPlayerSettings.Enabled = !TwoPlayerSettings.Enabled;
+        RefreshTwoPlayer();
+        RefreshPlayButton();
+    }
+
+    /// Hooks up the 2P controls (whether they were placed in the scene or just built), once.
+    private void WireTwoPlayerControls()
+    {
+        if (twoPlayerWired)
+            return;
+        twoPlayerWired = true;
+        if (twoPlayerButton != null)
+            twoPlayerButton.onClick.AddListener(ToggleTwoPlayer);
+        if (secondsField != null)
+            secondsField.onEndEdit.AddListener(SetTurnSeconds);
+        RefreshTwoPlayer();
+    }
+
+    private void RefreshTwoPlayer()
+    {
+        bool on = TwoPlayerSettings.Enabled;
+        if (twoPlayerLabel != null)
+            twoPlayerLabel.text = TwoPlayerText;
+        if (twoPlayerSwitch != null)
+            twoPlayerSwitch.sprite = Resources.Load<Sprite>(on ? "ShopUI/toggle_slate_on" : "ShopUI/toggle_slate_off");
+        if (secondsField != null)
+        {
+            secondsField.gameObject.SetActive(on);
+            secondsField.SetTextWithoutNotify(TwoPlayerSettings.TurnSeconds.ToString());
+        }
+    }
+
+    private void SetTurnSeconds(string text)
+    {
+        if (int.TryParse(text, out int seconds))
+            TwoPlayerSettings.TurnSeconds = seconds;
+        secondsField.SetTextWithoutNotify(TwoPlayerSettings.TurnSeconds.ToString());
+    }
+
+    /// Builds the default "2 Players" button and "seconds per turn" box under the mode description, styled
+    /// like the Play button. Called at runtime when none were placed, and by the editor command
+    /// Fox Memory > 2 Players > Add Menu Controls (which saves them in the scene so they can be moved).
+    public GameObject CreateTwoPlayerControls()
+    {
+        var card = (RectTransform)modeTitle.transform.parent;
+        var startImage = startButton.GetComponent<Image>();
+        int fontSize = Mathf.Max(16, modeDescription.fontSize);
+
+        twoPlayerRow = new GameObject("Two Player Row", typeof(RectTransform));
+        var row = (RectTransform)twoPlayerRow.transform;
+        row.SetParent(card, false);
+        row.anchorMin = new Vector2(0.08f, 0.025f);
+        row.anchorMax = new Vector2(0.92f, 0.175f);
+        row.offsetMin = row.offsetMax = Vector2.zero;
+
+        // Toggle: plain "2 Players" text (no button background) and the kit's slate switch beside it.
+        // The whole area stays clickable through an invisible image.
+        var toggle = NewImage("Two Player Toggle", row, null, new Vector2(0f, 0f), new Vector2(0.64f, 1f));
+        toggle.color = Color.clear;
+        twoPlayerButton = toggle.gameObject.AddComponent<Button>();
+        twoPlayerButton.targetGraphic = toggle;
+        twoPlayerButton.transition = Selectable.Transition.None;
+        twoPlayerLabel = NewText("Label", toggle.rectTransform, fontSize, TextAnchor.MiddleRight);
+        twoPlayerLabel.color = modeDescription.color;
+        twoPlayerLabel.rectTransform.anchorMax = new Vector2(0.66f, 1f);
+        twoPlayerSwitch = NewImage("Switch", toggle.rectTransform, null, new Vector2(0.69f, 0.18f), new Vector2(0.98f, 0.82f));
+        twoPlayerSwitch.preserveAspect = true;
+        twoPlayerSwitch.raycastTarget = false;
+        twoPlayerSwitch.sprite = Resources.Load<Sprite>(
+            TwoPlayerSettings.Enabled ? "ShopUI/toggle_slate_on" : "ShopUI/toggle_slate_off");
+
+        // Seconds per turn
+        var fieldImage = NewImage("Turn Seconds", row, startImage, new Vector2(0.68f, 0f), new Vector2(1f, 1f));
+        secondsField = fieldImage.gameObject.AddComponent<InputField>();
+        secondsField.targetGraphic = fieldImage;
+        secondsField.contentType = InputField.ContentType.IntegerNumber;
+        secondsField.characterLimit = 2;
+        // "23" right-aligned up to the middle and "s" straight after it, so the number, its text cursor and
+        // the unit read as one word ("23s") instead of sitting at opposite ends of the box.
+        float half = fontSize * 0.25f;
+        var value = NewText("Text", fieldImage.rectTransform, fontSize, TextAnchor.MiddleRight);
+        value.supportRichText = false;
+        value.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+        value.rectTransform.offsetMax = new Vector2(half, 0f);
+        secondsField.textComponent = value;
+        var suffix = NewText("Suffix", fieldImage.rectTransform, fontSize, TextAnchor.MiddleLeft);
+        suffix.text = "s";
+        suffix.rectTransform.anchorMin = new Vector2(0.5f, 0f);
+        suffix.rectTransform.offsetMin = new Vector2(half + 2f, 0f);
+
+        twoPlayerLabel.text = TwoPlayerText;
+        secondsField.text = TwoPlayerSettings.TurnSeconds.ToString();
+        return twoPlayerRow;
+    }
+
+    private static Image NewImage(string name, RectTransform parent, Image style, Vector2 anchorMin, Vector2 anchorMax)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        var rect = (RectTransform)go.transform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = anchorMin;
+        rect.anchorMax = anchorMax;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        var image = go.GetComponent<Image>();
+        if (style != null)
+        {
+            image.sprite = style.sprite;
+            image.type = style.type;
+            image.pixelsPerUnitMultiplier = style.pixelsPerUnitMultiplier;
+        }
+        return image;
+    }
+
+    private Text NewText(string name, RectTransform parent, int fontSize, TextAnchor alignment)
+    {
+        var text = new GameObject(name, typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+        var rect = text.rectTransform;
+        rect.SetParent(parent, false);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        text.font = startLabel.font;
+        text.fontSize = fontSize;
+        text.color = startLabel.color;
+        text.alignment = alignment;
+        // Centre on the glyphs themselves: the bitmap font has no ascent, so plain middle alignment sits high
+        // next to the switch and inside the seconds box.
+        text.alignByGeometry = true;
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
+        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.raycastTarget = false;
+        return text;
     }
 
     private int GetSelectedBuildIndex()

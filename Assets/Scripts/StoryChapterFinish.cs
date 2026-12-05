@@ -55,6 +55,12 @@ public sealed class StoryChapterFinish : MonoBehaviour
             return;
 
         finished = true;
+        // Two-player match: winning the challenge wins the round for Foxy; no progress or gems are saved.
+        if (TwoPlayerMatch.Active != null)
+        {
+            TwoPlayerMatch.Active.FoxyWins();
+            return;
+        }
         // Finishing the chapter keeps the gems collected during this run.
         GameSession.BankLevelGems();
         StoryProgress.Complete(chapter);
