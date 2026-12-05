@@ -302,6 +302,7 @@ public sealed class LevelIntroDialog : MonoBehaviour
 
         var label = MakeText(go.transform, "Label", "Start", 48, font, Ink, TextAnchor.MiddleCenter);
         Stretch(label.rectTransform);
+        label.alignByGeometry = true;   // centred on the letters (the bitmap font has no ascent)
         label.gameObject.AddComponent<BitmapTextPixelScale>();
 
         return button;

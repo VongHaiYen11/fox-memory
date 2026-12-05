@@ -201,7 +201,8 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         };
         if (onClick != null)
             button.onClick.AddListener(() => onClick());
-        Label(image.transform, "Label", title, size, 0, 0, width - 16, height - 8);
+        // Centred on the letters: the bitmap font has no ascent, so plain middle alignment sits high in the button.
+        Label(image.transform, "Label", title, size, 0, 0, width - 16, height - 8).alignByGeometry = true;
         return button;
     }
 }
