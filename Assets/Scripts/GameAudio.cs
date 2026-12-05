@@ -10,11 +10,32 @@ public enum Sfx { Jump, Coin, Hurt, PowerUp, Explosion, Tap }
 /// Background music per scene plus one-shot sound effects. Created automatically before the first scene loads
 /// and kept across scene loads, so music keeps playing through respawns (a reload of the same scene).
 /// Clips live in Resources/Audio/Music and Resources/Audio/Sfx. The pause menu's volume slider sets
-/// AudioListener.volume, which covers everything played here.
+/// AudioListener.volume, which covers everything played here. On top of that the main menu's Settings set
+/// separate Music and Sound levels (0-1, saved), applied to the music track and the one-shot effects.
 public sealed class GameAudio : MonoBehaviour
 {
     private const float MusicVolume = 0.45f;
     private const float FadeTime = 0.6f;
+    private const string MusicLevelKey = "FoxMemory.Audio.Music";
+    private const string SoundLevelKey = "FoxMemory.Audio.Sound";
+
+    /// Music level from Settings, 0-1. Changing it is heard at once; SaveLevels keeps it.
+    public static float MusicLevel { get; set; } = 1f;
+    /// Sound-effect level from Settings, 0-1.
+    public static float SoundLevel { get; set; } = 1f;
+
+    public static void LoadLevels()
+    {
+        MusicLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicLevelKey, 1f));
+        SoundLevel = Mathf.Clamp01(PlayerPrefs.GetFloat(SoundLevelKey, 1f));
+    }
+
+    public static void SaveLevels()
+    {
+        PlayerPrefs.SetFloat(MusicLevelKey, MusicLevel);
+        PlayerPrefs.SetFloat(SoundLevelKey, SoundLevel);
+        PlayerPrefs.Save();
+    }
 
     private static readonly Dictionary<string, string> SceneMusic = new Dictionary<string, string>
     {
@@ -41,12 +62,13 @@ public sealed class GameAudio : MonoBehaviour
     private AudioSource music, effects;
     private AudioListener fallbackListener;
     private string currentTrack;
+    private int appliedScene = -1;
     private float fadeTarget = MusicVolume;
 
     public static void Play(Sfx sfx)
     {
         if (instance != null && instance.clips.TryGetValue(sfx, out var clip) && clip != null)
-            instance.effects.PlayOneShot(clip, Effects[sfx].volume);
+            instance.effects.PlayOneShot(clip, Effects[sfx].volume * SoundLevel);
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -54,6 +76,7 @@ public sealed class GameAudio : MonoBehaviour
     {
         if (instance != null)
             return;
+        LoadLevels();
         var go = new GameObject("Game Audio");
         DontDestroyOnLoad(go);
         instance = go.AddComponent<GameAudio>();
@@ -73,20 +96,22 @@ public sealed class GameAudio : MonoBehaviour
 
         fallbackListener = gameObject.AddComponent<AudioListener>();
         fallbackListener.enabled = false;
-        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDestroy()
     {
-        SceneManager.sceneLoaded -= OnSceneLoaded;
         if (instance == this)
             instance = null;
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    /// Checked every frame instead of relying on SceneManager.sceneLoaded: pressing Play in an open scene
+    /// loads it from Unity's play-mode backup, and that load can happen without sceneLoaded reaching us.
+    private void ApplySceneIfChanged()
     {
-        if (mode != LoadSceneMode.Single)
+        var scene = SceneManager.GetActiveScene();
+        if (!scene.isLoaded || scene.handle == appliedScene)
             return;
+        appliedScene = scene.handle;
 
         // Some scenes (Level 1) have no AudioListener on their camera; use ours there.
         // FindObjectsByType also returns disabled listeners (including ours), so count only other enabled ones.
@@ -124,8 +149,10 @@ public sealed class GameAudio : MonoBehaviour
 
     private void Update()
     {
+        ApplySceneIfChanged();
+
         // Unscaled so the music still fades while a dialog has paused the game.
-        music.volume = Mathf.MoveTowards(music.volume, fadeTarget, Time.unscaledDeltaTime * MusicVolume / FadeTime);
+        music.volume = Mathf.MoveTowards(music.volume, fadeTarget * MusicLevel, Time.unscaledDeltaTime * MusicVolume / FadeTime);
         if (fadeTarget <= 0f && music.volume <= 0f && music.isPlaying)
         {
             music.Stop();
