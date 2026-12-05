@@ -27,6 +27,9 @@ public sealed class ShopUI : MonoBehaviour
     const string HudGemSprite = "icon_gem";
 
     const float CartIconSize = 76f;
+    // Distance between the top-right HUD buttons (gear, cart, controls "?"), in 720p HUD units: side by side
+    // with a small gap, not spread out like the counters.
+    const float HudIconPitch = 64f;
 
     // Hotbar: vertical strip centred on the screen, nudged right so it clears the level edge.
     const float HotbarSideInset = 36f;
@@ -189,7 +192,7 @@ public sealed class ShopUI : MonoBehaviour
 
         var cart = MakeIconButton(parent, "Shop Cart", CartSprite, Vector2.zero, cartSize);
         PositionHudIcon((RectTransform)cart.transform,
-            centerX - (gearRect != null ? GameHUD.CounterPitch * units : 0f), centerY);
+            centerX - (gearRect != null ? HudIconPitch * units : 0f), centerY);
         cart.onClick.AddListener(Toggle);
     }
 
@@ -659,6 +662,7 @@ public sealed class ShopUI : MonoBehaviour
         image.sprite = LoadSprite(ButtonNormalSprite);
 
         var text = MakeText(go.transform, "Label", label, 48, font, theme.Ink, TextAnchor.MiddleCenter);
+        text.alignByGeometry = true;   // centred on the letters (the bitmap font has no ascent)
         Stretch(text.rectTransform);
         text.gameObject.AddComponent<BitmapTextPixelScale>();
 

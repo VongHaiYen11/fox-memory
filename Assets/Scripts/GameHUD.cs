@@ -150,18 +150,28 @@ public class GameHUD : MonoBehaviour
         var hint = new GameObject("Boost Hint", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
         hint.rectTransform.SetParent(bars, false);
         hint.rectTransform.anchorMin = hint.rectTransform.anchorMax = hint.rectTransform.pivot = new Vector2(0f, 1f);
-        hint.rectTransform.anchoredPosition = new Vector2(BarIconWidth + 4f, -(BarRowPitch + BarHeight) - 2f);
+        hint.rectTransform.anchoredPosition = new Vector2(BarIconWidth + 4f, -(BarRowPitch + BarHeight) - 12f);   // a clear gap under the power bar
         hint.rectTransform.sizeDelta = new Vector2(BarWidth, 28f);
         hint.font = font;
         hint.fontSize = 32;
         hint.alignment = TextAnchor.MiddleLeft;
-        hint.color = Color.white;
+        hint.color = new Color32(42, 106, 76, 255);
         hint.text = "Shift: boost";
+        hint.alignByGeometry = true;   // centred on the letters (the bitmap font has no ascent)
         hint.raycastTarget = false;
-        var outline = hint.gameObject.AddComponent<Outline>();
-        outline.effectColor = new Color(0.17f, 0.11f, 0.22f, 1f);
-        outline.effectDistance = new Vector2(2f, -2f);
+        // No outline: an outline doubles every stroke of the bitmap font and makes it look blurred.
+        // The kit's mint textfield behind it, with matching dark ink, keeps it readable over the level instead.
         hint.gameObject.AddComponent<BitmapTextPixelScale>();
+        var backing = new GameObject("Backing", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        backing.rectTransform.SetParent(bars, false);
+        backing.rectTransform.SetSiblingIndex(hint.transform.GetSiblingIndex());
+        backing.rectTransform.anchorMin = backing.rectTransform.anchorMax = backing.rectTransform.pivot = new Vector2(0f, 1f);
+        backing.rectTransform.anchoredPosition = hint.rectTransform.anchoredPosition + new Vector2(-6f, 2f);
+        backing.rectTransform.sizeDelta = new Vector2(158f, 32f);   // 12 glyphs x 12 units + padding
+        backing.sprite = Resources.Load<Sprite>("ShopUI/textfield_mint");
+        backing.type = Image.Type.Sliced;
+        backing.pixelsPerUnitMultiplier = 1.5f;   // 2 canvas units per kit pixel, like the other HUD frames
+        backing.raycastTarget = false;
     }
 
     static Image FillImage(RectTransform frame, string name, Sprite sprite, Color color)

@@ -93,20 +93,30 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         root.AddComponent<GraphicRaycaster>();
         promptCanvas = (RectTransform)root.transform;
 
-        prompt = Frame(promptCanvas, "Lock Prompt", "slot_cream_normal", 0, 0, 290, 92).rectTransform;
+        prompt = Frame(promptCanvas, "Lock Prompt", "slot_cream_normal", 0, 0, 390, 92).rectTransform;
         prompt.anchorMin = prompt.anchorMax = new Vector2(0.5f, 0.5f);
         prompt.pivot = new Vector2(0.5f, 0f);
-        promptLock = Rect("Lock", prompt, -96, 0, 48, 56).gameObject.AddComponent<Image>();
+        promptLock = Rect("Lock", prompt, -146, 0, 48, 56).gameObject.AddComponent<Image>();
         promptLock.preserveAspect = true;
         promptLock.raycastTarget = false;
-        MakeButton(prompt, "Open hint", "Open hint", 32, 36, 0, 180, 62, () => OpenHint(nearHint));
+        MakeButton(prompt, "Open hint", "Open hint", 32, -14, 0, 180, 62, () => OpenHint(nearHint));
+        // Small night Space key: reminds the player that Space opens the hint.
+        var space = Rect("Space Key", prompt, 132, 0, 74, 28).gameObject.AddComponent<Image>();
+        space.sprite = Resources.Load<Sprite>("ShopUI/key_space_night");
+        space.preserveAspect = true;
+        space.raycastTarget = false;
         prompt.gameObject.SetActive(false);
     }
+
+    private bool pausedLastFrame;
 
     private void LateUpdate()
     {
         if (prompt == null)
             return;
+        // The Space that just closed a dialog ("Got it") must not reopen the hint in the same frame.
+        bool justResumed = pausedLastFrame && Time.timeScale > 0f;
+        pausedLastFrame = Time.timeScale <= 0f;
 
         // In 2 Players, only while Foxy is playing (Space also starts a turn on the handover screen).
         var match = TwoPlayerMatch.Active;
@@ -130,7 +140,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
             prompt.anchoredPosition = local;
         }
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (!justResumed && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
             OpenHint(nearHint);
     }
 

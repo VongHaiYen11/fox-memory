@@ -115,7 +115,7 @@ public class FoxyController : MonoBehaviour
 
     Vector2 move;
     bool jumpHeld, jumpPressed, crouchHeld;
-    bool jumpButtonPressed;   // the Jump button itself (Space), not Up - used to jump off ladders
+    bool jumpButtonPressed;   // the Jump action itself (XR / scripted), not Up - used to jump off ladders
     bool grounded, jumping, crouching, dead;
     bool frozen;
     int unfrozenFrame = -1;
@@ -277,9 +277,7 @@ public class FoxyController : MonoBehaviour
                 if (kb.rightArrowKey.isPressed || kb.dKey.isPressed) x += 1f;
                 if (kb.upArrowKey.isPressed || kb.wKey.isPressed) y += 1f;
                 if (kb.downArrowKey.isPressed || kb.sKey.isPressed) y -= 1f;
-                jumpHeld = kb.spaceKey.isPressed;
-                jumpPressed |= kb.spaceKey.wasPressedThisFrame;
-                jumpButtonPressed |= kb.spaceKey.wasPressedThisFrame;
+                // Space no longer jumps (it opens hints): Up / W jumps, below.
                 boostHeld = kb.leftShiftKey.isPressed;
             }
             move = new Vector2(x, y);
