@@ -254,21 +254,37 @@ public sealed class ControlsGuide : MonoBehaviour
         foreach (var k in new[] { "space", "shift", "b", "1", "2", "3", "4", "y", "x", "p", "h", "e", "q", "enter", "tab", "r" })
             foreach (var s in steps)
                 if (System.Array.IndexOf(s.keys, k) >= 0) { others.Add(k); break; }
-        // One row; drawn a size smaller (3 units per kit pixel) when it would not fit the window (2 Players).
+        // One row at full size; else one row a size smaller (3 units per kit pixel, Level 1); else (2 Players, many
+        // keys) two rows at that same size, so no key gets smaller than in Level 1.
+        const float maxRow = 1100f;   // clear of the < > page arrows at the sides
         float rowScale = KeyScale, gap = 32f;
-        float total = RowWidth(others, rowScale, gap);
-        while (total > 1100f && rowScale > 2f)   // clear of the < > page arrows at the sides
+        var rows = new List<List<string>> { others };
+        if (RowWidth(others, rowScale, gap) > maxRow)
         {
-            rowScale -= 1f;
-            gap = rowScale == 3f ? 20f : 14f;
-            total = RowWidth(others, rowScale, gap);
+            rowScale = 3f;
+            gap = 20f;
+            if (RowWidth(others, rowScale, gap) > maxRow)
+            {
+                // Split where the first row reaches half the width, so both rows are about as long.
+                float half = RowWidth(others, rowScale, gap) * 0.5f, run = -gap;
+                int split = 0;
+                while (split < others.Count && run + KeyPrompt.Width(others[split], rowScale) + gap <= half + 1f)
+                    run += KeyPrompt.Width(others[split++], rowScale) + gap;
+                rows = new List<List<string>> { others.GetRange(0, split), others.GetRange(split, others.Count - split) };
+            }
         }
-        float x = -total * 0.5f;
-        foreach (var k in others)
+        float rowPitch = 14f * rowScale + 12f;
+        float y = -62f + (rows.Count - 1) * rowPitch * 0.5f;   // centred on where the single row sits
+        foreach (var row in rows)
         {
-            float width = KeyPrompt.Width(k, rowScale);
-            AddKey(w, k, new Vector2(x + width * 0.5f, -62f), rowScale);
-            x += width + gap;
+            float x = -RowWidth(row, rowScale, gap) * 0.5f;
+            foreach (var k in row)
+            {
+                float width = KeyPrompt.Width(k, rowScale);
+                AddKey(w, k, new Vector2(x + width * 0.5f, y), rowScale);
+                x += width + gap;
+            }
+            y -= rowPitch;
         }
 
         // What the lit keys do
