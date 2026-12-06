@@ -87,7 +87,7 @@ public sealed class TwoPlayerMatch : MonoBehaviour
             case TwoPlayerPhase.Taunt:
                 if (Time.timeScale <= 0f) break;   // the controls guide was opened again
                 float shown = Time.unscaledTime - tauntStartedAt;
-                if (shown >= TauntSeconds || (shown >= TauntMinSeconds && (StartPressed() || hud.TauntSkipped)))
+                if (shown >= TauntSeconds || (shown >= TauntMinSeconds && (StartPressed() || NextLinePressed() || hud.TauntSkipped)))
                 {
                     if (++conversationLine < conversation.Length)
                         ShowConversationLine();
@@ -120,6 +120,10 @@ public sealed class TwoPlayerMatch : MonoBehaviour
         var kb = Keyboard.current;
         return kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
     }
+
+    /// Right arrow also moves the conversation on, like in Helper's story window (not on the handover screen,
+    /// where Right is the next player's first move).
+    static bool NextLinePressed() => Keyboard.current != null && Keyboard.current.rightArrowKey.wasPressedThisFrame;
 
     /// Shade and Foxy's opening conversation, in speech bubbles above their heads, with the world stopped.
     void BeginTaunt()

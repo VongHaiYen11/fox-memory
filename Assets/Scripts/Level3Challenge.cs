@@ -229,7 +229,8 @@ public sealed class Level3Challenge : ChapterChallengeDialog
                 var keyboard = Keyboard.current;
                 if (clicked || (keyboard != null && (keyboard.enterKey.wasPressedThisFrame ||
                                                      keyboard.numpadEnterKey.wasPressedThisFrame ||
-                                                     keyboard.spaceKey.wasPressedThisFrame)))
+                                                     keyboard.spaceKey.wasPressedThisFrame ||
+                                                     keyboard.rightArrowKey.wasPressedThisFrame)))
                     break;
                 yield return null;
             }
