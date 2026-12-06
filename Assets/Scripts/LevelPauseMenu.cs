@@ -1,16 +1,24 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/// The pause button in the top-right corner of a level (the kit's wood pause button, with a P badge) and P open the Pause
+/// window (PauseDialog): Continue, Restart, Quit to menu. Restart and Quit ask "Are you sure?" first, because
+/// the gems and puzzle pieces picked up in this attempt are lost.
+/// Volume is no longer set here: the main menu's Settings has Music and Sound.
 public sealed class LevelPauseMenu : MonoBehaviour
 {
-    private const string VolumeKey = "FoxMemory.Audio.Volume";
-    private const string UnmutedVolumeKey = "FoxMemory.Audio.LastAudibleVolume";
+    private const string MenuScene = "Assets/Scenes/MainMenu.unity";
+    private const string OldVolumeKey = "FoxMemory.Audio.Volume";
+    /// 54 px kit button drawn at 4 canvas units per kit pixel (as the Settings close button).
+    private const float ButtonSize = 72f;
 
-    /// <summary>The gear button in the top-right corner (used by other UI code to sit next to it).</summary>
+    /// <summary>The pause button in the top-right corner (used by other UI code to sit next to it).</summary>
     public Button GearButton => gearButton;
 
+    // The old scene-built pause window; only the button is still used, the window stays hidden.
     [SerializeField] private GameObject dialog;
     [SerializeField] private Button gearButton;
     [SerializeField] private Button muteButton;
@@ -26,123 +34,107 @@ public sealed class LevelPauseMenu : MonoBehaviour
     [SerializeField] private Text confirmationPrompt;
     [SerializeField] private Text confirmationLabel;
 
-    private bool paused;
-    private bool volumeChanged;
-    private float previousTimeScale;
-    private float lastAudibleVolume;
+    private PauseDialog pause;
+    /// The game was paused by some window last frame: an Esc that just closed that window must not open this one.
+    private bool pausedLastFrame;
 
+    /// The old pause slider saved a master volume; with the slider gone a low saved value would leave the game
+    /// quiet for good, so it is cleared.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void LoadVolume()
+    private static void ResetOldVolume()
     {
-        AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 1));
+        AudioListener.volume = 1f;
+        if (PlayerPrefs.HasKey(OldVolumeKey))
+        {
+            PlayerPrefs.DeleteKey(OldVolumeKey);
+            PlayerPrefs.DeleteKey("FoxMemory.Audio.LastAudibleVolume");
+            PlayerPrefs.Save();
+        }
     }
 
     private void Awake()
     {
-        lastAudibleVolume = Mathf.Clamp(PlayerPrefs.GetFloat(UnmutedVolumeKey, 1), 0.01f, 1);
+        if (dialog != null)
+            dialog.SetActive(false);
+        pause = gameObject.AddComponent<PauseDialog>();
+        MakePauseButton();
+        KeyPrompt.AddBadge((RectTransform)gearButton.transform, "p");
         gearButton.onClick.AddListener(Open);
-        muteButton.onClick.AddListener(ToggleMute);
-        closeButton.onClick.AddListener(Continue);
-        restartButton.onClick.AddListener(() => ConfirmNavigation(restartButton, gameObject.scene.buildIndex,
-            "Restart this level?", "Restart"));
-        menuButton.onClick.AddListener(() => ConfirmNavigation(menuButton,
-            SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/MainMenu.unity"),
-            "Quit this level?", "Quit"));
-        volumeSlider.onValueChanged.AddListener(percent => SetVolume(percent / 100f));
-        RefreshVolume();
     }
+
+    private void MakePauseButton()
+    {
+        var normal = Resources.Load<Sprite>("ShopUI/btn_pause_wood_normal");
+        if (normal == null)
+            return;
+
+        gearButton.name = "Pause Button";
+        var image = gearButton.image;
+        image.sprite = normal;
+        image.type = Image.Type.Simple;
+        image.color = Color.white;
+        image.preserveAspect = true;
+        var rect = (RectTransform)gearButton.transform;
+        var center = rect.anchoredPosition - Vector2.Scale(rect.sizeDelta, rect.pivot - new Vector2(0.5f, 0.5f));
+        rect.sizeDelta = new Vector2(ButtonSize, ButtonSize);
+        rect.anchoredPosition = center + Vector2.Scale(rect.sizeDelta, rect.pivot - new Vector2(0.5f, 0.5f));
+        foreach (Transform child in rect)
+            child.gameObject.SetActive(false);   // the old gear icon, if it was a child (the P badge comes after)
+
+        var hover = Resources.Load<Sprite>("ShopUI/btn_pause_wood_hover");
+        gearButton.transition = Selectable.Transition.SpriteSwap;
+        gearButton.spriteState = new SpriteState
+        {
+            highlightedSprite = hover,
+            selectedSprite = normal,
+            pressedSprite = Resources.Load<Sprite>("ShopUI/btn_pause_wood_pressed"),
+            disabledSprite = normal,
+        };
+    }
+
+    private void Update()
+    {
+        var kb = Keyboard.current;
+        if (kb == null) return;
+        if (pause.IsOpen)
+        {
+            // X goes back like P (from "Are you sure?" to Pause, from Pause to the game); Space is Continue.
+            if (kb.pKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) pause.Back();
+            else if (kb.spaceKey.wasPressedThisFrame) pause.Continue();
+            return;
+        }
+        if (!kb.pKey.wasPressedThisFrame)   // only P opens it (not Esc)
+            return;
+        if (pause.IsOpen)
+            pause.Back();
+        else if (!pausedLastFrame)
+            Open();
+    }
+
+    private void LateUpdate() => pausedLastFrame = Time.timeScale <= 0 || pause.IsOpen;
 
     private void Open()
     {
-        if (paused || Time.timeScale <= 0)
+        if (pause.IsOpen || Time.timeScale <= 0)
+            return;   // another window (hint, shop, Helper) already has the game paused
+
+        EventSystem.current?.SetSelectedGameObject(null);
+        int menu = SceneUtility.GetBuildIndexByScenePath(MenuScene);
+        pause.Show(IsStoryChapter(), () => Navigate(gameObject.scene.buildIndex), () => Navigate(menu));
+    }
+
+    private static bool IsStoryChapter() => FindAnyObjectByType<StoryChapterFinish>() != null;
+
+    private static void Navigate(int sceneIndex)
+    {
+        if (sceneIndex < 0 && sceneIndex != SceneManager.GetActiveScene().buildIndex)
             return;
 
-        previousTimeScale = Time.timeScale;
-        paused = true;
-        Time.timeScale = 0;
-        gearButton.interactable = false;
-        dialog.SetActive(true);
-        RefreshVolume();
-        EventSystem.current?.SetSelectedGameObject(closeButton.gameObject);
-    }
-
-    private void Continue()
-    {
-        if (!paused)
-            return;
-
-        ResumeTime();
-        dialog.SetActive(false);
-        gearButton.interactable = true;
-        EventSystem.current?.SetSelectedGameObject(gearButton.gameObject);
-        SaveVolume();
-    }
-
-    private void Navigate(int sceneIndex)
-    {
-        if (!paused || sceneIndex < 0)
-            return;
-
-        // Restarting or quitting mid-level forfeits the gems picked up in this attempt.
-        GameSession.DiscardPendingGems();
-        ResumeTime();
-        SaveVolume();
-        SceneManager.LoadScene(sceneIndex);
-    }
-
-    private void ConfirmNavigation(Button source, int sceneIndex, string prompt, string caption)
-    {
-        if (!paused || sceneIndex < 0 || confirmation.gameObject.activeSelf)
-            return;
-
-        confirmationPrompt.text = prompt;
-        confirmationLabel.text = caption;
-        confirmation.ShowFor(source, settingsControls, () => Navigate(sceneIndex));
-    }
-
-    private void ToggleMute()
-    {
-        SetVolume(AudioListener.volume > 0 ? 0 : lastAudibleVolume);
-    }
-
-    private void SetVolume(float volume)
-    {
-        AudioListener.volume = Mathf.Clamp01(volume);
-        if (AudioListener.volume > 0)
-            lastAudibleVolume = AudioListener.volume;
-        volumeChanged = true;
-        RefreshVolume();
-    }
-
-    private void RefreshVolume()
-    {
-        volumeSlider.SetValueWithoutNotify(Mathf.RoundToInt(AudioListener.volume * 100));
-        speakerIcon.sprite = AudioListener.volume > 0 ? soundIcon : mutedIcon;
-    }
-
-    private void SaveVolume()
-    {
-        if (!volumeChanged)
-            return;
-
-        PlayerPrefs.SetFloat(VolumeKey, AudioListener.volume);
-        PlayerPrefs.SetFloat(UnmutedVolumeKey, lastAudibleVolume);
-        PlayerPrefs.Save();
-        volumeChanged = false;
-    }
-
-    private void ResumeTime()
-    {
-        if (!paused)
-            return;
-
-        paused = false;
-        Time.timeScale = previousTimeScale;
-    }
-
-    private void OnDestroy()
-    {
-        ResumeTime();
-        SaveVolume();
+        // Restarting or quitting a chapter forfeits the gems picked up in this attempt; an Endless run keeps them.
+        if (IsStoryChapter())
+            GameSession.DiscardPendingGems();
+        else
+            GameSession.BankLevelGems();
+        SceneReload.Load(sceneIndex);
     }
 }
