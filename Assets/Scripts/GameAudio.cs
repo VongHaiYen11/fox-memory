@@ -9,8 +9,7 @@ public enum Sfx { Jump, Coin, Hurt, PowerUp, Explosion, Tap }
 
 /// Background music per scene plus one-shot sound effects. Created automatically before the first scene loads
 /// and kept across scene loads, so music keeps playing through respawns (a reload of the same scene).
-/// Clips live in Resources/Audio/Music and Resources/Audio/Sfx. The pause menu's volume slider sets
-/// AudioListener.volume, which covers everything played here. On top of that the main menu's Settings set
+/// Clips live in Resources/Audio/Music and Resources/Audio/Sfx. The main menu's Settings set
 /// separate Music and Sound levels (0-1, saved), applied to the music track and the one-shot effects.
 public sealed class GameAudio : MonoBehaviour
 {
@@ -62,6 +61,7 @@ public sealed class GameAudio : MonoBehaviour
     private AudioSource music, effects;
     private AudioListener fallbackListener;
     private string currentTrack;
+    private string pendingTrack;   // PlayTrack: starts once the current track has faded out
     private int appliedScene = -1;
     private float fadeTarget = MusicVolume;
 
@@ -69,6 +69,29 @@ public sealed class GameAudio : MonoBehaviour
     {
         if (instance != null && instance.clips.TryGetValue(sfx, out var clip) && clip != null)
             instance.effects.PlayOneShot(clip, Effects[sfx].volume * SoundLevel);
+    }
+
+    /// Switches the music to Resources/Audio/Music/<track>: the current track fades out first, then the new one
+    /// fades in. It plays until the next scene (or FadeOutMusic).
+    public static void PlayTrack(string track)
+    {
+        if (instance == null) return;
+        if (Resources.Load<AudioClip>("Audio/Music/" + track) == null)
+        {
+            Debug.LogWarning($"[GameAudio] Missing music 'Assets/Resources/Audio/Music/{track}' (.ogg / .mp3 / .wav).");
+            return;
+        }
+        if (instance.currentTrack == track && instance.music.isPlaying) return;
+        instance.pendingTrack = track;
+        instance.fadeTarget = 0f;
+    }
+
+    /// Fades the music out (it stops once silent).
+    public static void FadeOutMusic()
+    {
+        if (instance == null) return;
+        instance.pendingTrack = null;
+        instance.fadeTarget = 0f;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -126,6 +149,7 @@ public sealed class GameAudio : MonoBehaviour
         }
         fallbackListener.enabled = !sceneHasListener;
 
+        pendingTrack = null;
         if (SceneMusic.TryGetValue(scene.name, out var track))
             PlayMusic(track);
         else
@@ -157,6 +181,12 @@ public sealed class GameAudio : MonoBehaviour
         {
             music.Stop();
             currentTrack = null;
+        }
+        if (pendingTrack != null && !music.isPlaying)
+        {
+            string track = pendingTrack;
+            pendingTrack = null;
+            PlayMusic(track);
         }
 
         PlayTapOnUIPress();

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -7,6 +8,11 @@ using UnityEngine.UI;
 public sealed class Level3Challenge : ChapterChallengeDialog
 {
     private const string Passcode = "the little prince";
+    private const int HintPrice = 10;
+    private const string PasscodeHint = "The name of the book";
+    private const string EndingTrack = "somewhere only we know";   // Resources/Audio/Music
+    private const float EndingSeconds = 15f;                         // the ending picture's slow zoom
+    private const float EndingZoom = 1.12f;
     private static readonly string[] Memories =
     {
         "You become responsible, forever, for what you have tamed",
@@ -17,6 +23,7 @@ public sealed class Level3Challenge : ChapterChallengeDialog
 
     private FoxyController player;
     private int memoriesShown;
+    private bool boughtHint;
 
     private void Awake() => player = FindAnyObjectByType<FoxyController>();
 
@@ -29,13 +36,16 @@ public sealed class Level3Challenge : ChapterChallengeDialog
 
     internal void Open(Action onComplete)
     {
-        if (!TryOpen("Level 3 Challenge"))
+        if (HelperDialog.IsOpen || !TryOpen("Level 3 Challenge"))
             return;
 
         ShowMemories(() =>
         {
             if (GameSession.PuzzlePieces < RequiredPieces)
-                ShowSpeech($"Collect all {RequiredPieces} puzzle pieces to unlock the challenge. You have {GameSession.PuzzlePieces}/{RequiredPieces}.", Close);
+            {
+                Close();
+                HelperDialog.Show(string.Format(HelperScript.NotYet, GameSession.PuzzlePieces, RequiredPieces));
+            }
             else
                 ShowPasscode(onComplete);
         });
@@ -62,6 +72,7 @@ public sealed class Level3Challenge : ChapterChallengeDialog
             48, 0, 116, 944, 184);
         Label(panel, "Passcode Question", "Who does the fox remember?", 48, 0, -32, 880, 68);
         var input = AddPasscodeField(panel);
+        AddHintButton(panel, 430, -111, () => ShowPasscodeHint(onComplete));
         var feedback = Label(panel, "Passcode Feedback", "", 32, 0, -180, 840, 52);
         feedback.color = new Color32(158, 60, 51, 255);
         MakeButton(panel, "Back to the trail", "Back", 48, -197, -261, 260, 68, Close);
@@ -78,9 +89,19 @@ public sealed class Level3Challenge : ChapterChallengeDialog
 
         void Check()
         {
-            string normalized = string.Join(" ", input.text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries));
-            if (string.Equals(normalized, Passcode, StringComparison.OrdinalIgnoreCase))
-                ShowEnding(onComplete);
+            // Spaces and capitals don't matter: "the little prince", "TheLittlePrince", "THE LITTLE PRINCE"...
+            string NoSpaces(string text) => string.Concat(text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries));
+            if (string.Equals(NoSpaces(input.text), NoSpaces(Passcode), StringComparison.OrdinalIgnoreCase))
+            {
+                // Helper congratulates Foxy (the ending song starts with it), then the ending picture.
+                Close();
+                GameAudio.PlayTrack(EndingTrack);
+                HelperDialog.Show(HelperScript.Chapter3Ending, () =>
+                {
+                    if (TryOpen("Golden Wheat Ending"))
+                        ShowEnding(onComplete);
+                });
+            }
             else
             {
                 feedback.text = "That's not the passcode. Try again.";
@@ -116,20 +137,106 @@ public sealed class Level3Challenge : ChapterChallengeDialog
         return input;
     }
 
+    /// Red "?" beside the passcode box: opens the paid passcode hint.
+    private void AddHintButton(RectTransform panel, float x, float y, Action onClick)
+    {
+        var image = Rect("Passcode Hint", panel, x, y, 72, 72).gameObject.AddComponent<Image>();
+        image.sprite = LoadSprite("btn_question_berry_normal");
+        var button = image.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.transition = Selectable.Transition.SpriteSwap;
+        button.spriteState = new SpriteState
+        {
+            highlightedSprite = LoadSprite("btn_question_berry_hover"),
+            pressedSprite = LoadSprite("btn_question_berry_pressed"),
+            selectedSprite = LoadSprite("btn_question_berry_hover")
+        };
+        button.onClick.AddListener(() => onClick());
+    }
+
+    /// The passcode hint, locked until bought with gems (same page as Chapter 1's paid picture hint).
+    private void ShowPasscodeHint(Action onComplete)
+    {
+        NewPage("Passcode Hint");
+        var panel = Frame(page, "Window", "window_cream", 0, 0, 960, 640).rectTransform;
+        Action back = () => ShowPasscode(onComplete);
+        MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, back);
+        Label(panel, "Title", "Passcode hint", 80, 0, 232, 760, 100);
+        if (boughtHint)
+        {
+            Label(panel, "Hint Text", PasscodeHint, 96, 0, 40, 800, 220);
+            var ok = MakeButton(panel, "Got it", "Got it", 48, 0, -240, 260, 74, back);
+            EventSystem.current?.SetSelectedGameObject(ok.gameObject);
+            return;
+        }
+
+        AddLockedHint(panel, HintPrice, () =>
+        {
+            if (!boughtHint && GameSession.TrySpendGems(HintPrice))
+                boughtHint = true;
+            ShowPasscodeHint(onComplete);
+        }, back);
+    }
+
+    /// The ending picture over the whole screen, fading in and slowly zooming in for EndingSeconds while the song
+    /// plays; then a ">" appears and Enter / Space / a click ends the journey.
     private void ShowEnding(Action onComplete)
     {
         NewPage("Golden Wheat Ending");
-        var panel = Frame(page, "Window", "window_cream", 0, 0, 1360, 850).rectTransform;
-        Label(panel, "Title", "The Fox Remembers", 96, 0, 332, 1200, 112);
-        var art = Rect("The Little Prince and the Fox", panel, 0, 32, 1170, 485).gameObject.AddComponent<RawImage>();
+        var black = page.gameObject.AddComponent<Image>();
+        black.color = Color.black;
+
+        var art = Rect("The Little Prince and the Fox", page, 0, 0, 1920, 1080).gameObject.AddComponent<RawImage>();
         art.texture = Resources.Load<Texture2D>(Art + "golden_wheat_ending");
-        art.uvRect = new Rect(0, 0, 1f, 0.737f);
         art.raycastTarget = false;
-        var finish = MakeButton(panel, "Finish Story", "Finish story", 48, 0, -327, 360, 78, () =>
+        var fitter = art.gameObject.AddComponent<AspectRatioFitter>();
+        fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;   // covers the screen, any shape
+        fitter.aspectRatio = art.texture != null ? (float)art.texture.width / art.texture.height : 16f / 9f;
+
+        var next = Rect("Next", page, 0, 0, 56, 63).gameObject.AddComponent<Image>();
+        var nextRect = next.rectTransform;
+        nextRect.anchorMin = nextRect.anchorMax = nextRect.pivot = new Vector2(1f, 0f);
+        nextRect.anchoredPosition = new Vector2(-56f, 48f);
+        next.sprite = LoadSprite("icon_play");
+        var nextButton = next.gameObject.AddComponent<Button>();
+        nextButton.transition = Selectable.Transition.None;
+        nextButton.navigation = new Navigation { mode = Navigation.Mode.None };
+        bool clicked = false;
+        nextButton.onClick.AddListener(() => clicked = true);
+        next.gameObject.SetActive(false);
+
+        StartCoroutine(Play());
+
+        IEnumerator Play()
         {
+            float start = Time.unscaledTime;
+            while (Time.unscaledTime - start < EndingSeconds)
+            {
+                float t = (Time.unscaledTime - start) / EndingSeconds;
+                art.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, EndingZoom, Mathf.SmoothStep(0f, 1f, t));
+                art.color = new Color(1f, 1f, 1f, Mathf.Clamp01((Time.unscaledTime - start) / 2.5f));
+                yield return null;
+            }
+            art.rectTransform.localScale = Vector3.one * EndingZoom;
+            art.color = Color.white;
+
+            next.gameObject.SetActive(true);
+            var tint = Ink;
+            while (true)
+            {
+                tint.a = 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3f));
+                next.color = tint;
+                var keyboard = Keyboard.current;
+                if (clicked || (keyboard != null && (keyboard.enterKey.wasPressedThisFrame ||
+                                                     keyboard.numpadEnterKey.wasPressedThisFrame ||
+                                                     keyboard.spaceKey.wasPressedThisFrame)))
+                    break;
+                yield return null;
+            }
+
+            GameAudio.FadeOutMusic();
             Close();
             onComplete?.Invoke();
-        });
-        EventSystem.current?.SetSelectedGameObject(finish.gameObject);
+        }
     }
 }

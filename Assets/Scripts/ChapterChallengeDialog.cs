@@ -56,63 +56,13 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         events.AddComponent<InputSystemUIInputModule>();
     }
 
+    /// A story line (book quotes, the fox's memories, the rose's lesson), told by Helper, the moon, in its wood
+    /// window above this dialog's dim; next runs once the player moves on.
     protected void ShowSpeech(string message, Action next)
     {
-        NewPage("Speech");
-        var clickArea = page.gameObject.AddComponent<Image>();
-        clickArea.color = Color.clear;
-        var click = page.gameObject.AddComponent<Button>();
-        click.targetGraphic = clickArea;
-        click.transition = Selectable.Transition.None;
-
-        // Tall enough for 5 lines at size 48 (about 55 characters per line), the longest chapter quote.
-        var bubble = Frame(page, "Speech Bubble", "bubble_cream_left", 0, -206, 1120, 330).rectTransform;
-        var speech = Label(bubble, "Speech Text", "", 48, 0, 38, 992, 196, TextAnchor.UpperLeft);
-        speech.supportRichText = true;
-        var instruction = Label(bubble, "Speech Instruction", "Tap to reveal", 32, 0, -110, 992, 42,
-            TextAnchor.MiddleRight);
-        bool fullyShown = false;
-        Coroutine typing = StartCoroutine(TypeMessage());
-        click.onClick.AddListener(() =>
-        {
-            if (fullyShown)
-                next();
-            else
-            {
-                StopCoroutine(typing);
-                Reveal();
-            }
-        });
-        EventSystem.current?.SetSelectedGameObject(click.gameObject);
-
-        IEnumerator TypeMessage()
-        {
-            float start = Time.unscaledTime;
-            int previousCount = -1;
-            while (true)
-            {
-                int count = Mathf.FloorToInt((Time.unscaledTime - start) * 42f);
-                if (count >= message.Length)
-                    break;
-                if (count != previousCount)
-                {
-                    speech.text = message.Substring(0, count) + "<color=#00000000>" + message.Substring(count) + "</color>";
-                    previousCount = count;
-                }
-                yield return null;
-            }
-            Reveal();
-        }
-
-        void Reveal()
-        {
-            typing = null;
-            fullyShown = true;
-            speech.text = message;
-            instruction.text = "Tap to continue";
-        }
+        NewPage("Speech");   // only the dim stays behind the moon's window
+        HelperDialog.Show(message, next);
     }
-
 
     protected void NewPage(string name)
     {
@@ -184,25 +134,58 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         return label;
     }
 
-    protected Button MakeButton(Transform parent, string name, string title, int size, float x, float y, float width,
-        float height, Action onClick = null)
+    /// The "this hint is locked" page body (Chapter 1's paid picture hint, Chapter 3's passcode hint): price, the
+    /// player's gems, a Buy button with the gem icon (greyed out when they can't afford it) and Close.
+    /// buy runs when Buy is pressed; it should spend the gems and show the hint.
+    protected void AddLockedHint(RectTransform panel, int price, Action buy, Action close)
     {
-        var image = Frame(parent, name, "button_cream_normal", x, y, width, height);
+        bool canAfford = GameSession.Gems >= price;
+        Label(panel, "Locked Text", $"This hint is locked.\nUnlock it for {price} gems.", 48, 0, 110, 800, 130);
+        var balance = Label(panel, "Gem Balance", $"You have: {GameSession.Gems} gems", 48, 0, 0, 700, 60);
+        if (!canAfford)
+            balance.color = MutedInk;
+        var buyButton = MakeButton(panel, "Buy Hint", $"Buy hint: {price}", 48, 0, -120, 340, 74, buy);
+        var gem = Rect("Gem", buyButton.transform, 128, 0, 36, 36).gameObject.AddComponent<Image>();
+        gem.sprite = LoadSprite("icon_gem");
+        gem.preserveAspect = true;
+        gem.raycastTarget = false;
+        ((RectTransform)buyButton.transform.Find("Label")).anchoredPosition = new Vector2(-20, 0);
+        buyButton.interactable = canAfford;
+        if (!canAfford)
+            Label(panel, "Not Enough Gems", "Not enough gems", 32, 0, -186, 600, 44).color = MutedInk;
+        MakeButton(panel, "Later", "Close", 32, 0, -254, 220, 56, close);
+        if (canAfford)
+            EventSystem.current?.SetSelectedGameObject(buyButton.gameObject);
+    }
+
+    /// A kit text button. color picks the kit colour: "cream" follows the chapter's theme (wood / mint / cream)
+    /// unless exactColor is set; other colours are used as they are. Every colour but cream gets light text.
+    protected Button MakeButton(Transform parent, string name, string title, int size, float x, float y, float width,
+        float height, Action onClick = null, string color = "cream", bool exactColor = false)
+    {
+        Sprite Sprite(string state) => exactColor
+            ? Resources.Load<Sprite>(Art + $"button_{color}_{state}")
+            : LoadSprite($"button_{color}_{state}");
+        var image = Frame(parent, name, $"button_{color}_normal", x, y, width, height);
+        image.sprite = Sprite("normal");
         image.raycastTarget = true;
         var button = image.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.transition = Selectable.Transition.SpriteSwap;
         button.spriteState = new SpriteState
         {
-            highlightedSprite = LoadSprite("button_cream_hover"),
-            pressedSprite = LoadSprite("button_cream_pressed"),
-            selectedSprite = LoadSprite("button_cream_hover"),
-            disabledSprite = LoadSprite("button_cream_disabled")
+            highlightedSprite = Sprite("hover"),
+            pressedSprite = Sprite("pressed"),
+            selectedSprite = Sprite("hover"),
+            disabledSprite = Sprite("disabled")
         };
         if (onClick != null)
             button.onClick.AddListener(() => onClick());
         // Centred on the letters: the bitmap font has no ascent, so plain middle alignment sits high in the button.
-        Label(image.transform, "Label", title, size, 0, 0, width - 16, height - 8).alignByGeometry = true;
+        var label = Label(image.transform, "Label", title, size, 0, 0, width - 16, height - 8);
+        label.alignByGeometry = true;
+        if (color != "cream")
+            label.color = new Color32(255, 246, 221, 255);   // light text on the darker kit colours
         return button;
     }
 }

@@ -7,8 +7,9 @@ public enum TwoPlayerPhase { WaitingForIntro, Taunt, Handover, FoxyTurn, Villain
 /// Two-player Story Mode, on one keyboard, taking turns:
 ///   Foxy (Player 1) runs for TurnSeconds, then the purple villain (Player 2, "Shade") builds for TurnSeconds
 ///   while the world is frozen, and so on. A handover banner between turns waits for Space.
-/// After the chapter intro the villain taunts Foxy in a speech bubble (about 10 s, or skip with Space / Enter /
-/// the ">" in the bubble), then the first handover starts.
+/// After Helper's chapter intro, Shade and Foxy talk in speech bubbles above their heads (HelperScript.Conversation,
+/// a different one per chapter; each line about 10 s, or skip with Space / Enter / the ">"), then the first
+/// handover starts.
 /// Foxy wins by reaching the finish and winning the chapter challenge; the villain wins if Foxy dies.
 /// Created automatically in story chapters when TwoPlayerSettings.Enabled is on.
 public sealed class TwoPlayerMatch : MonoBehaviour
@@ -28,12 +29,12 @@ public sealed class TwoPlayerMatch : MonoBehaviour
     FoxyController foxy;
     CameraFollow2D cameraFollow;
     TwoPlayerHud hud;
-    const string TauntLine = "Your little journey ends here. You'll never reach the Little Prince!";
-    const float TauntSeconds = 10f;
-    const float TauntMinSeconds = 0.4f;   // ignore the key that closed the intro / guide
+    const float TauntSeconds = 10f;       // per line
+    const float TauntMinSeconds = 0.4f;   // ignore the key that closed the intro / previous line
+    HelperScript.Line[] conversation;
+    int conversationLine;
     float tauntStartedAt;
     float handoverShownAt;
-    bool introSeen;
 
     static bool bootstrapped;
 
@@ -78,9 +79,8 @@ public sealed class TwoPlayerMatch : MonoBehaviour
         switch (Phase)
         {
             case TwoPlayerPhase.WaitingForIntro:
-                // The chapter intro pauses the game (timeScale 0) until Start is pressed.
-                if (Time.timeScale <= 0f) { introSeen = true; break; }
-                if (introSeen || Time.frameCount > 2)
+                // Helper's chapter intro (after the controls guide) comes first.
+                if (HelperIntro.Done && Time.timeScale > 0f)
                     BeginTaunt();
                 break;
 
@@ -89,8 +89,13 @@ public sealed class TwoPlayerMatch : MonoBehaviour
                 float shown = Time.unscaledTime - tauntStartedAt;
                 if (shown >= TauntSeconds || (shown >= TauntMinSeconds && (StartPressed() || hud.TauntSkipped)))
                 {
-                    hud.HideTaunt();
-                    BeginHandover(villainNext: false);   // resets the handover's key delay, so this key won't start the turn
+                    if (++conversationLine < conversation.Length)
+                        ShowConversationLine();
+                    else
+                    {
+                        hud.HideTaunt();
+                        BeginHandover(villainNext: false);   // resets the handover's key delay, so this key won't start the turn
+                    }
                 }
                 break;
 
@@ -116,15 +121,25 @@ public sealed class TwoPlayerMatch : MonoBehaviour
         return kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
     }
 
-    /// The villain's opening line, in a speech bubble above their head, with the world stopped.
+    /// Shade and Foxy's opening conversation, in speech bubbles above their heads, with the world stopped.
     void BeginTaunt()
     {
         Phase = TwoPlayerPhase.Taunt;
         SetWorldFrozen(true);
         Villain.SetControlled(false);
-        SetCameraTarget(Villain.transform);
+        var finish = FindAnyObjectByType<StoryChapterFinish>();
+        conversation = HelperScript.Conversation(finish != null ? finish.Chapter : 1);
+        conversationLine = 0;
+        ShowConversationLine();
+    }
+
+    void ShowConversationLine()
+    {
+        var line = conversation[conversationLine];
+        var speaker = line.shade ? Villain.transform : foxy.transform;
+        SetCameraTarget(speaker);
         tauntStartedAt = Time.unscaledTime;
-        hud.ShowTaunt(TauntLine, Villain);
+        hud.ShowTaunt(line.text, speaker, line.shade);
     }
 
     void BeginHandover(bool villainNext)

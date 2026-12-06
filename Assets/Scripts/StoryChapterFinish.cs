@@ -11,6 +11,7 @@ public sealed class StoryChapterFinish : MonoBehaviour
     private Level2Challenge rose;
     private Level3Challenge wheat;
 
+    internal int Chapter => chapter;
     internal StoryDialogTheme DialogTheme => new StoryDialogTheme(chapter, completionDialog.PanelSprite, completionDialog.Ink);
 
     private void Start()
@@ -64,6 +65,9 @@ public sealed class StoryChapterFinish : MonoBehaviour
         // Finishing the chapter keeps the gems collected during this run.
         GameSession.BankLevelGems();
         StoryProgress.Complete(chapter);
-        Instantiate(completionDialog).Show(chapter);
+        // Menu or next chapter, in the same window as the hint dialogs.
+        var dialog = gameObject.AddComponent<ChapterCompleteDialog>();
+        dialog.SetTheme(DialogTheme);
+        dialog.Show(chapter);
     }
 }

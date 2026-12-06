@@ -27,6 +27,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
     private readonly Image[] answerFrames = new Image[Answers.Length];
     private Texture2D[] answerIcons;
     private bool boughtHint;
+    private bool missionShown;
     private Texture2D drawing;
     private Button submit;
     private Text feedback;
@@ -179,28 +180,12 @@ public sealed class Level1Challenge : ChapterChallengeDialog
             return;
         }
 
-        bool canAfford = GameSession.Gems >= HintPrice;
-        Label(panel, "Locked Text", $"This hint is locked.\nUnlock it for {HintPrice} gems.", 48, 0, 110, 800, 130);
-        var balance = Label(panel, "Gem Balance", $"You have: {GameSession.Gems} gems", 48, 0, 0, 700, 60);
-        if (!canAfford)
-            balance.color = MutedInk;
-        var buy = MakeButton(panel, "Buy Hint", $"Buy hint: {HintPrice}", 48, 0, -120, 340, 74, () =>
+        AddLockedHint(panel, HintPrice, () =>
         {
             if (!boughtHint && GameSession.TrySpendGems(HintPrice))
                 boughtHint = true;
             ShowHint(index);
-        });
-        var gem = Rect("Gem", buy.transform, 128, 0, 36, 36).gameObject.AddComponent<Image>();
-        gem.sprite = LoadSprite("icon_gem");
-        gem.preserveAspect = true;
-        gem.raycastTarget = false;
-        ((RectTransform)buy.transform.Find("Label")).anchoredPosition = new Vector2(-20, 0);
-        buy.interactable = canAfford;
-        if (!canAfford)
-            Label(panel, "Not Enough Gems", "Not enough gems", 32, 0, -186, 600, 44).color = MutedInk;
-        MakeButton(panel, "Later", "Close", 32, 0, -254, 220, 56, Close);
-        if (canAfford)
-            EventSystem.current?.SetSelectedGameObject(buy.gameObject);
+        }, Close);
     }
 
     // Small pixel-art padlock drawn in code (the UI pack has no lock icon).
@@ -237,7 +222,27 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         return Sprite.Create(tex, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 100f);
     }
 
+    /// Reaching the house: Helper says "not yet" without all the pieces; otherwise (the first time) Helper
+    /// announces the real mission, then the drawing challenge opens.
     internal void Open(Action onComplete)
+    {
+        if (HelperDialog.IsOpen)
+            return;
+        if (GameSession.PuzzlePieces < RequiredPieces)
+        {
+            HelperDialog.Show(string.Format(HelperScript.NotYet, GameSession.PuzzlePieces, RequiredPieces));
+            return;
+        }
+        if (!missionShown)
+        {
+            missionShown = true;
+            HelperDialog.Show(HelperScript.Chapter1Mission, () => OpenChallenge(onComplete));
+        }
+        else
+            OpenChallenge(onComplete);
+    }
+
+    private void OpenChallenge(Action onComplete)
     {
         if (!TryOpen("Level 1 Challenge"))
             return;
@@ -246,10 +251,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         drawing = Resources.Load<Texture2D>(Art + "level1_drawing");
         answerIcons ??= DrawingAnswerIcons.Create();
         choices.Clear();
-        if (GameSession.PuzzlePieces < RequiredPieces)
-            ShowSpeech($"Collect all {RequiredPieces} puzzle pieces to unlock the challenge. You have {GameSession.PuzzlePieces}/{RequiredPieces}.", Close);
-        else
-            ShowQuestion();
+        ShowQuestion();
     }
 
     private void ShowQuestion()
@@ -263,7 +265,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         divider.color = new Color32(199, 178, 153, 255);
         divider.raycastTarget = false;
 
-        Label(panel, "Question", "What do you think this drawing is about?", 48, -320, 243, 600, 80);
+        Label(panel, "Question", "Tell me what you can see in this picture.", 48, -320, 243, 600, 80);
         AssembleDrawing(panel);
         BuildHints(panel);
 

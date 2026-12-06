@@ -15,6 +15,7 @@ public sealed class Level2Challenge : ChapterChallengeDialog
     private static readonly Color Gathered = new Color32(70, 107, 60, 255);
     private FoxyController player;
     private bool rewardShown;
+    private bool missionShown;
 
     private void Awake() => player = FindAnyObjectByType<FoxyController>();
 
@@ -26,7 +27,37 @@ public sealed class Level2Challenge : ChapterChallengeDialog
         ShowReward(Close);
     }
 
+    /// Reaching the house: Helper says "not yet" without all the pieces. With them, Helper explains the real mission
+    /// (the hidden keepsakes) the first time, reminds Foxy on later visits, or, with every keepsake found,
+    /// leads into the rose's reward and story.
     internal void Open(Action onComplete)
+    {
+        if (HelperDialog.IsOpen)
+            return;
+        if (GameSession.PuzzlePieces < RequiredPieces)
+        {
+            HelperDialog.Show(string.Format(HelperScript.NotYet, GameSession.PuzzlePieces, RequiredPieces));
+            return;
+        }
+
+        if (HaveKeepsakes())
+        {
+            missionShown = true;
+            HelperDialog.Show(HelperScript.Chapter2AllKeepsakes, () =>
+            {
+                if (TryOpen("Level 2 Challenge"))
+                    FinishStory(onComplete);
+            });
+            return;
+        }
+
+        var lines = missionShown ? new[] { HelperScript.Chapter2KeepsakesMissing } : HelperScript.Chapter2Mission;
+        missionShown = true;
+        HelperDialog.Show(lines, () => ShowRequirements(onComplete));
+    }
+
+    /// The Rose screen: puzzle pieces and keepsakes, found / missing.
+    private void ShowRequirements(Action onComplete)
     {
         if (!TryOpen("Level 2 Challenge"))
             return;

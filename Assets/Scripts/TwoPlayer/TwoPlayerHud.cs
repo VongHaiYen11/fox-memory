@@ -58,11 +58,12 @@ public sealed class TwoPlayerHud : MonoBehaviour
 
     // Villain's taunt
     RectTransform tauntBubble;
-    Text tauntText;
+    Image tauntFrame;
+    Text tauntText, tauntName;
     Image tauntNext;
     string tauntLine;
     float tauntShownAt;
-    VillainController tauntSpeaker;
+    Transform tauntSpeaker;
     Color tauntNextTint = Color.white;
     public bool TauntSkipped { get; private set; }
     const float TauntTypeSpeed = 30f;   // characters per second
@@ -154,6 +155,7 @@ public sealed class TwoPlayerHud : MonoBehaviour
         bubble.type = Image.Type.Sliced;
         bubble.pixelsPerUnitMultiplier = 3f / BubbleTexel;
         tauntBubble = bubble.rectTransform;
+        tauntFrame = bubble;
 
         tauntText = NewText(tauntBubble, "Line", 32, TextAnchor.UpperLeft, null);
         var tr = tauntText.rectTransform;
@@ -184,16 +186,23 @@ public sealed class TwoPlayerHud : MonoBehaviour
             new Vector2(18f, 0f), new Vector2(120f, 38f), new Vector2(0f, 0.5f));
         tag.type = Image.Type.Sliced;
         var nameLabel = NewText(tag.rectTransform, "Name", 32, TextAnchor.MiddleCenter, Stretch(8f, -8f));
-        nameLabel.color = HeaderInk;
+        nameLabel.color = WoodInk;   // dark ink on the light wood tag
         nameLabel.text = VillainName;
+        tauntName = nameLabel;
 
         tauntBubble.gameObject.SetActive(false);
     }
 
-    public void ShowTaunt(string line, VillainController speaker)
+    /// One line of the opening conversation, in a speech bubble above the speaker's head: Shade in the mint
+    /// bubble, Foxy in the wood one, each with their name on the nametag.
+    public void ShowTaunt(string line, Transform speaker, bool shade)
     {
         tauntLine = line;
         tauntSpeaker = speaker;
+        tauntFrame.sprite = Resources.Load<Sprite>(Art + (shade ? "bubble_mint_left" : "bubble_wood_left"));
+        tauntText.color = shade ? BubbleInk : WoodInk;
+        tauntNextTint = shade ? (Color)new Color32(42, 106, 76, 255) : WoodInk;
+        tauntName.text = shade ? VillainName : "Foxy";
         tauntShownAt = Time.unscaledTime;
         TauntSkipped = false;
         tauntBubble.gameObject.SetActive(true);
@@ -215,7 +224,7 @@ public sealed class TwoPlayerHud : MonoBehaviour
         tint.a = 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3f));
         tauntNext.color = tint;
 
-        // Tail tip on the villain's head; the bubble stays on screen.
+        // Tail tip on the speaker's head; the bubble stays on screen.
         var cam = Camera.main;
         var sr = tauntSpeaker ? tauntSpeaker.GetComponent<SpriteRenderer>() : null;
         if (cam == null || sr == null) return;
