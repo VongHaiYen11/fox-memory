@@ -126,40 +126,74 @@ public sealed class VillainController : MonoBehaviour
     }
 
     /// Start of the match and of every villain turn: stand on the ground right beside Foxy, facing them.
-    /// Left of Foxy if there is room there, otherwise on their right.
+    /// Always on Foxy's left. Near the level's left edge (where the camera stops: Foxy starts 2.5 from it in
+    /// Chapter 2, 3.8 in Chapter 3) Foxy is first moved right to make room. Only a wall on the left (no room even
+    /// then) puts Shade on Foxy's right.
     void StandBesideFoxy()
     {
+        MakeRoomOnFoxysLeft();
         Vector3 left = SpotBesideFoxy(-1), right = SpotBesideFoxy(+1);
-        bool useLeft = IsFree(left) || !IsFree(right);
+        bool useLeft = IsFree(left, overlapFoxy: true) || !IsFree(right, overlapFoxy: true);
         transform.position = useLeft ? left : right;
         facing = useLeft ? 1 : -1;
         sr.flipX = facing < 0;
         // Still blocked on both sides (e.g. a low ceiling): rise to the first free spot.
-        for (int i = 0; i < 30 && !IsFree(transform.position); i++)
+        for (int i = 0; i < 30 && !IsFree(transform.position, overlapFoxy: true); i++)
             transform.position += new Vector3(0f, buildMap ? CellSize.y : 0.5f, 0f);
     }
+
+    /// Moves Foxy right (onto the ground there) when Shade's spot on their left would be closer than EdgeMargin to
+    /// the level's left edge. Foxy stays put if the new spot is inside a wall.
+    void MakeRoomOnFoxysLeft()
+    {
+        var fb = foxySprite.bounds;
+        float needed = levelBounds.min.x + EdgeMargin + fb.extents.x + fb.size.x * 1.25f;   // Foxy's centre
+        float shift = needed - fb.center.x;
+        if (shift <= 0f) return;
+
+        float footOffset = foxy.transform.position.y - fb.min.y;
+        var target = foxy.transform.position + new Vector3(shift, 0f, 0f);
+        if (GroundTop(target.x, fb.center.y, out float top)) target.y = top + footOffset;
+        // Shade's body has Foxy's size, so this also tests Foxy's body at the new spot (walls only).
+        if (!IsFree(target, overlapFoxy: true)) return;
+
+        foxy.transform.position = target;
+        var body = foxy.GetComponent<Rigidbody2D>();
+        if (body) { body.position = target; body.linearVelocity = Vector2.zero; }
+        Physics2D.SyncTransforms();
+    }
+
+    /// Highest solid tile top under x, scanning down from y.
+    bool GroundTop(float x, float y, out float top)
+    {
+        top = float.NegativeInfinity;
+        foreach (var map in solidMaps)
+        {
+            var cell = map.WorldToCell(new Vector3(x, y, 0f));
+            for (int i = 0; i < 40; i++, cell += Vector3Int.down)
+            {
+                if (!map.HasTile(cell)) continue;
+                top = Mathf.Max(top, map.CellToWorld(cell + Vector3Int.up).y);
+                break;
+            }
+        }
+        return !float.IsNegativeInfinity(top);
+    }
+
+    const float EdgeMargin = 1f;   // Shade's whole sprite stays this far inside the level's (and screen's) edges
 
     /// Where Shade's feet go on the ground one body-width to that side of Foxy (side -1 = left, +1 = right).
     Vector3 SpotBesideFoxy(int side)
     {
         var fb = foxySprite.bounds;
         float footOffset = foxy.transform.position.y - fb.min.y;   // same sprite and scale as Foxy
-        float x = Mathf.Clamp(fb.center.x + side * fb.size.x * 1.25f, levelBounds.min.x + 0.5f, levelBounds.max.x - 0.5f);
+        // The whole sprite at least EdgeMargin inside the level (same sprite as Foxy, so the same width).
+        float inset = EdgeMargin + fb.extents.x;
+        float x = Mathf.Clamp(fb.center.x + side * fb.size.x * 1.25f, levelBounds.min.x + inset, levelBounds.max.x - inset);
         float y = foxy.transform.position.y;                         // fallback (over a pit): Foxy's own height
 
         // Highest solid tile top under that spot, scanning down from Foxy's middle.
-        float best = float.NegativeInfinity;
-        foreach (var map in solidMaps)
-        {
-            var cell = map.WorldToCell(new Vector3(x, fb.center.y, 0f));
-            for (int i = 0; i < 40; i++, cell += Vector3Int.down)
-            {
-                if (!map.HasTile(cell)) continue;
-                best = Mathf.Max(best, map.CellToWorld(cell + Vector3Int.up).y);
-                break;
-            }
-        }
-        if (!float.IsNegativeInfinity(best)) y = best + footOffset;
+        if (GroundTop(x, fb.center.y, out float best)) y = best + footOffset;
         return ClampPosition(new Vector3(x, y, foxy.transform.position.z));
     }
 
@@ -352,7 +386,8 @@ public sealed class VillainController : MonoBehaviour
     }
 
     /// True when nothing solid is there: no tile, enemy, spike or Foxy.
-    bool IsFree(Vector3 position)
+    /// No solid tile in Shade's body there, and (unless overlapFoxy) not inside Foxy.
+    bool IsFree(Vector3 position, bool overlapFoxy = false)
     {
         var body = Body(position);
         foreach (var map in solidMaps)
@@ -363,7 +398,7 @@ public sealed class VillainController : MonoBehaviour
                 for (int cy = min.y; cy <= max.y; cy++)
                     if (map.HasTile(new Vector3Int(cx, cy, min.z))) return false;
         }
-        if (foxySprite)
+        if (foxySprite && !overlapFoxy)
         {
             var fb = foxySprite.bounds;
             fb.size = new Vector3(fb.size.x * 0.6f, fb.size.y * 0.7f, 1f);
