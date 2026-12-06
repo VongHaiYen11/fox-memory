@@ -11,10 +11,18 @@ public class Collectible : MonoBehaviour
 
     bool taken;
 
-    void OnTriggerEnter2D(Collider2D other)
+    /// False while an item an enemy dropped is still popping out (DroppedItem): it spawns right where Foxy is,
+    /// so without this it was picked up on the spot, before it could be seen.
+    [System.NonSerialized] public bool canTake = true;
+
+    void OnTriggerEnter2D(Collider2D other) => TryTake(other);
+    void OnTriggerStay2D(Collider2D other) => TryTake(other);   // Foxy still standing on it when it becomes takeable
+
+    void TryTake(Collider2D other)
     {
+        if (taken || !canTake) return;
         var player = other.GetComponentInParent<FoxyController>();
-        if (taken || player == null || player.IsDead) return;
+        if (player == null || player.IsDead) return;
         taken = true;
 
         var sr = GetComponent<SpriteRenderer>();

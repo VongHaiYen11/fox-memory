@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// Put on an enemy (frog, eagle...) to make it carry a memory item, and make it stand out:
 /// - a soft golden outline around its sprite (follows its animation) that slowly breathes between faint and medium
@@ -61,9 +62,21 @@ public class ItemCarrier : MonoBehaviour
         }
     }
 
+    void OnEnable() => RenderPipelineManager.beginCameraRendering += BeforeRender;
+    void OnDisable() => RenderPipelineManager.beginCameraRendering -= BeforeRender;
+
     void OnDestroy()
     {
         if (enemy) enemy.Died -= Drop;
+    }
+
+    /// Right before a camera draws: copy the enemy's sprite once more, so the outline always shows exactly the
+    /// frame being drawn, even if the animation changed it after LateUpdate (a ring showing another frame looks
+    /// like a lopsided glow, e.g. an eagle's wings in a different position).
+    void BeforeRender(ScriptableRenderContext context, Camera cam)
+    {
+        if (rings == null || !sr) return;
+        foreach (var r in rings) Mirror(r);
     }
 
     SpriteRenderer NewRenderer(string label, int orderOffset)
@@ -85,7 +98,12 @@ public class ItemCarrier : MonoBehaviour
         if (!shader) { Debug.LogWarning("[ItemCarrier] FoxMemory/SpriteFill shader not found, no outline.", this); return; }
         var mat = new Material(shader);
 
-        float px = pixelsPerUnit > 0f ? 1f / pixelsPerUnit : 0.0625f;
+        // One pixel of the enemy's OWN sprite, in its local space. The copies then sit exactly on the sprite's pixel
+        // grid (also when the enemy is scaled, e.g. frogs at ~0.82, and while it moves), so the ring is the same
+        // thickness on every side. (An offset of one level pixel, scale undone, fell between the sprite's pixels:
+        // rounding made the ring lopsided and it shimmered as the enemy moved.)
+        float ppu = sr.sprite != null ? sr.sprite.pixelsPerUnit : pixelsPerUnit;
+        float px = ppu > 0f ? 1f / ppu : 0.0625f;
         var offsets = new System.Collections.Generic.List<(Vector2 o, float w)>();
         for (int x = -1; x <= 1; x++)
             for (int y = -1; y <= 1; y++)
@@ -94,17 +112,13 @@ public class ItemCarrier : MonoBehaviour
             foreach (var d in new[] { Vector2.left, Vector2.right, Vector2.up, Vector2.down })
                 offsets.Add((d * 2f * px, 0.4f));
 
-        // Offsets are local, so undo the enemy's scale (frogs are ~0.82) to keep the ring exactly 1 screen pixel wide.
-        var s = transform.lossyScale;
-        var unscale = new Vector2(Mathf.Abs(s.x) > 1e-4f ? 1f / Mathf.Abs(s.x) : 1f, Mathf.Abs(s.y) > 1e-4f ? 1f / Mathf.Abs(s.y) : 1f);
-
         rings = new SpriteRenderer[offsets.Count];
         ringWeight = new float[offsets.Count];
         for (int i = 0; i < offsets.Count; i++)
         {
             var r = NewRenderer("Carrier Outline", -1);
             r.sharedMaterial = mat;
-            r.transform.localPosition = Vector2.Scale(offsets[i].o, unscale);
+            r.transform.localPosition = offsets[i].o;
             rings[i] = r;
             ringWeight[i] = offsets[i].w;
         }
@@ -133,8 +147,13 @@ public class ItemCarrier : MonoBehaviour
     void Mirror(SpriteRenderer r)
     {
         r.sprite = sr.sprite;
-        r.flipX = sr.flipX;
-        r.flipY = sr.flipY;
+        // Facing is mirrored with the scale, not flipX: a SpriteRenderer's flipX is applied by the sprite shader,
+        // and the SpriteFill shader ignores it, so with flipX the outline kept facing left while the enemy faced
+        // right (a lopsided, wrong-pose glow). Scale -1 mirrors the copy around its own spot, one pixel off the
+        // enemy's pivot, exactly like flipX mirrors the enemy around its pivot.
+        r.flipX = r.flipY = false;
+        var scale = new Vector3(sr.flipX ? -1f : 1f, sr.flipY ? -1f : 1f, 1f);
+        if (r.transform.localScale != scale) r.transform.localScale = scale;
         r.enabled = sr.enabled && sr.sprite;
     }
 

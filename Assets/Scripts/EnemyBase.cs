@@ -28,6 +28,14 @@ public abstract class EnemyBase : MonoBehaviour
     public float MaxX => originX + patrolRange;
     public int Direction => dir;
 
+    /// Moves the enemy and makes that its new patrol centre (used by the test scenes).
+    public virtual void MoveHome(Vector3 position)
+    {
+        transform.position = position;
+        if (rb) rb.position = position;
+        originX = position.x;
+    }
+
     protected Rigidbody2D rb;
     protected Collider2D col;
     protected SpriteRenderer sr;

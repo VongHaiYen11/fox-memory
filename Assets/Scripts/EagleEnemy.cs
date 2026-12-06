@@ -21,6 +21,12 @@ public class EagleEnemy : EnemyBase
         phase = Random.value * Mathf.PI * 2f;
     }
 
+    public override void MoveHome(Vector3 position)
+    {
+        base.MoveHome(position);
+        originY = position.y;   // bob around the new height
+    }
+
     void FixedUpdate()
     {
         if (IsDead) return;
