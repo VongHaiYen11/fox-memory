@@ -107,6 +107,7 @@ public sealed class ShopUI : MonoBehaviour
     Button buyButton;
     Text buyLabel;
     Text buyHint;
+    Image buyHintGem;
 
     // Left-edge hotbar.
     readonly Image[] hotFrames = new Image[ShopInventory.ItemCount];
@@ -116,6 +117,9 @@ public sealed class ShopUI : MonoBehaviour
     readonly Button[] hotButtons = new Button[ShopInventory.ItemCount];
 
     FoxyController player;
+    SkillDialog dialog;   // "Purchase successful!" and "Use <item>?"
+    bool pausedLastFrame; // a window had the game paused last frame: the B that closed it must not open the shop
+    float openedAt;       // the key that opened the shop must not also buy
     bool open;
     bool built;
     float previousTimeScale = 1f;
@@ -125,6 +129,8 @@ public sealed class ShopUI : MonoBehaviour
     {
         player = FindAnyObjectByType<FoxyController>();
         theme = FindAnyObjectByType<StoryChapterFinish>()?.DialogTheme ?? default;
+        dialog = gameObject.AddComponent<SkillDialog>();
+        dialog.SetTheme(theme);
         Build();
         built = true;
         ShopInventory.Changed += RefreshAll;
@@ -191,6 +197,7 @@ public sealed class ShopUI : MonoBehaviour
             PositionHudIcon(gearRect, centerX, centerY);
 
         var cart = MakeIconButton(parent, "Shop Cart", CartSprite, Vector2.zero, cartSize);
+        KeyPrompt.AddBadge((RectTransform)cart.transform, "b");
         PositionHudIcon((RectTransform)cart.transform,
             centerX - (gearRect != null ? HudIconPitch * units : 0f), centerY);
         cart.onClick.AddListener(Toggle);
@@ -279,6 +286,11 @@ public sealed class ShopUI : MonoBehaviour
             count.rectTransform.sizeDelta = new Vector2(100f, 60f);
             count.gameObject.AddComponent<BitmapTextPixelScale>();
             hotCounts[i] = count;
+
+            // Its number key (1-4) as a slate badge on the top-right corner, like Use / Cancel's Y and X.
+            // Lowered a little so it stays within the 8-unit gap to the slot above.
+            KeyPrompt.Add(rect, (i + 1).ToString(), Vector2.one, new Vector2(-10f, -14f), new Vector2(0.5f, 0.5f),
+                3f, "slate");
         }
     }
 
@@ -313,7 +325,7 @@ public sealed class ShopUI : MonoBehaviour
 
         // (The gem balance row was removed: the count now lives in the details panel.)
 
-        var close = MakeIconButton(window, "Close", CloseSprite, new Vector2(-10f, -10f), 56f);
+        var close = MakeIconButton(window, "Close", CloseSprite, new Vector2(-30f, -30f), 56f);   // clear of the frame
         close.onClick.AddListener(Close);
 
         BuildSlots(window, font);
@@ -480,24 +492,65 @@ public sealed class ShopUI : MonoBehaviour
         buyButton.onClick.AddListener(BuySelected);
         buyLabel = buyButton.GetComponentInChildren<Text>();
 
-        buyHint = MakeText(content, "Buy Hint", "", 32, font, PaperDim, TextAnchor.MiddleCenter);
+        buyHint = MakeText(content, "Buy Hint", "", 48, font, PaperDim, TextAnchor.MiddleCenter);
         buyHint.rectTransform.anchorMin = buyHint.rectTransform.anchorMax = new Vector2(0.5f, 0f);
         buyHint.rectTransform.pivot = new Vector2(0.5f, 0f);
         buyHint.rectTransform.anchoredPosition = new Vector2(0f, 120f);
-        buyHint.rectTransform.sizeDelta = new Vector2(0f, 34f);
+        buyHint.rectTransform.sizeDelta = new Vector2(0f, 50f);
         buyHint.horizontalOverflow = HorizontalWrapMode.Overflow;
+        buyHint.alignByGeometry = true;
         buyHint.gameObject.AddComponent<BitmapTextPixelScale>();
+        // The gem icon after the number ("You have: 79 [gem]"), placed by RefreshPanel.
+        buyHintGem = NewRect("Gem", content).AddComponent<Image>();
+        buyHintGem.sprite = LoadSprite(HudGemSprite);
+        buyHintGem.preserveAspect = true;
+        buyHintGem.raycastTarget = false;
+        buyHintGem.rectTransform.anchorMin = buyHintGem.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+        buyHintGem.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        buyHintGem.rectTransform.sizeDelta = new Vector2(45f, 39f);   // the slots' gem at the 48 pt text's scale
     }
 
     // ------------------------------------------------------------ behaviour
     void Update()
     {
-        if (!open) return;
-
         var keyboard = UnityEngine.InputSystem.Keyboard.current;
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        if (keyboard == null) return;
+
+        // B opens and closes the shop.
+        if (keyboard.bKey.wasPressedThisFrame && !dialog.IsOpen)
+        {
+            if (open) Close();
+            else if (!pausedLastFrame) Open();
+            return;
+        }
+
+        if (!open)
+        {
+            // 1-4 (top row or numpad) use the hotbar item in that slot, the same as clicking it.
+            if (keyboard.shiftKey.isPressed) return;   // Shift+1-4 is the skill test scenes' own switch
+            for (int i = 0; i < ShopInventory.ItemCount; i++)
+                if (keyboard[UnityEngine.InputSystem.Key.Digit1 + i].wasPressedThisFrame ||
+                    keyboard[UnityEngine.InputSystem.Key.Numpad1 + i].wasPressedThisFrame)
+                    UseFromHotbar(i);
+            return;
+        }
+
+        // In the shop: Up / Down (or W / S) pick an item, Enter buys it, X (or Esc) closes the shop.
+        if (keyboard.escapeKey.wasPressedThisFrame || keyboard.xKey.wasPressedThisFrame)
+        {
             Close();
+            return;
+        }
+        if (keyboard.upArrowKey.wasPressedThisFrame || keyboard.wKey.wasPressedThisFrame)
+            Select((selected - 1 + ShopInventory.ItemCount) % ShopInventory.ItemCount);
+        else if (keyboard.downArrowKey.wasPressedThisFrame || keyboard.sKey.wasPressedThisFrame)
+            Select((selected + 1) % ShopInventory.ItemCount);
+        else if ((keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) &&
+                 Time.unscaledTime - openedAt > 0.15f && buyButton.interactable)
+            BuySelected();
     }
+
+    void LateUpdate() => pausedLastFrame = Time.timeScale <= 0f && !open;
 
     public void Toggle()
     {
@@ -514,9 +567,11 @@ public sealed class ShopUI : MonoBehaviour
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
         panel.SetActive(true);
+        openedAt = Time.unscaledTime;
         RefreshAll();
         Select(0);
-        EventSystem.current?.SetSelectedGameObject(slotButtons[selected].gameObject);
+        // Keys are handled in Update (Up / Down, Enter, X); nothing selected, so Enter isn't also a click.
+        EventSystem.current?.SetSelectedGameObject(null);
     }
 
     public void Close()
@@ -536,22 +591,48 @@ public sealed class ShopUI : MonoBehaviour
         RefreshAll();
     }
 
+    /// Buying: "Purchase successful!", then "Use now" (straight back to the game with the item on) or "Later"
+    /// (back to the shop; the item waits in the hotbar under its number key).
     void BuySelected()
     {
-        ShopInventory.TryBuy((ShopItem)selected);
+        int slot = selected;
+        if (!ShopInventory.TryBuy((ShopItem)slot))
+        {
+            RefreshAll();
+            return;
+        }
         RefreshAll();
+        Close();
+        dialog.ShowBought(slot, ItemNames[slot], LoadSprite(ItemSprites[slot], false),
+            useNow: () => UseNow(slot),
+            later: () => { Open(); Select(slot); });
     }
 
+    /// Number key 1-4 or a click on a hotbar slot: if there is one, "Use <item>?" with what it does,
+    /// Use (Y) / Cancel (X).
     void UseFromHotbar(int index)
     {
-        if (open || Time.timeScale <= 0f)
+        if (open || dialog.IsOpen || Time.timeScale <= 0f || !CanUseItems())
+            return;
+        if (ShopInventory.Count((ShopItem)index) <= 0)
             return;
 
+        dialog.ShowUse(index, ItemNames[index], ItemDescriptions[index], ShopInventory.Count((ShopItem)index),
+            LoadSprite(ItemSprites[index], false), use: () => UseNow(index), cancel: null);
+    }
+
+    // Not while frozen (Shade's turn in 2 Players): the item would be spent on a Foxy who can't move.
+    bool CanUseItems()
+    {
         if (player == null)
             player = FindAnyObjectByType<FoxyController>();
+        return player != null && !player.IsDead && !player.IsFrozen;
+    }
 
+    void UseNow(int index)
+    {
         var item = (ShopItem)index;
-        if (player != null && !player.IsDead && ShopInventory.TryUse(item))
+        if (CanUseItems() && ShopInventory.TryUse(item))
             player.ActivatePowerUp(item);
     }
 
@@ -575,7 +656,7 @@ public sealed class ShopUI : MonoBehaviour
             hotRoots[i].SetActive(true);
             hotCounts[i].text = "x" + count;
             hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.75f);
-            hotCounts[i].color = has ? Ink : PaperDim;
+            hotCounts[i].color = has ? Ink : new Color32(140, 120, 100, 255);   // muted, still readable
             hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.55f);
             hotButtons[i].interactable = has;
         }
@@ -608,9 +689,18 @@ public sealed class ShopUI : MonoBehaviour
         buyLabel.text = "Buy";
         buyLabel.color = canBuy ? theme.Ink : theme.MutedInk;
 
-        // Wallet line just above the button: how many gems Foxy has right now.
-        buyHint.text = "You have: " + GameSession.Gems + " gems";
+        // Wallet line just above the button: how many gems Foxy has right now, then the gem icon.
+        buyHint.text = "You have: " + GameSession.Gems;
         buyHint.color = canBuy ? theme.MutedInk : new Color(0.72f, 0.25f, 0.22f, 1f);
+        const float charWidth = 18f, gap = 10f;   // 48 pt monospace bitmap font: 6 font pixels x 3 units
+        float textWidth = buyHint.text.Length * charWidth;
+        float gemWidth = buyHintGem.rectTransform.sizeDelta.x;
+        float left = -(textWidth + gap + gemWidth) * 0.5f;
+        var at = buyHint.rectTransform.anchoredPosition;
+        buyHint.rectTransform.anchoredPosition = new Vector2(left + textWidth * 0.5f, at.y);
+        buyHint.rectTransform.sizeDelta = new Vector2(textWidth + 4f, buyHint.rectTransform.sizeDelta.y);
+        buyHintGem.rectTransform.anchoredPosition = new Vector2(left + textWidth + gap + gemWidth * 0.5f,
+            at.y + buyHint.rectTransform.sizeDelta.y * 0.5f);
     }
 
     // ------------------------------------------------------------ helpers
