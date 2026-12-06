@@ -12,7 +12,8 @@ using UnityEngine.UI;
 /// It draws the keyboard like a key map: W / A / S / D and the arrow keys as two clusters, then a row with the
 /// other keys this mode uses (Space, Shift, E, Q, Enter, Tab, R). An animated walkthrough then lights up and
 /// "presses" one group of keys at a time and shows what it does underneath, looping through every control.
-/// Enter (or Esc), or the arrow button at the bottom right, skips it. The game is paused while it is open.
+/// Each page stays 5 s; < > at the sides (or Left / Right, A / D) turn the pages by hand.
+/// Enter (or Esc, or H), or the arrow button at the bottom right, skips it. The game is paused while it is open.
 /// Keys are wood key prompts from the Cozy Pixel UI Kit; W A S D and the arrows are matching caps made in the
 /// kit's palette (key_w_wood ... key_right_wood).
 public sealed class ControlsGuide : MonoBehaviour
@@ -21,7 +22,7 @@ public sealed class ControlsGuide : MonoBehaviour
     const float KeyScale = 4f;              // canvas units per kit pixel (keys are 14 kit pixels tall)
     const float CapSize = 14f * KeyScale;
     const float ClusterPitch = CapSize + 8f;
-    const float StepSeconds = 2.4f;
+    const float StepSeconds = 5f;           // each page stays this long unless < > (or Left / Right) turn it
     const float BeatSeconds = 0.6f;         // one key press per beat
     const float PressSeconds = 0.2f;
     const float PressDepth = 2f * KeyScale; // pressed keys sink two kit pixels
@@ -33,6 +34,8 @@ public sealed class ControlsGuide : MonoBehaviour
 
     static readonly HashSet<string> shownModes = new HashSet<string>();
     static bool bootstrapped;
+    /// True while the guide is on screen (Helper's chapter intro waits for it).
+    public static bool AnyOpen { get; private set; }
 
     struct Step
     {
@@ -78,6 +81,9 @@ public sealed class ControlsGuide : MonoBehaviour
 
     static string ModeKey()
     {
+        // The skill test scenes show it on their first start, whatever was shown before.
+        var scene = SceneManager.GetActiveScene().name;
+        if (scene.StartsWith("SkillTest_")) return "test:" + scene;
         bool story = FindAnyObjectByType<StoryChapterFinish>() != null;
         if (story) return TwoPlayerSettings.Enabled ? "2p" : "story";
         return "endless";
@@ -97,10 +103,13 @@ public sealed class ControlsGuide : MonoBehaviour
     }
 
     /// Opens the guide (from the start of the mode or the "?" button) and pauses the game.
+    void OnDestroy() => AnyOpen = false;   // e.g. the scene was reloaded with the guide open
+
     public void Open()
     {
         if (dialog != null || steps.Count == 0) return;
         Build();
+        AnyOpen = true;
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
         // Whatever the dialog underneath selected (e.g. the intro's Start button) must not take this Enter.
@@ -124,7 +133,7 @@ public sealed class ControlsGuide : MonoBehaviour
             anchor = cr.anchorMin;
             pivot = cr.pivot;
             size = cr.sizeDelta;
-            var gear = GameObject.Find("Settings Gear");
+            var gear = GameObject.Find("Pause Button") ?? GameObject.Find("Settings Gear");
             float step = gear != null ? ((RectTransform)gear.transform).anchoredPosition.x - cr.anchoredPosition.x : size.x * 2f;
             position = cr.anchoredPosition - new Vector2(step, 0f);
         }
@@ -166,6 +175,7 @@ public sealed class ControlsGuide : MonoBehaviour
             pressedSprite = Resources.Load<Sprite>(Art + "btn_question_berry_pressed"),
         };
         button.onClick.AddListener(Open);
+        KeyPrompt.AddBadge(rt, "h");
     }
 
     void BuildSteps(string mode)
@@ -179,6 +189,13 @@ public sealed class ControlsGuide : MonoBehaviour
         Add(Foxy, FoxyInk, "Hold to boost (uses the power bar)", "shift");
         if (FindAnyObjectByType<Level1Challenge>() != null)
             Add(Foxy, FoxyInk, "Open a hint next to a sign", "space");
+        // Shop skills
+        Add(Foxy, FoxyInk, "Open the shop to buy skills", "b");
+        Add(Foxy, FoxyInk, "Pick a skill from the hotbar", "1", "2", "3", "4");
+        Add(Foxy, FoxyInk, "Use the skill", "y");
+        Add(Foxy, FoxyInk, "Cancel", "x");
+        Add(Foxy, FoxyInk, "Pause the game", "p");
+        Add(Foxy, FoxyInk, "Show these controls again", "h");
         if (mode == "endless")
             Add(Foxy, FoxyInk, "Auto Run on / off", "r");
         if (mode == "2p")
@@ -234,23 +251,29 @@ public sealed class ControlsGuide : MonoBehaviour
 
         // The other keys this mode uses
         var others = new List<string>();
-        foreach (var k in new[] { "space", "shift", "e", "q", "enter", "tab", "r" })
+        foreach (var k in new[] { "space", "shift", "b", "1", "2", "3", "4", "y", "x", "p", "h", "e", "q", "enter", "tab", "r" })
             foreach (var s in steps)
                 if (System.Array.IndexOf(s.keys, k) >= 0) { others.Add(k); break; }
-        const float gap = 32f;
-        float total = -gap;
-        foreach (var k in others) total += KeyPrompt.Width(k, KeyScale) + gap;
+        // One row; drawn a size smaller (3 units per kit pixel) when it would not fit the window (2 Players).
+        float rowScale = KeyScale, gap = 32f;
+        float total = RowWidth(others, rowScale, gap);
+        while (total > 1100f && rowScale > 2f)   // clear of the < > page arrows at the sides
+        {
+            rowScale -= 1f;
+            gap = rowScale == 3f ? 20f : 14f;
+            total = RowWidth(others, rowScale, gap);
+        }
         float x = -total * 0.5f;
         foreach (var k in others)
         {
-            float width = KeyPrompt.Width(k, KeyScale);
-            AddKey(w, k, new Vector2(x + width * 0.5f, -62f));
+            float width = KeyPrompt.Width(k, rowScale);
+            AddKey(w, k, new Vector2(x + width * 0.5f, -62f), rowScale);
             x += width + gap;
         }
 
         // What the lit keys do
         whoLabel = Label(w, "Who", "", 48, new Vector2(0f, -168f), new Vector2(1000f, 56f), theme.Ink);
-        usageLabel = Label(w, "Usage", "", 64, new Vector2(0f, -232f), new Vector2(1200f, 76f), theme.Ink, bold: true);
+        usageLabel = Label(w, "Usage", "", 64, new Vector2(0f, -232f), new Vector2(1200f, 76f), theme.Ink);
 
         // Footer: step counter (left), skip (right)
         progressLabel = Label(w, "Progress", "", 32, new Vector2(-560f, -330f), new Vector2(160f, 44f), theme.MutedInk);
@@ -273,6 +296,38 @@ public sealed class ControlsGuide : MonoBehaviour
         var enter = NewImage(w, "Enter Key", Resources.Load<Sprite>(Art + "key_enter_slate"), Vector2.zero,
             new Vector2(37f * KeyScale, 14f * KeyScale));
         enter.rectTransform.anchoredPosition = new Vector2(600f - arrowSize * 0.5f - 12f - 37f * KeyScale * 0.5f, -326f);
+
+        // < > at the middle of the sides: turn the pages by hand
+        PageArrow(w, "left", -620f, () => Turn(-1));
+        PageArrow(w, "right", 620f, () => Turn(+1));
+    }
+
+    void PageArrow(RectTransform window, string direction, float x, UnityEngine.Events.UnityAction onClick)
+    {
+        // The kit's play triangle (as on Helper's "next"; mirrored for "previous"): 8x9 kit pixels, 6 units per
+        // kit pixel; the whole rectangle is clickable.
+        var image = NewImage(window, direction == "left" ? "Previous" : "Next",
+            Resources.Load<Sprite>(Art + (direction == "left" ? "icon_play_left" : "icon_play")), new Vector2(x, 0f),
+            new Vector2(48f, 54f));
+        image.raycastTarget = true;
+        var button = image.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.transition = Selectable.Transition.ColorTint;   // a little darker on hover, more when pressed
+        var colors = ColorBlock.defaultColorBlock;
+        colors.highlightedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+        colors.pressedColor = new Color(0.65f, 0.65f, 0.65f, 1f);
+        colors.selectedColor = Color.white;
+        colors.fadeDuration = 0.05f;
+        button.colors = colors;
+        button.onClick.AddListener(onClick);
+    }
+
+    /// One page back (-1) or on (+1); the page then stays its full time again.
+    void Turn(int direction)
+    {
+        step = (step + direction - 1 + steps.Count * 2) % steps.Count;   // NextStep adds the last 1
+        NextStep();
     }
 
     /// Inverted-T key cluster: top key, then three below.
@@ -284,23 +339,45 @@ public sealed class ControlsGuide : MonoBehaviour
         AddKey(parent, right, center + new Vector2(ClusterPitch, -ClusterPitch * 0.5f));
     }
 
-    void AddKey(RectTransform parent, string key, Vector2 position)
+    static float RowWidth(List<string> row, float scale, float gap)
     {
-        var image = KeyPrompt.Add(parent, key, new Vector2(0.5f, 0.5f), position, new Vector2(0.5f, 0.5f), KeyScale);
+        float total = -gap;
+        foreach (var k in row) total += KeyPrompt.Width(k, scale) + gap;
+        return total;
+    }
+
+    void AddKey(RectTransform parent, string key, Vector2 position, float scale = KeyScale)
+    {
+        var image = KeyPrompt.Add(parent, key, new Vector2(0.5f, 0.5f), position, new Vector2(0.5f, 0.5f), scale);
         keys[key] = new KeyView { image = image, rest = position };
     }
 
     // ------------------------------------------------------------------ animation
+    bool pausedLastFrame;   // another window had the game paused: the H that closed it must not open this
+
+    void LateUpdate() => pausedLastFrame = Time.timeScale <= 0f && dialog == null;
+
     void Update()
     {
+        var kb = Keyboard.current;
+        // H opens the guide (as the ? button does) and closes it again.
+        if (dialog == null && !closing)
+        {
+            if (kb != null && kb.hKey.wasPressedThisFrame && !pausedLastFrame && Time.timeScale > 0f && steps.Count > 0)
+                Open();
+            return;
+        }
         if (dialog == null || closing) return;
 
-        var kb = Keyboard.current;
-        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame))
+        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame ||
+                           kb.escapeKey.wasPressedThisFrame || (kb.hKey.wasPressedThisFrame && Time.unscaledTime - stepStarted > 0.1f)))
         {
             Close();
             return;
         }
+
+        if (kb != null && (kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame)) Turn(-1);
+        else if (kb != null && (kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame)) Turn(+1);
 
         float t = Time.unscaledTime - stepStarted;
         if (t >= StepSeconds) { NextStep(); t = 0f; }
@@ -332,6 +409,7 @@ public sealed class ControlsGuide : MonoBehaviour
     {
         if (closing) return;
         closing = true;
+        AnyOpen = false;
         Time.timeScale = previousTimeScale;
         dialog.SetActive(false);
         StartCoroutine(RestoreSelectionAndDestroy());
@@ -361,10 +439,7 @@ public sealed class ControlsGuide : MonoBehaviour
         return image;
     }
 
-    /// `bold`: pixel-art bold, a same-colour copy one font pixel to the right (the bitmap font has no bold face,
-    /// and an outline / shadow in another colour blurs it).
-    Text Label(RectTransform parent, string name, string value, int size, Vector2 position, Vector2 box, Color color,
-        bool bold = false)
+    Text Label(RectTransform parent, string name, string value, int size, Vector2 position, Vector2 box, Color color)
     {
         var text = new GameObject(name, typeof(RectTransform), typeof(Text)).GetComponent<Text>();
         var rt = text.rectTransform;
@@ -383,14 +458,6 @@ public sealed class ControlsGuide : MonoBehaviour
         // Centre on the letters themselves: the bitmap font has no ascent, so plain middle alignment draws the
         // text above the middle of its box (and above icons / keys beside it).
         text.alignByGeometry = true;
-        if (bold)
-        {
-            // Added before the pixel snapping so the extra copy lands exactly one font pixel over.
-            var thicken = text.gameObject.AddComponent<Shadow>();
-            thicken.effectColor = color;
-            thicken.effectDistance = new Vector2(size / 16f, 0f);
-            thicken.useGraphicAlpha = true;
-        }
         text.gameObject.AddComponent<BitmapTextPixelScale>();
         return text;
     }
