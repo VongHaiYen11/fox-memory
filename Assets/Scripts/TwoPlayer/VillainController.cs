@@ -42,11 +42,11 @@ public sealed class VillainController : MonoBehaviour
     Camera cam;
     SpriteRenderer cursor;
     int facing = 1;
-    bool placedOnce;
 
     // Level
     Tilemap buildMap;
     readonly List<Tilemap> solidMaps = new List<Tilemap>();
+    bool movingDown;   // off the ground: f-02 after flying down, f-01 after flying up
     TileBase platformTile;
     Bounds levelBounds;
     Bounds finishZone;
@@ -125,13 +125,27 @@ public sealed class VillainController : MonoBehaviour
         if (box) { finishZone = box.bounds; hasFinish = true; }
     }
 
-    /// Start of the match: stand on the ground just to the left of Foxy, facing them.
+    /// Start of the match and of every villain turn: stand on the ground right beside Foxy, facing them.
+    /// Left of Foxy if there is room there, otherwise on their right.
     void StandBesideFoxy()
+    {
+        Vector3 left = SpotBesideFoxy(-1), right = SpotBesideFoxy(+1);
+        bool useLeft = IsFree(left) || !IsFree(right);
+        transform.position = useLeft ? left : right;
+        facing = useLeft ? 1 : -1;
+        sr.flipX = facing < 0;
+        // Still blocked on both sides (e.g. a low ceiling): rise to the first free spot.
+        for (int i = 0; i < 30 && !IsFree(transform.position); i++)
+            transform.position += new Vector3(0f, buildMap ? CellSize.y : 0.5f, 0f);
+    }
+
+    /// Where Shade's feet go on the ground one body-width to that side of Foxy (side -1 = left, +1 = right).
+    Vector3 SpotBesideFoxy(int side)
     {
         var fb = foxySprite.bounds;
         float footOffset = foxy.transform.position.y - fb.min.y;   // same sprite and scale as Foxy
-        float x = Mathf.Max(fb.center.x - fb.size.x * 1.25f, levelBounds.min.x + 0.5f);
-        float y = foxy.transform.position.y;                         // fallback: Foxy's own height
+        float x = Mathf.Clamp(fb.center.x + side * fb.size.x * 1.25f, levelBounds.min.x + 0.5f, levelBounds.max.x - 0.5f);
+        float y = foxy.transform.position.y;                         // fallback (over a pit): Foxy's own height
 
         // Highest solid tile top under that spot, scanning down from Foxy's middle.
         float best = float.NegativeInfinity;
@@ -146,10 +160,7 @@ public sealed class VillainController : MonoBehaviour
             }
         }
         if (!float.IsNegativeInfinity(best)) y = best + footOffset;
-
-        transform.position = new Vector3(x, y, foxy.transform.position.z);
-        facing = 1;
-        placedOnce = true;   // already next to Foxy: the first villain turn starts from here
+        return ClampPosition(new Vector3(x, y, foxy.transform.position.z));
     }
 
     /// The tile used most often with nothing above it (the grass top), so new platforms match the chapter.
@@ -237,19 +248,8 @@ public sealed class VillainController : MonoBehaviour
         if (!on && anim.runtimeAnimatorController) anim.SetFloat(SpeedId, 0f);
     }
 
-    /// Before the villain's turn: come back within reach of Foxy (first time: hover just ahead of them).
-    public void PrepareTurn()
-    {
-        if (!placedOnce)
-        {
-            transform.position = foxy.transform.position + new Vector3(3f, 2.5f, 0f);
-            placedOnce = true;
-        }
-        transform.position = ClampPosition(transform.position);
-        // The leash may have pulled them into the ground: rise to the first free spot.
-        for (int i = 0; i < 30 && !IsFree(transform.position); i++)
-            transform.position += new Vector3(0f, buildMap ? CellSize.y : 0.5f, 0f);
-    }
+    /// Before the villain's turn: start right beside Foxy, wherever they got to.
+    public void PrepareTurn() => StandBesideFoxy();
 
     public void BeginTurn()
     {
@@ -293,6 +293,7 @@ public sealed class VillainController : MonoBehaviour
         if (move.sqrMagnitude > 1f) move.Normalize();
         transform.position = Fly(transform.position, move * flySpeed * Time.deltaTime);
         if (move.x != 0f) facing = move.x > 0f ? 1 : -1;
+        if (move.y != 0f) movingDown = move.y < 0f;   // keeps the last up / down pose while moving sideways
         sr.flipX = facing < 0;
         if (anim.runtimeAnimatorController) anim.SetFloat(SpeedId, move.sqrMagnitude > 0f ? foxy.runSpeed : 0f);
 
@@ -327,6 +328,18 @@ public sealed class VillainController : MonoBehaviour
         var y = ClampPosition(p + new Vector3(0f, delta.y, 0f));
         if (stuck || IsFree(y)) p = y;
         return p;
+    }
+
+    /// Off the ground Shade shows Foxy's jump frame (f-01), like Foxy flying with the red potion; on the ground the
+    /// animator's idle / run.
+    void LateUpdate()
+    {
+        if (sr == null || FlyFrame.Up == null) return;
+        var feet = new Vector3(transform.position.x, sr.bounds.min.y - 0.1f, 0f);
+        foreach (var map in solidMaps)
+            if (map != null && map.HasTile(map.WorldToCell(feet)))
+                return;
+        sr.sprite = FlyFrame.For(movingDown);
     }
 
     /// The villain's body (the visible part of the Foxy sprite) if they stood at `position`.
