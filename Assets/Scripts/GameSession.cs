@@ -9,7 +9,8 @@ using UnityEngine;
 /// Gems are the game's currency and persist between levels (PlayerPrefs):
 ///   - gems picked up during a level are *pending* until that chapter is finished;
 ///   - finishing a chapter banks them into the shared wallet;
-///   - dying (and giving up) or restarting throws the pending gems of that attempt away.
+///   - dying (and giving up) or restarting throws the pending gems of that attempt away;
+///   - an Endless run banks its gems when it ends (game over, restart or quit).
 public static class GameSession
 {
     const string WalletKey = "FoxMemory.Wallet.Gems";

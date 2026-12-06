@@ -108,10 +108,13 @@ public class EndlessRun : MonoBehaviour
 
         int distance = DistanceMeters;
         var scores = EndlessLeaderboard.Record(distance, out bool newBest);
+        int gems = GameSession.PendingGems;
         resultText.text = $"Distance: {distance} m\n" +
-            $"Best: {scores[0]} m" + (newBest ? "  -  New record!" : "");
-        GameSession.DiscardPendingGems();
-        distanceText.gameObject.SetActive(false);
+            $"Best: {scores[0]} m" + (newBest ? "  -  New record!" : "") +
+            (gems > 0 ? $"\nGems: +{gems}" : "");
+        GameSession.BankLevelGems();   // Endless gems are kept: they go into the same wallet as the chapters'
+
+        distanceText.transform.parent.gameObject.SetActive(false);   // with its frame
         canvas.sortingOrder = 340;
         overlay.SetActive(true);
         previousTimeScale = Time.timeScale;
@@ -154,12 +157,19 @@ public class EndlessRun : MonoBehaviour
         scaler.referenceResolution = new Vector2(1280, 720);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-        distanceText = Label(canvasGo.transform, "Distance", "Distance: 0 m", 48, new Vector2(0.5f, 1f),
-            new Vector2(0, -18), new Vector2(322, 49));
-        distanceText.color = Color.white;
-        var outline = distanceText.gameObject.AddComponent<Outline>();
-        outline.effectColor = Ink;
-        outline.effectDistance = new Vector2(2f, -2f);
+        // On a kit text field (no outline: it smudges the bitmap letters together).
+        var plate = new GameObject("Distance Frame", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        plate.rectTransform.SetParent(canvasGo.transform, false);
+        plate.rectTransform.anchorMin = plate.rectTransform.anchorMax = plate.rectTransform.pivot = new Vector2(0.5f, 1f);
+        plate.rectTransform.anchoredPosition = new Vector2(0f, -18f);
+        plate.rectTransform.sizeDelta = new Vector2(340f, 48f);
+        plate.sprite = Resources.Load<Sprite>("ShopUI/textfield_cream");
+        plate.type = Image.Type.Sliced;
+        plate.pixelsPerUnitMultiplier = 1.5f;   // 2 canvas units per kit pixel, like the HUD
+        plate.raycastTarget = false;
+        distanceText = Label(plate.transform, "Distance", "Distance: 0 m", 48, new Vector2(0.5f, 0.5f),
+            Vector2.zero, new Vector2(322, 48));
+        distanceText.alignByGeometry = true;
 
         overlay = new GameObject("Endless Game Over", typeof(RectTransform), typeof(Image));
         var dim = overlay.GetComponent<Image>();

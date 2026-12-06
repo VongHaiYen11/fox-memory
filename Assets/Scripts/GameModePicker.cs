@@ -62,6 +62,8 @@ public sealed class GameModePicker : MonoBehaviour
     private const string TwoPlayerText = "2 Players";
 
     private bool twoPlayerWired;
+    private GameObject wallet;
+    private Text walletText;
 
     public bool HasTwoPlayerControls => twoPlayerRow != null;
 
@@ -74,9 +76,14 @@ public sealed class GameModePicker : MonoBehaviour
         }
         menuButtons.interactable = false;
         gameObject.SetActive(true);
+        // Centred on the letters: the bitmap font has no ascent, so plain middle alignment sits high (beside the
+        // < > buttons for the title).
+        modeTitle.alignByGeometry = true;
+        previewTitle.alignByGeometry = true;
         if (twoPlayerRow == null)
             CreateTwoPlayerControls();
         WireTwoPlayerControls();
+        ShowWallet();
         Refresh();
         EventSystem.current?.SetSelectedGameObject(
             startButton.interactable ? startButton.gameObject : nextButton.gameObject);
@@ -85,6 +92,8 @@ public sealed class GameModePicker : MonoBehaviour
     public void Close()
     {
         gameObject.SetActive(false);
+        if (wallet != null)
+            wallet.SetActive(false);
         menuButtons.interactable = true;
         EventSystem.current?.SetSelectedGameObject(menuPlayButton.gameObject);
     }
@@ -233,6 +242,58 @@ public sealed class GameModePicker : MonoBehaviour
             secondsField.gameObject.SetActive(on);
             secondsField.SetTextWithoutNotify(TwoPlayerSettings.TurnSeconds.ToString());
         }
+    }
+
+    /// The player's gems (from finished chapters and Endless runs), in the top-right corner while the mode picker
+    /// is open: the HUD's berry gem counter at 1.5x (this canvas is 1080 high, the HUD's 720).
+    private void ShowWallet()
+    {
+        if (wallet == null)
+        {
+            var canvas = menuButtons.GetComponentInParent<Canvas>();
+            if (canvas == null)
+                return;
+
+            var frame = new GameObject("Gem Wallet", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            wallet = frame.gameObject;
+            var rt = frame.rectTransform;
+            rt.SetParent(canvas.transform, false);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-36f, -30f);
+            rt.sizeDelta = new Vector2(198f, 60f);
+            frame.sprite = Resources.Load<Sprite>("ShopUI/counter_frame_berry");
+            frame.type = Image.Type.Sliced;
+            frame.pixelsPerUnitMultiplier = 1f;   // 3 canvas units per kit pixel
+            frame.raycastTarget = false;
+
+            var icon = new GameObject("Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            icon.rectTransform.SetParent(rt, false);
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = icon.rectTransform.pivot = new Vector2(0f, 0.5f);
+            icon.rectTransform.anchoredPosition = new Vector2(12f, 0f);
+            icon.rectTransform.sizeDelta = new Vector2(42f, 42f);
+            icon.sprite = Resources.Load<Sprite>("ShopUI/icon_gem");
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+
+            walletText = new GameObject("Count", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            var tr = walletText.rectTransform;
+            tr.SetParent(rt, false);
+            tr.anchorMin = Vector2.zero;
+            tr.anchorMax = Vector2.one;
+            tr.offsetMin = new Vector2(66f, 6f);
+            tr.offsetMax = new Vector2(-12f, -6f);
+            walletText.font = startLabel.font;
+            walletText.fontSize = 64;
+            walletText.alignment = TextAnchor.MiddleLeft;
+            walletText.alignByGeometry = true;
+            walletText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            walletText.color = new Color32(90, 28, 56, 255);
+            walletText.raycastTarget = false;
+            walletText.gameObject.AddComponent<BitmapTextPixelScale>();
+        }
+        walletText.text = GameSession.Gems.ToString();
+        wallet.transform.SetAsLastSibling();
+        wallet.SetActive(true);
     }
 
     private void SetTurnSeconds(string text)
