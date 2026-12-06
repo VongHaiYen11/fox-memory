@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// UI Kit's wood pieces: a titled wood window with a close button, a wood panel holding
 ///   Music    [slider]  70%
 ///   Sound    [slider]  45%
-/// and Save / Back. Changes are heard at once; Save keeps them, Back / X / Esc puts the saved values back.
+/// Changes are heard at once and kept (saved) when the window is closed with X or Esc.
 /// The slider is the kit's slider_wood cut into track, fill and knob (slider_*_wood in Resources/ShopUI).
 public sealed class SettingsMenu : MonoBehaviour
 {
@@ -25,7 +25,6 @@ public sealed class SettingsMenu : MonoBehaviour
     Font font;
     Slider musicSlider, soundSlider;
     Text musicValue, soundValue;
-    float savedMusic, savedSound;
     GameObject previousSelection;
 
     // ------------------------------------------------------------------ bootstrap
@@ -56,30 +55,16 @@ public sealed class SettingsMenu : MonoBehaviour
     public void Open()
     {
         if (window != null) return;
-        savedMusic = GameAudio.MusicLevel;
-        savedSound = GameAudio.SoundLevel;
         Build();
         previousSelection = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
         EventSystem.current?.SetSelectedGameObject(musicSlider.gameObject);   // arrows move the sliders
     }
 
-    void Save()
-    {
-        GameAudio.SaveLevels();
-        Close();
-    }
-
-    /// Back, X or Esc: forget the changes.
-    void Back()
-    {
-        GameAudio.MusicLevel = savedMusic;
-        GameAudio.SoundLevel = savedSound;
-        Close();
-    }
-
+    /// X or Esc: keep the levels as they are now and close.
     void Close()
     {
         if (window == null) return;
+        GameAudio.SaveLevels();
         Destroy(window);
         window = null;
         if (previousSelection && EventSystem.current) EventSystem.current.SetSelectedGameObject(previousSelection);
@@ -89,7 +74,7 @@ public sealed class SettingsMenu : MonoBehaviour
     {
         if (window == null) return;
         var kb = Keyboard.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame) Back();
+        if (kb != null && kb.escapeKey.wasPressedThisFrame) Close();
     }
 
     // ------------------------------------------------------------------ build
@@ -124,15 +109,16 @@ public sealed class SettingsMenu : MonoBehaviour
 
         // Titled wood window: the header band is the top 17 kit pixels.
         var frame = NewImage(root, "Window", Load("window_titled_wood"), new Vector2(0.5f, 0.5f), Vector2.zero,
-            new Vector2(1080f, 592f));
+            new Vector2(1080f, 520f));
         Slice(frame);
         var w = frame.rectTransform;
-        var title = Label(w, "Title", "Settings", 48, TextAnchor.MiddleCenter, HeaderInk);
-        Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -10.5f * Texel), new Vector2(600f, 44f));
+        var title = Label(w, "Title", "Settings", 64, TextAnchor.MiddleCenter, HeaderInk);
+        Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -10.5f * Texel), new Vector2(600f, 60f));
 
-        var close = IconButton(w, "Close", "btn_close_wood", new Vector2(1f, 1f), new Vector2(-24f - 30f, -10.5f * Texel),
-            new Vector2(18f * 3f, 18f * 3f));
-        close.onClick.AddListener(Back);
+        // The kit's 18 px close button at 4 canvas units per kit pixel, like the rest of the window.
+        var close = IconButton(w, "Close", "btn_close_wood", new Vector2(1f, 1f), new Vector2(-20f - 36f, -10.5f * Texel),
+            new Vector2(18f * Texel, 18f * Texel));
+        close.onClick.AddListener(Close);
 
         // Wood panel with the two rows
         var panel = NewImage(w, "Panel", Load("panel_wood"), Vector2.zero, Vector2.zero, Vector2.zero);
@@ -140,22 +126,16 @@ public sealed class SettingsMenu : MonoBehaviour
         var p = panel.rectTransform;
         p.anchorMin = Vector2.zero;
         p.anchorMax = Vector2.one;
-        p.offsetMin = new Vector2(40f, 130f);
+        p.offsetMin = new Vector2(40f, 40f);   // down to the bottom border: no Save / Back row any more
         p.offsetMax = new Vector2(-40f, -96f);
 
         musicSlider = SliderRow(p, 0, "icon_music", new Vector2(10f, 10f), "Music", GameAudio.MusicLevel, out musicValue,
             v => GameAudio.MusicLevel = v);
         soundSlider = SliderRow(p, 1, "icon_sound", new Vector2(11f, 9f), "Sound", GameAudio.SoundLevel, out soundValue,
             v => GameAudio.SoundLevel = v);
-
-        // Save / Back
-        var save = TextButton(w, "Save", new Vector2(-170f, 66f));
-        save.onClick.AddListener(Save);
-        var back = TextButton(w, "Back", new Vector2(170f, 66f));
-        back.onClick.AddListener(Back);
     }
 
-    const float RowTop = 100f, RowPitch = 128f;
+    const float RowTop = 117f, RowPitch = 150f;   // the two rows centred in the 384-unit panel
     const float IconX = 64f, LabelX = 112f, ControlX = 430f, ControlWidth = 380f, ValueRight = 40f;
 
     float RowY(int row) => -RowTop - row * RowPitch;
@@ -222,28 +202,6 @@ public sealed class SettingsMenu : MonoBehaviour
             apply(v / 100f);
         });
         return slider;
-    }
-
-    Button TextButton(RectTransform parent, string text, Vector2 bottomCentre)
-    {
-        var image = NewImage(parent, text, Load("button_wood_normal"), new Vector2(0.5f, 0f), bottomCentre, new Vector2(280f, 84f));
-        Slice(image);
-        image.raycastTarget = true;
-        var button = image.gameObject.AddComponent<Button>();
-        button.targetGraphic = image;
-        button.transition = Selectable.Transition.SpriteSwap;
-        button.spriteState = new SpriteState
-        {
-            highlightedSprite = Load("button_wood_hover"),
-            selectedSprite = Load("button_wood_hover"),
-            pressedSprite = Load("button_wood_pressed"),
-        };
-        var label = Label(image.rectTransform, "Label", text, 48, TextAnchor.MiddleCenter, HeaderInk);
-        label.rectTransform.anchorMin = Vector2.zero;
-        label.rectTransform.anchorMax = Vector2.one;
-        label.rectTransform.offsetMin = new Vector2(8f, 6f);
-        label.rectTransform.offsetMax = new Vector2(-8f, -4f);
-        return button;
     }
 
     Button IconButton(RectTransform parent, string name, string sprite, Vector2 anchor, Vector2 position, Vector2 size)
