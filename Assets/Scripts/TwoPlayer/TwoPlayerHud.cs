@@ -242,15 +242,20 @@ public sealed class TwoPlayerHud : MonoBehaviour
     // ------------------------------------------------------------------ energy
     void BuildEnergyBar(RectTransform root)
     {
-        var row = TopRight("Energy", root, 0f, -EnergyTop, new Vector2(ColumnWidth, BarHeight + 48f));
+        const float rowHeight = BarHeight + 48f;
+        // Shade's portrait on the right, the bar, its bolt and the text moved left of it.
+        const float avatar = GameHUD.AvatarSize + GameHUD.AvatarGap;
+        var row = TopRight("Energy", root, 0f, -EnergyTop, new Vector2(ColumnWidth + avatar, rowHeight));
         energyRow = row.gameObject;
+        GameHUD.Avatar(row, new Vector2(1f, 1f), new Vector2(0f, -rowHeight * 0.5f), "window_mint",
+            "Characters/avatar_shade", "Shade Avatar");
 
         var frame = Img(row, "Energy Bar", Resources.Load<Sprite>(Art + "bar_frame_cream"), new Vector2(1f, 1f),
-            Vector2.zero, new Vector2(BarWidth, BarHeight));
+            new Vector2(-avatar, 0f), new Vector2(BarWidth, BarHeight));
         frame.type = Image.Type.Sliced;
 
         Img(row, "Energy Icon", Resources.Load<Sprite>(Art + "icon_bolt"), new Vector2(1f, 1f),
-            new Vector2(-BarWidth - 22f, -BarHeight * 0.5f), new Vector2(24f, 27f), new Vector2(0.5f, 0.5f));
+            new Vector2(-avatar - BarWidth - 22f, -BarHeight * 0.5f), new Vector2(24f, 27f), new Vector2(0.5f, 0.5f));
 
         energyFill = Img(frame.rectTransform, "Energy Fill", PurpleFillSprite(), Vector2.zero, Vector2.zero, Vector2.zero);
         var fr = energyFill.rectTransform;
@@ -262,7 +267,7 @@ public sealed class TwoPlayerHud : MonoBehaviour
         energyFill.fillMethod = Image.FillMethod.Horizontal;
         energyFill.fillOrigin = (int)Image.OriginHorizontal.Left;
 
-        var backing = Img(row, "Energy Text Panel", null, new Vector2(1f, 1f), new Vector2(0f, -BarHeight - 4f),
+        var backing = Img(row, "Energy Text Panel", null, new Vector2(1f, 1f), new Vector2(-avatar, -BarHeight - 4f),
             new Vector2(BarWidth, 44f));
         Textfield(backing, "berry");
         energyLabel = NewText(backing.rectTransform, "Energy Text", 48, TextAnchor.MiddleCenter, Stretch(8f, -8f));

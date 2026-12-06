@@ -29,6 +29,11 @@ public class GameHUD : MonoBehaviour
     static readonly float BarHeight = 24f * BarScale;
     static readonly float BarInset = 6f * BarScale;
 
+    // 2 Players: Foxy's portrait in a small wood window left of the bars (the bars, counters and boost hint move right).
+    internal const float AvatarSize = 72f;   // kit window at 2 units per kit pixel (12-unit border); 16 px head at 3 units per pixel
+    internal const float AvatarGap = 8f;
+    float barsLeft = SideInset;
+
     Text gemText, pieceText;
     Image bloodFill, bloodTrail, powerFill;
     float shownBlood = -1f, trailBlood = -1f, trailHold;
@@ -50,16 +55,23 @@ public class GameHUD : MonoBehaviour
         scaler.matchWidthOrHeight = 1f;
 
         var font = uiFont;
+        // The 2 Players match is made after the scene's Awake calls, so check its own condition here.
+        if (TwoPlayerSettings.Enabled && FindAnyObjectByType<StoryChapterFinish>() != null)
+        {
+            Avatar(canvasGo.transform, new Vector2(0f, 1f), new Vector2(SideInset, -TopInset - (BarRowPitch + BarHeight) * 0.5f),
+                "window_wood", "Characters/avatar_foxy", "Foxy Avatar");
+            barsLeft = SideInset + AvatarSize + AvatarGap;
+        }
         var bars = new GameObject("Bars", typeof(RectTransform)).GetComponent<RectTransform>();
         bars.SetParent(canvasGo.transform, false);
         bars.anchorMin = bars.anchorMax = bars.pivot = new Vector2(0f, 1f);
-        bars.anchoredPosition = new Vector2(SideInset, -TopInset);
+        bars.anchoredPosition = new Vector2(barsLeft, -TopInset);
         bars.sizeDelta = new Vector2(BarIconWidth + BarWidth, BarRowPitch + BarHeight);
         bloodFill = Bar(bars, "Blood", Resources.Load<Sprite>("ShopUI/icon_heart"), "ShopUI/bar_hp_full", 0, out bloodTrail);
         powerFill = Bar(bars, "Power", cherryIcon, "ShopUI/bar_xp_full", 1, out _);
         BoostHint(bars, font);
 
-        float countersX = SideInset + BarIconWidth + BarWidth + BlockGap;
+        float countersX = barsLeft + BarIconWidth + BarWidth + BlockGap;
         gemText = Counter(canvasGo.transform, gemIcon, countersX, "Gems", font, "berry", new Color32(90, 28, 56, 255));
 
         // Story chapters only (they end at a StoryChapterFinish); Endless has no puzzle pieces.
@@ -69,7 +81,7 @@ public class GameHUD : MonoBehaviour
 
     void BuildPieceCounter(Transform canvas, Font font)
     {
-        float x = SideInset + BarIconWidth + BarWidth + BlockGap + CounterPitch;
+        float x = barsLeft + BarIconWidth + BarWidth + BlockGap + CounterPitch;
         pieceText = Counter(canvas, Resources.Load<Sprite>("ShopUI/item_puzzle"), x, "Pieces", font, "mint",
             new Color32(31, 74, 53, 255));
 
@@ -108,6 +120,33 @@ public class GameHUD : MonoBehaviour
         message.raycastTarget = false;
         message.gameObject.AddComponent<BitmapTextPixelScale>();
         banner.gameObject.SetActive(false);
+    }
+
+    /// A character portrait: a small kit window (window_wood / window_mint, sliced at 2 units per kit pixel like
+    /// the bars) with the 16 px head inside at 3 units per pixel. `anchor` is the corner it hangs from; `position` its outer edge, vertically its centre.
+    internal static Image Avatar(Transform parent, Vector2 anchor, Vector2 position, string slot, string head, string name)
+    {
+        var frame = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        var rt = frame.rectTransform;
+        rt.SetParent(parent, false);
+        rt.anchorMin = rt.anchorMax = anchor;
+        rt.pivot = new Vector2(anchor.x, 0.5f);
+        rt.anchoredPosition = position;
+        rt.sizeDelta = new Vector2(AvatarSize, AvatarSize);
+        frame.sprite = Resources.Load<Sprite>("ShopUI/" + slot);
+        frame.type = Image.Type.Sliced;
+        frame.pixelsPerUnitMultiplier = 1.5f;   // the 48 px kit edition: 3 px per kit pixel -> 2 canvas units
+        frame.raycastTarget = false;
+
+        var face = new GameObject("Head", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        face.rectTransform.SetParent(rt, false);
+        face.rectTransform.anchorMin = face.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        face.rectTransform.sizeDelta = new Vector2(48f, 48f);
+        face.sprite = Resources.Load<Sprite>(head);
+        face.preserveAspect = true;
+        face.raycastTarget = false;
+        face.enabled = face.sprite != null;
+        return frame;
     }
 
     void OnEnable() { GameSession.Changed += Refresh; Refresh(); }
