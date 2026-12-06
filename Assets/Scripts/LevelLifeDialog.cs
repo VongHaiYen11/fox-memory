@@ -75,7 +75,7 @@ public sealed class LevelLifeDialog : MonoBehaviour
         ResetCursor();
         MatchQuitLayout();
         heading.text = "You died!";
-        heading.fontSize = 88;
+        heading.fontSize = 96;
         heading.rectTransform.anchoredPosition = new Vector2(0f, -52f);
         message.gameObject.SetActive(false);
         leftLabel.text = "Back to Menu";
@@ -127,19 +127,18 @@ public sealed class LevelLifeDialog : MonoBehaviour
         var rect = (RectTransform)button.transform;
         rect.anchorMin = new Vector2(left, rect.anchorMin.y);
         rect.anchorMax = new Vector2(right, rect.anchorMax.y);
-        label.fontSize = 56;
-        label.GetComponent<BitmapTextPixelScale>().SetHalfSteps(true);
+        label.fontSize = 48;
     }
 
     private void Navigate(int buildIndex)
     {
-        if (buildIndex < 0)
+        if (buildIndex < 0 && buildIndex != gameObject.scene.buildIndex)
             return;
 
         // Giving up (or restarting) after dying loses the gems collected in this attempt.
         GameSession.DiscardPendingGems();
         ResumeTime();
-        SceneManager.LoadScene(buildIndex);
+        SceneReload.Load(buildIndex);
     }
 
     private void OnReviveHover()
