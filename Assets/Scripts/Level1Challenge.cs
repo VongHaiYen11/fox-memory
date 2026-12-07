@@ -230,7 +230,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
             return;
         if (GameSession.PuzzlePieces < RequiredPieces)
         {
-            HelperDialog.Show(string.Format(HelperScript.NotYet, GameSession.PuzzlePieces, RequiredPieces));
+            HelperDialog.Show(string.Format(HelperScript.Chapter1GateWarning, GameSession.PuzzlePieces, RequiredPieces));
             return;
         }
         if (!missionShown)

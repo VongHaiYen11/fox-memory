@@ -18,6 +18,7 @@ public sealed class StoryChapterFinish : MonoBehaviour
     {
         if (chapter == 1)
         {
+            EagleGate.GetOrCreate(this);
             drawing = gameObject.AddComponent<Level1Challenge>();
             drawing.SetTheme(DialogTheme);
             drawing.PlaceHints();

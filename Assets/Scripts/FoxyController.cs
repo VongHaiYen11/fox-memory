@@ -905,7 +905,7 @@ public class FoxyController : MonoBehaviour
         // Sword: every enemy Foxy touches dies with its normal death effect.
         if (HasSword)
         {
-            enemy.Stomp();
+            if (enemy.CanBeDefeated) enemy.Stomp();
             return;
         }
 
@@ -914,7 +914,7 @@ public class FoxyController : MonoBehaviour
             : col.bounds.min.y >= c.collider.bounds.max.y - 0.3f;
         if (fromFeet && velocityBeforePhysics.y * GravitySign <= 0.5f)
         {
-            enemy.Stomp();
+            if (enemy.CanBeDefeated) enemy.Stomp();
             jumping = jumpHeld;   // holding Jump gives a higher bounce
             if (!IsFlying)
                 rb.gravityScale = gravityScale * GravitySign;
@@ -924,7 +924,8 @@ public class FoxyController : MonoBehaviour
         else
         {
             float side = Mathf.Sign(transform.position.x - enemy.transform.position.x);
-            TakeDamage(enemy.Damage, side == 0 ? -facing : side);
+            if (enemy.HarmsPlayer)
+                TakeDamage(enemy.Damage, side == 0 ? -facing : side);
         }
     }
 
@@ -953,6 +954,19 @@ public class FoxyController : MonoBehaviour
         rb.linearVelocity = new Vector2(side * knockback.x, knockback.y * GravitySign);
         velocityBeforePhysics = rb.linearVelocity;
         facing = side > 0 ? -1 : 1;   // face the thing that hit us
+    }
+
+    /// A knockback that takes no blood and sets no hurt stun or blink (the chapter-1 eagle's warning barge).
+    /// Lives in FixedUpdate, so the movement code below it still has the final say on speed and jumping.
+    public void Shove(float side, float knockbackX, float knockbackY)
+    {
+        if (dead || Time.timeScale <= 0f || frozen) return;
+        EndClimb();
+        jumping = false;
+        if (!IsFlying)
+            rb.gravityScale = gravityScale * GravitySign;
+        rb.linearVelocity = new Vector2(side * knockbackX, knockbackY * GravitySign);
+        velocityBeforePhysics = rb.linearVelocity;
     }
 
     public void Die()

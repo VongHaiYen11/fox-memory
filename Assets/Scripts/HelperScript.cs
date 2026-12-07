@@ -33,6 +33,14 @@ public static class HelperScript
     /// Reaching the house without all the puzzle pieces (every chapter).
     public const string NotYet = "Not yet, Foxy! You have {0}/{1} puzzle pieces. Go back and find the rest.";
 
+    /// Chapter 1 gatekeeper: spoken once when the eagle first shoves Foxy back from the house.
+    public const string Chapter1GateWarning =
+        "That eagle guards the house, Foxy! You have {0}/{1} puzzle pieces, and it will only let you in with all of them. Go back and find the rest.";
+
+    /// Chapter 1 gatekeeper: spoken when the fourth piece opens the gate.
+    public const string Chapter1GateOpen =
+        "Good job, Foxy! All 4 puzzle pieces are yours. The eagle will let you in now.";
+
     public const string Chapter1Mission =
         "You found all 4 pieces! Here is your real mission: tell me what you can see in this picture.";
 

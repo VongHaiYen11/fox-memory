@@ -19,6 +19,12 @@ public abstract class EnemyBase : MonoBehaviour
 
     /// Blood this enemy takes from Foxy per hit.
     public int Damage => damageOverride > 0 ? damageOverride : DefaultDamage;
+
+    /// False for gatekeepers (the chapter-1 eagle): touching them never takes blood; they push Foxy instead.
+    public virtual bool HarmsPlayer => true;
+
+    /// False for gatekeepers: stomping or the sword cannot defeat them.
+    public virtual bool CanBeDefeated => true;
     protected virtual int DefaultDamage => 20;
 
     public bool IsDead { get; private set; }
@@ -74,7 +80,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     public virtual void Stomp()
     {
-        if (IsDead) return;
+        if (IsDead || !CanBeDefeated) return;
         IsDead = true;
         GameAudio.Play(Sfx.Explosion);
         Died?.Invoke(this);
