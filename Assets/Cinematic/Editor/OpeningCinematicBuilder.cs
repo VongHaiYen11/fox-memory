@@ -141,16 +141,9 @@ public static class OpeningCinematicBuilder
             sparkle = Enumerable.Range(0, 4).Select(i => LoadSprite($"Assets/misc/fx/sparkle_{i}.png")).ToArray(),
             pickupBurst = Frames("Assets/Sunny-land-files/Assets/Misc/Sunnyland FX/Sprites/item-feedback"),
 
-            drawing = AssetDatabase.LoadAssetAtPath<Texture2D>(ui + "level1_drawing.jpg"),
             rose = LoadSprite("Assets/misc/rose_20.png"),
-            roseGlow = LoadSprite("Assets/misc/fx/rose_20_glow.png"),
-            woodFrame = LoadSprite(ui + "window_wood.png"),
-            creamPaper = LoadSprite(ui + "window_cream.png"),
 
             font = AssetDatabase.LoadAssetAtPath<Font>(ui + "Monogram Bitmap.fontsettings"),
-            skipArrow = LoadSprite(ui + "btn_arrow_right_slate_normal.png"),
-            skipArrowHover = LoadSprite(ui + "btn_arrow_right_slate_hover.png"),
-            skipArrowPressed = LoadSprite(ui + "btn_arrow_right_slate_pressed.png"),
         };
 
         foreach (var field in typeof(OpeningCinematicArt).GetFields())

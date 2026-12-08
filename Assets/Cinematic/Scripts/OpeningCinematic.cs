@@ -11,11 +11,14 @@ using static CinematicUI;
 ///   1  A Forgotten World    0 - 8 s   stars light up over the night sky, the clouds drift
 ///   2  The Lost Memories    8 - 18 s  Sunny Land, Forest and Field fade away, leaving glowing fragments
 ///   3  The Little Fox      18 - 28 s  a night field; Foxy walks up to the one fragment left
-///   4  A Journey Begins    28 - 38 s  Foxy touches it: the Drawing, the Rose, the Golden Wheat
+///   4  A Journey Begins    28 - 38 s  Foxy touches it: three vague memories flash side by side for ~2 s
+///                                     (a sketch on torn paper, a flower silhouette, golden wheat glints) and
+///                                     dissolve into light; nothing that gives away a chapter's clues
 ///   5  The Beginning       38 - 47 s  Foxy faces the horizon, the camera pulls back, title
 /// Any key / button (or the arrow at the bottom right) skips to the title card; on the title card any key
 /// opens the main menu. It plays by itself only on the first launch (saved once the title card shows); after
-/// that, launching goes straight to the menu, and the play button in Game Modes replays it (PlayFromMenu). Everything is built at runtime on one canvas from the existing art (OpeningCinematicArt).
+/// that, launching goes straight to the menu, and the play button in Game Modes replays it (PlayFromMenu).
+/// Everything is built at runtime on one canvas from the existing art (OpeningCinematicArt).
 /// Times are seconds from the start of the scene, which is also the start of the song.
 public class OpeningCinematic : MonoBehaviour
 {
@@ -57,6 +60,10 @@ public class OpeningCinematic : MonoBehaviour
     const float FaintGlow = 0.18f, HeroGlow = 0.35f;
     const float HorizonAlpha = 0.4f;
     static readonly Vector2 EndFocus = new Vector2(0f, 20f);
+    const float MemoryY = 130f;                       // the three flashback memories, above Foxy's head
+    const float MemoryAlpha = 0.72f;                  // slightly see-through, like remembering
+    static readonly Color PaperLight = new Color32(255, 236, 200, 255);
+    static readonly Color FlowerLight = new Color32(255, 200, 214, 255);
     const float EndZoom = 0.92f;
 
     enum FoxPose { Hidden, Idle, Run, LookUp }
@@ -76,6 +83,15 @@ public class OpeningCinematic : MonoBehaviour
         public Image image;
         public Vector2 position, velocity;
         public float born, life, phase;
+        public Color color;
+    }
+
+    class Memory
+    {
+        public CanvasGroup group;
+        public Vector2 home, size;
+        public Color light;
+        public float phase;
     }
 
     class Star
@@ -92,11 +108,12 @@ public class OpeningCinematic : MonoBehaviour
 
     // Built objects
     RectTransform stage, fragmentLayer, moteLayer, bottomBar, topBar;
-    Image sky, cloudsFar, cloudsNear, horizonGlow, fox, foxGlow, flash, fade, memoryDim;
-    CanvasGroup nearClouds, ground, memories, titleGroup, skipGroup;
+    Image sky, cloudsFar, cloudsNear, horizonGlow, fox, foxGlow, flash, fade, skipChevron;
+    CanvasGroup nearClouds, ground, titleGroup, skipGroup;
     Landscape sunny, forest, field;
-    CanvasGroup[] cards;
-    Text subtitle, caption, title, tagline, prompt;
+    Memory[] memories;
+    readonly List<(Image image, float phase)> glints = new List<(Image, float)>();
+    Text subtitle, title, tagline, prompt;
     readonly List<Fragment> fragments = new List<Fragment>();
     readonly List<Mote> motes = new List<Mote>();
     readonly List<Star> stars = new List<Star>();
@@ -184,12 +201,26 @@ public class OpeningCinematic : MonoBehaviour
         yield return Until(29.2f);
         TouchFragment();
 
-        yield return Until(29.5f);
-        Run(Tween(0.6f, t => memories.alpha = t));
-        yield return ShowCard(0, OpeningCinematicScript.DrawingCaption, 29.5f, 32.3f);
-        yield return ShowCard(1, OpeningCinematicScript.RoseCaption, 32.3f, 34.9f);
-        yield return ShowCard(2, OpeningCinematicScript.WheatCaption, 34.9f, 37.5f);
-        Run(Tween(0.7f, t => memories.alpha = 1f - t));
+        // Three fleeting memories at once, small and see-through, for about two seconds...
+        yield return Until(29.6f);
+        foreach (var memory in memories)
+        {
+            var m = memory;
+            var rt = (RectTransform)m.group.transform;
+            Run(Tween(0.6f, t =>
+            {
+                m.group.alpha = MemoryAlpha * t;
+                rt.localScale = Vector3.one * Mathf.Lerp(0.9f, 1f, t);
+            }));
+        }
+
+        // ...then they break up into light, and the focus comes back to Foxy.
+        yield return Until(31.7f);
+        foreach (var memory in memories)
+            Dissolve(memory);
+        yield return Until(32.2f);
+        pose = FoxPose.Idle;
+        Run(CameraTo(new Vector2(FoxEndX, -140f), 1.2f, 5.5f));
 
         // ---- 5  The Beginning: Foxy faces the horizon, the sky warms, the camera pulls back
         yield return Until(38f);
@@ -225,22 +256,18 @@ public class OpeningCinematic : MonoBehaviour
         });
     }
 
-    IEnumerator ShowCard(int index, string text, float from, float to)
+    /// A memory breaks into small lights in its own colour that drift up and fade, and is gone.
+    void Dissolve(Memory memory)
     {
-        yield return Until(from);
-        var card = cards[index];
-        caption.text = text;
-        Run(Tween(0.5f, t =>
+        var group = memory.group;
+        float from = group.alpha;
+        Run(Tween(0.25f, t => group.alpha = from * (1f - t), ease: false));
+        for (int i = 0; i < 14; i++)
         {
-            card.alpha = t;
-            caption.color = WithAlpha(Cream, t);
-            for (int i = 0; i < index; i++) cards[i].alpha = Mathf.Min(cards[i].alpha, 1f - t);
-        }));
-        var rt = (RectTransform)card.transform;
-        Run(Tween(to - from + 0.5f, t => rt.localScale = Vector3.one * (1f + 0.04f * t), ease: false));
-        yield return Until(to - 0.35f);
-        Run(Tween(0.35f, t => caption.color = WithAlpha(Cream, 1f - t)));
-        yield return Until(to);
+            var at = memory.home + new Vector2(Range(-0.5f, 0.5f) * memory.size.x, Range(-0.5f, 0.5f) * memory.size.y);
+            var away = (at - memory.home).normalized * Range(20f, 60f) + new Vector2(0f, Range(30f, 80f));
+            SpawnMote(at, away, Range(1.1f, 1.8f), memory.light);
+        }
     }
 
     void TouchFragment()
@@ -258,8 +285,8 @@ public class OpeningCinematic : MonoBehaviour
             float angle = i * Mathf.PI * 2f / 10f;
             SpawnMote(at, new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * Range(90f, 160f), 1.4f);
         }
-        Run(Tween(0.2f, t => flash.color = WithAlpha(Color.white, 0.7f * t), ease: false));
-        Run(Delay(0.2f, Tween(0.7f, t => flash.color = WithAlpha(Color.white, 0.7f * (1f - t)))));
+        Run(Tween(0.2f, t => flash.color = WithAlpha(Color.white, 0.45f * t), ease: false));
+        Run(Delay(0.2f, Tween(0.6f, t => flash.color = WithAlpha(Color.white, 0.45f * (1f - t)))));
         Run(Tween(1.5f, t => foxGlow.color = WithAlpha(FragmentLight, 0.35f * t)));
     }
 
@@ -298,6 +325,12 @@ public class OpeningCinematic : MonoBehaviour
         UpdateMotes();
         UpdateFox();
         UpdateSubtitle();
+        foreach (var m in memories)
+            m.group.transform.localPosition = m.home + new Vector2(0f, Mathf.Round(Mathf.Sin(Time.time * 1.4f + m.phase) * 2f) * 2f);
+        foreach (var (image, phase) in glints)
+            image.color = WithAlpha(Gold, 0.35f + 0.65f * (0.5f + 0.5f * Mathf.Sin(Time.time * 3f + phase)));
+        // The skip chevron steps one art pixel to the right and back: "next".
+        skipChevron.rectTransform.anchoredPosition = new Vector2(Time.time % 1.2f < 0.6f ? 0f : Px, 0f);
         foreach (var (rt, home, phase) in swaying)
             rt.anchoredPosition = home + new Vector2(Mathf.Round(Mathf.Sin(Time.time * 1.6f + phase) * 1.5f) * 2f, 0f);
 
@@ -324,7 +357,7 @@ public class OpeningCinematic : MonoBehaviour
         nearClouds.alpha = 0f;
         foreach (var scene in new[] { sunny, forest, field }) scene.group.alpha = 0f;
         ground.alpha = 1f;
-        memories.alpha = 0f;
+        foreach (var m in memories) m.group.alpha = 0f;
         flash.color = Color.clear;
         horizonGlow.color = WithAlpha(WarmLight, HorizonAlpha);
         foxGlow.color = WithAlpha(FragmentLight, 0.35f);
@@ -433,7 +466,7 @@ public class OpeningCinematic : MonoBehaviour
             m.position += m.velocity * Time.deltaTime;
             m.image.rectTransform.anchoredPosition = m.position + new Vector2(Mathf.Sin(age * 2f + m.phase) * 10f, 0f);
             float t = age / m.life;
-            m.image.color = WithAlpha(FragmentLight, Mathf.Min(1f, t * 5f) * (1f - t));
+            m.image.color = WithAlpha(m.color, Mathf.Min(1f, t * 5f) * (1f - t));
             if (art.sparkle != null && art.sparkle.Length > 0)
                 m.image.sprite = art.sparkle[(int)(age * 8f + m.phase) % art.sparkle.Length];
         }
@@ -493,11 +526,14 @@ public class OpeningCinematic : MonoBehaviour
         });
     }
 
-    void SpawnMote(Vector2 at, Vector2 velocity, float life)
+    void SpawnMote(Vector2 at, Vector2 velocity, float life) => SpawnMote(at, velocity, life, FragmentLight);
+
+    void SpawnMote(Vector2 at, Vector2 velocity, float life, Color color)
     {
         var image = Art(moteLayer, "Light", art.sparkle != null && art.sparkle.Length > 0 ? art.sparkle[0] : null, at);
         image.color = Color.clear;
-        motes.Add(new Mote { image = image, position = at, velocity = velocity, born = Time.time, life = life, phase = Range(0f, 6.28f) });
+        motes.Add(new Mote { image = image, position = at, velocity = velocity, born = Time.time, life = life,
+            phase = Range(0f, 6.28f), color = color });
     }
 
     Fragment Nearest(Vector2 point)
@@ -602,19 +638,14 @@ public class OpeningCinematic : MonoBehaviour
 
         fragmentLayer = NewRect(stage, "Fragments", Vector2.zero, Vector2.zero);
         fox = NewImage(stage, "Foxy", null, new Vector2(FoxStartX, GroundY), new Vector2(132f, 128f));
+        BuildMemories(NewRect(stage, "Memories", Vector2.zero, Vector2.zero));
         moteLayer = NewRect(stage, "Lights", Vector2.zero, Vector2.zero);
-
-        // Scene 4 memory cards (fixed on screen, over a dimmed stage)
-        memories = Group(root, "Memories", 0f);
-        memoryDim = Block(memories.transform, "Dim", new Color(0f, 0f, 0f, 0.55f));
-        cards = new[] { BuildDrawingCard(memories.transform), BuildRoseCard(memories.transform), BuildWheatCard(memories.transform) };
 
         flash = Block(root, "Flash", Color.clear);
 
-        // Letterbox bars: subtitles, card captions, the prompt and the skip arrow sit on them
+        // Letterbox bars: subtitles, the prompt and the skip chevron sit on the bottom one
         topBar = Bar(root, "Top Bar", top: true);
         bottomBar = Bar(root, "Bottom Bar", top: false);
-        caption = Label(topBar, "Caption", art.font, "", 48, Vector2.zero, new Vector2(1600f, 60f), Color.clear);
         subtitle = Label(bottomBar, "Subtitle", art.font, "", 48, Vector2.zero, new Vector2(1700f, 60f), Color.clear);
 
         // Title card
@@ -643,7 +674,8 @@ public class OpeningCinematic : MonoBehaviour
         return bar;
     }
 
-    /// The kit's slate arrow at the bottom right: clicking it skips like any key does.
+    /// A plain pixel ">" at the bottom right: clicking it skips like any key does. The hit area is larger
+    /// than the chevron so it is easy to click.
     void BuildSkipArrow()
     {
         skipGroup = Group(bottomBar, "Skip", 1f, fill: false);
@@ -651,16 +683,29 @@ public class OpeningCinematic : MonoBehaviour
         skipGroup.blocksRaycasts = true;
         var rt = (RectTransform)skipGroup.transform;
         rt.anchorMin = rt.anchorMax = new Vector2(1f, 0.5f);
-        rt.anchoredPosition = new Vector2(-96f, 0f);
+        rt.anchoredPosition = new Vector2(-90f, 0f);
 
-        const float size = 18f * Px;   // 18 kit pixels, 4 units each
-        var arrow = NewImage(rt, "Arrow", art.skipArrow, Vector2.zero, new Vector2(size, size));
-        arrow.raycastTarget = true;
-        var button = arrow.gameObject.AddComponent<Button>();
-        button.targetGraphic = arrow;
+        var hit = NewImage(rt, "Hit Area", null, Vector2.zero, new Vector2(96f, 96f));
+        hit.enabled = true;
+        hit.color = Color.clear;
+        hit.raycastTarget = true;
+        skipChevron = Art(rt, "Chevron", CinematicPixelArt.Chevron, Vector2.zero);
+        skipChevron.color = Cream;
+
+        var button = hit.gameObject.AddComponent<Button>();
+        button.targetGraphic = skipChevron;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
-        button.transition = Selectable.Transition.SpriteSwap;
-        button.spriteState = new SpriteState { highlightedSprite = art.skipArrowHover, pressedSprite = art.skipArrowPressed };
+        button.transition = Selectable.Transition.ColorTint;
+        button.colors = new ColorBlock
+        {
+            normalColor = new Color(1f, 1f, 1f, 0.6f),
+            highlightedColor = Color.white,
+            pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f),
+            selectedColor = new Color(1f, 1f, 1f, 0.6f),
+            disabledColor = new Color(1f, 1f, 1f, 0.3f),
+            colorMultiplier = 1f,
+            fadeDuration = 0.1f,
+        };
         button.onClick.AddListener(Skip);
     }
 
@@ -696,77 +741,39 @@ public class OpeningCinematic : MonoBehaviour
         BuildGround(parent, Color.white, wheatColor, 22, sway: true, into: into);
     }
 
-    // ---- the three memory cards: a wood frame around a 1200 x 720 picture
+    // ---- Scene 4: three vague memories side by side over Foxy. Only symbols, never the chapters' clues:
+    //      a sketch scrap on torn paper, a flower silhouette, golden wheat silhouettes with glints.
 
-    RectTransform Card(Transform parent, string name, out CanvasGroup group)
+    void BuildMemories(RectTransform parent)
     {
-        group = Group(parent, name, 0f, fill: false);
-        var rt = (RectTransform)group.transform;
-        rt.anchoredPosition = new Vector2(0f, 10f);
-        var frame = NewImage(rt, "Frame", art.woodFrame, Vector2.zero, new Vector2(1248f, 768f));
-        frame.type = UnityEngine.UI.Image.Type.Sliced;
-        frame.pixelsPerUnitMultiplier = 0.75f;   // kit art is 3 px per kit pixel -> 4 canvas units, like the rest
-        var picture = NewRect(rt, "Picture", Vector2.zero, new Vector2(1200f, 720f));
-        picture.gameObject.AddComponent<RectMask2D>();
-        return picture;
-    }
+        var sketch = NewMemory(parent, "Memory: Paper", -330f, PaperLight);
+        Art(sketch.group.transform, "Paper", CinematicPixelArt.OldPaperSketch(), Vector2.zero);
 
-    CanvasGroup BuildDrawingCard(Transform parent)
-    {
-        var picture = Card(parent, "The Drawing", out var group);
-        var paper = NewImage(picture, "Paper", art.creamPaper, Vector2.zero, new Vector2(1200f, 720f));
-        paper.type = UnityEngine.UI.Image.Type.Sliced;
-        paper.pixelsPerUnitMultiplier = 0.75f;
-        if (art.drawing != null)
+        var flower = NewMemory(parent, "Memory: Flower", FoxEndX, FlowerLight);
+        Art(flower.group.transform, "Flower", CinematicPixelArt.Silhouette(art.rose), Vector2.zero, 5f).color = FlowerLight;
+
+        // The wheat tiles' own stalks, washed in gold (a flat silhouette of these dense clumps reads as a block).
+        var wheat = NewMemory(parent, "Memory: Wheat", 410f, Gold);
+        Art(wheat.group.transform, "Wheat", art.wheatTall, new Vector2(-30f, 4f)).color = Gold;
+        Art(wheat.group.transform, "Wheat", art.wheatShort, new Vector2(34f, -8f)).color = Gold;
+        for (int i = 0; i < 6; i++)
         {
-            var drawing = NewRect(picture, "Drawing", Vector2.zero, new Vector2(art.drawing.width, art.drawing.height) * 2f)
-                .gameObject.AddComponent<RawImage>();
-            drawing.texture = art.drawing;
-            drawing.raycastTarget = false;
+            var glint = Art(wheat.group.transform, "Glint", art.sparkle != null && art.sparkle.Length > 0 ? art.sparkle[i % art.sparkle.Length] : null,
+                new Vector2(Mathf.Round(Range(-80f, 80f) / Px) * Px, Mathf.Round(Range(-50f, 70f) / Px) * Px));
+            glints.Add((glint, i * 1.1f));
         }
-        return group;
+
+        memories = new[] { sketch, flower, wheat };
     }
 
-    CanvasGroup BuildRoseCard(Transform parent)
+    Memory NewMemory(RectTransform parent, string name, float x, Color light)
     {
-        var picture = Card(parent, "The Rose", out var group);
-        Art(picture, "Forest", art.forestBack, Vector2.zero).color = new Color32(214, 236, 226, 255);
-        NewImage(picture, "Light", Glow, new Vector2(0f, -10f), new Vector2(620f, 620f)).color = new Color32(255, 214, 190, 110);
-        Art(picture, "Rose Glow", art.roseGlow, Vector2.zero, 12f);
-        Art(picture, "Rose", art.rose, Vector2.zero, 12f);
-        for (int i = 0; i < 8; i++)
-        {
-            float angle = i * Mathf.PI * 2f / 8f + 0.3f;
-            var image = Art(picture, "Sparkle", art.sparkle != null && art.sparkle.Length > 0 ? art.sparkle[0] : null,
-                new Vector2(Mathf.Cos(angle) * 230f, Mathf.Sin(angle) * 200f));
-            stars.Add(new Star { image = image, appearAt = 0f, phase = i * 0.8f });
-        }
-        return group;
-    }
-
-    CanvasGroup BuildWheatCard(Transform parent)
-    {
-        var picture = Card(parent, "Golden Wheat", out var group);
-        if (art.fieldSunset != null)
-            foreach (var layer in art.fieldSunset)
-                Art(picture, "Sunset", layer, new Vector2(0f, 180f));
-        NewImage(picture, "Sun", Glow, new Vector2(0f, 40f), new Vector2(1400f, 800f)).color = new Color32(255, 200, 120, 80);
-
-        // A field of wheat: three staggered rows of the Field wheat tiles on one row of ground
-        const float groundTop = -288f;
-        float tile = 18f * Px;
-        var gold = new Color32(255, 226, 150, 255);
-        for (int row = 2; row >= 0; row--)
-            for (float x = -640f + row * tile * 0.5f; x <= 640f; x += tile)
-            {
-                var sprite = (Mathf.RoundToInt(x / tile) + row) % 3 == 0 ? art.wheatShort : art.wheatTall;
-                var image = Art(picture, "Wheat", sprite, new Vector2(x, groundTop + tile * 0.5f + row * 28f));
-                image.color = Color.Lerp(gold, Color.white, row * 0.25f);
-                swaying.Add((image.rectTransform, image.rectTransform.anchoredPosition, x * 0.01f + row));
-            }
-        for (float x = -648f; x <= 648f; x += tile)
-            Art(picture, "Ground", art.groundTop, new Vector2(x, groundTop - tile * 0.5f));
-        return group;
+        var group = Group(parent, name, 0f, fill: false);
+        var memory = new Memory { group = group, home = new Vector2(x, MemoryY), size = new Vector2(150f, 120f), light = light,
+            phase = x * 0.01f };
+        group.transform.localPosition = memory.home;
+        NewImage(group.transform, "Light", Glow, Vector2.zero, new Vector2(220f, 190f)).color = WithAlpha(light, 0.12f);
+        return memory;
     }
 
     // =================================================================== tween helpers

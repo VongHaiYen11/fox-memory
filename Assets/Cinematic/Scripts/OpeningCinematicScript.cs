@@ -26,11 +26,6 @@ public static class OpeningCinematicScript
         new Cue(42.5f, 46.5f, "But the memories we treasure never truly disappear."),
     };
 
-    /// Captions over the three memory cards in Scene 4.
-    public const string DrawingCaption = "The Drawing";
-    public const string RoseCaption = "The Rose";
-    public const string WheatCaption = "Golden Wheat";
-
     public const string Title = "The Fox Memory";
     public const string Tagline = "Every memory tells a story.";
     public const string Continue = "Press any key to continue";

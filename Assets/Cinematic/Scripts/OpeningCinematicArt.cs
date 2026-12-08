@@ -34,16 +34,9 @@ public class OpeningCinematicArt
     public Sprite[] sparkle;
     public Sprite[] pickupBurst;
 
-    [Header("Memory cards")]
-    public Texture2D drawing;
+    [Header("Memory flashback (shown only as silhouettes)")]
     public Sprite rose;
-    public Sprite roseGlow;
-    public Sprite woodFrame;
-    public Sprite creamPaper;
 
     [Header("UI")]
     public Font font;
-    public Sprite skipArrow;
-    public Sprite skipArrowHover;
-    public Sprite skipArrowPressed;
 }
