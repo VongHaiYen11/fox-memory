@@ -97,6 +97,8 @@ public class FoxyController : MonoBehaviour
     public bool IsInvulnerable => invulnerableTimer > 0f;
     /// Two-player mode: frozen in place (mid-air too) while the villain builds.
     public bool IsFrozen => frozen;
+    /// The green potion's turn-over animation is playing (drawn by a child copy of the sprite).
+    public bool IsTurning => turnTimer > 0f;
 
     [Header("Shop power-ups")]
     [Tooltip("Up/down speed while the red potion makes Foxy fly.")]
@@ -231,6 +233,7 @@ public class FoxyController : MonoBehaviour
         }
 
         GameSession.Reset(maxBlood);
+        if (!GetComponent<FoxyFeel>()) gameObject.AddComponent<FoxyFeel>();   // dust, squash & stretch, hurt shake
     }
 
     void OnEnable() { actions?.FindActionMap("Player", false)?.Enable(); }
