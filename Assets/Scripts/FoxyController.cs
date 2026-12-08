@@ -57,9 +57,9 @@ public class FoxyController : MonoBehaviour
     public float hurtStunTime = 0.45f;
     public float invulnerableTime = 1.4f;
     public float fallDeathY = -4f;
-    [Tooltip("Blood lost when Foxy falls into a pit. Foxy then respawns where they last stood. " +
-             "0 keeps the old behaviour: the fall is fatal at once.")]
-    public int fallDamage = 20;
+    [Tooltip("Share of the full blood bar lost when Foxy falls into a pit (0.5 = half). Foxy then goes back to " +
+             "the last checkpoint (or the start). With no more blood than that left, the fall is fatal.")]
+    [Range(0f, 1f)] public float fallDamageShare = 0.5f;
     public float respawnDelay = 1.2f;
     [Tooltip("Safety cap (seconds) while waiting for the death pose; the dialog opens as soon as the clip finishes.")]
     public float deathPoseTime = 2f;
@@ -127,6 +127,8 @@ public class FoxyController : MonoBehaviour
     Rigidbody2D rb;
     LevelLifeDialog lifeDialog;
     Vector2 lastGroundedPosition;
+    Vector2 startPosition, checkpointPosition;   // where a pit fall sends Foxy back to
+    bool hasStartPosition, hasCheckpoint;
     Vector2 revivePosition;
     CapsuleCollider2D col;
     Animator anim;
@@ -342,19 +344,31 @@ public class FoxyController : MonoBehaviour
         if (transform.position.y < fallDeathY && !IsFlying)
         {
             // While blinking Foxy is unhurtable: put them back but take no second hit.
-            if (!IsInvulnerable)
-                TakePitDamage();
-            ReturnFromFall();
+            if (IsInvulnerable || TakePitDamage())
+                ReturnFromFall();
         }
 
         UpdateInvulnerability(Time.deltaTime);
         UpdateAnimator();
     }
 
-    /// Puts Foxy back on the last ledge they stood on, with a clean body state (used by pit falls).
+    /// Blood a pit fall costs: Fall Damage Share of the full bar.
+    public int FallDamage => Mathf.CeilToInt(maxBlood * fallDamageShare);
+
+    /// Where a pit fall (or a revive after a fatal one) puts Foxy: the last checkpoint reached, else the start.
+    public Vector2 RespawnPoint => hasCheckpoint ? checkpointPosition : hasStartPosition ? startPosition : lastGroundedPosition;
+
+    /// A checkpoint was reached: pit falls bring Foxy back to `feet` from now on.
+    public void SetCheckpoint(Vector2 feet)
+    {
+        checkpointPosition = feet;
+        hasCheckpoint = true;
+    }
+
+    /// Puts Foxy back on the last checkpoint (or the start), with a clean body state (used by pit falls).
     void ReturnFromFall()
     {
-        rb.position = lastGroundedPosition;
+        MoveTo(RespawnPoint);
         rb.linearVelocity = Vector2.zero;
         velocityBeforePhysics = Vector2.zero;
         coyoteTimer = jumpBufferTimer = 0f;
@@ -362,6 +376,14 @@ public class FoxyController : MonoBehaviour
         airBoost = false;
         airJumpsLeft = maxAirJumps;
         grounded = false;
+    }
+
+    /// Teleports Foxy (body and transform) and cuts the camera there, instead of panning across the level.
+    void MoveTo(Vector2 position)
+    {
+        rb.position = position;
+        transform.position = new Vector3(position.x, position.y, transform.position.z);
+        if (cameraFollow != null) cameraFollow.SnapToTarget();
     }
 
     void UpdateInvulnerability(float deltaTime)
@@ -500,7 +522,10 @@ public class FoxyController : MonoBehaviour
 
         grounded = CheckGround();
         if (grounded && !IsGravityFlipped && !IsFlying && rb.position.y > fallDeathY)
+        {
             lastGroundedPosition = rb.position;
+            if (!hasStartPosition) { startPosition = rb.position; hasStartPosition = true; }
+        }
         if (grounded && rb.linearVelocity.y * GravitySign <= 0.01f) jumping = false;
         coyoteTimer = grounded ? coyoteTime : coyoteTimer - dt;
         jumpBufferTimer -= dt;
@@ -994,24 +1019,22 @@ public class FoxyController : MonoBehaviour
     /// every source - enemies, spikes and pits - is ignored; once it ends, Foxy can be hurt again.
     bool CanTakeHit() => !dead && Time.timeScale > 0f && !IsInvulnerable;
 
-    /// A pit fall costs blood like an enemy hit (with knockback-free stun) and returns false when Foxy died.
-    /// Returns true when the hit landed; false also covers the fatal-first-fall cases (Endless / fallDamage 0).
+    /// A pit fall costs FallDamage blood (half the bar), with a knockback-free stun, in Story and Endless alike.
+    /// Returns false when that was fatal (Foxy had no more than that left): Foxy died.
     bool TakePitDamage()
     {
-        if (!reloadOnDeath || fallDamage <= 0)
-        {
-            // Endless Mode (or an explicit 0): a pit is still fatal.
-            Die();
-            return false;
-        }
-        if (GameSession.Blood <= fallDamage)
+        int damage = FallDamage;
+        if (GameSession.Blood <= damage)
         {
             Die();
+            // Hold the body still out of sight; a revive puts Foxy on the checkpoint.
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
             return false;
         }
 
         EndClimb();
-        GameSession.SetBlood(GameSession.Blood - fallDamage);
+        GameSession.SetBlood(GameSession.Blood - damage);
         GameAudio.Play(Sfx.Hurt);
         shieldedHit = false;
         hurtTimer = hurtStunTime;
@@ -1048,7 +1071,7 @@ public class FoxyController : MonoBehaviour
     {
         if (dead || Time.timeScale <= 0f) return;
         EndClimb();
-        revivePosition = rb.position.y < fallDeathY ? lastGroundedPosition : rb.position;
+        revivePosition = rb.position.y < fallDeathY ? RespawnPoint : rb.position;
         dead = true;
         GameAudio.Play(Sfx.Hurt);
         GameSession.SetBlood(0);
@@ -1115,7 +1138,8 @@ public class FoxyController : MonoBehaviour
             return false;
 
         CancelInvoke(nameof(Respawn));
-        rb.position = revivePosition;
+        rb.gravityScale = gravityScale;
+        MoveTo(revivePosition);
         rb.linearVelocity = Vector2.zero;
         velocityBeforePhysics = Vector2.zero;
         hurtTimer = jumpBufferTimer = coyoteTimer = 0f;

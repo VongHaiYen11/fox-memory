@@ -78,6 +78,16 @@ public class CameraFollow2D : MonoBehaviour
         smoothPosition = transform.position;
     }
 
+    /// Cuts straight to the target (a respawn at a checkpoint) instead of panning there.
+    public void SnapToTarget()
+    {
+        if (target == null) return;
+        var sr = target.GetComponent<SpriteRenderer>();
+        currentLook = sr && sr.flipX ? -lookAhead : lookAhead;
+        velocity = Vector3.zero;
+        transform.position = lastShaken = smoothPosition = Clamp(Desired(currentLook));
+    }
+
     /// Shakes the main camera (if it follows with this component): `amount` world units, fading out over `time`.
     public static void ShakeMain(float amount, float time)
     {

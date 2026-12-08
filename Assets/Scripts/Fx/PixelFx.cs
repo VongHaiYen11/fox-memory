@@ -54,15 +54,21 @@ public static class PixelSprites
     }
 
     /// Best-distance flag: a wooden pole with a golden pennant, `frame` 0-2 waving. Pivot at the foot of the pole.
-    public static Sprite Flag(int frame) => Get("flag" + frame, () =>
+    public static Sprite Flag(int frame) => Get("flag" + frame, () => MakeFlag(frame,
+        new Color32(242, 184, 64, 255), new Color32(206, 132, 40, 255), new Color32(255, 226, 140, 255)));
+
+    /// Checkpoint flag, same shape: a pale pennant until Foxy reaches it, then berry red.
+    public static Sprite CheckpointFlag(int frame, bool reached) => Get((reached ? "cp_on" : "cp_off") + frame, () =>
+        reached
+            ? MakeFlag(frame, new Color32(222, 78, 78, 255), new Color32(168, 48, 56, 255), new Color32(255, 140, 128, 255))
+            : MakeFlag(frame, new Color32(214, 204, 186, 255), new Color32(160, 148, 132, 255), new Color32(240, 234, 222, 255)));
+
+    static Sprite MakeFlag(int frame, Color32 cloth, Color32 clothDark, Color32 clothLight)
     {
         const int w = 14, h = 30;
         var px = new Color32[w * h];
         var pole = new Color32(92, 58, 38, 255);
         var poleLight = new Color32(150, 104, 66, 255);
-        var cloth = new Color32(242, 184, 64, 255);
-        var clothDark = new Color32(206, 132, 40, 255);
-        var clothLight = new Color32(255, 226, 140, 255);
         void Set(int x, int y, Color32 c) { if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c; }
 
         for (int y = 0; y < h - 1; y++) { Set(1, y, pole); Set(2, y, poleLight); }
@@ -82,7 +88,7 @@ public static class PixelSprites
             }
         }
         return Make(px, w, h, new Vector2(1.5f / w, 0f));
-    });
+    }
 
     static Sprite Make(Color32[] px, int w, int h, Vector2 pivot)
     {
