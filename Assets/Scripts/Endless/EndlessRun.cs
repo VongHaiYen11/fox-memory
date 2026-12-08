@@ -112,8 +112,9 @@ public class EndlessRun : MonoBehaviour
         AnimateMilestone();
 
         var keyboard = Keyboard.current;
+        // Space (Restart) and X (Main Menu) are the buttons' own keys (ButtonKey); Enter also restarts.
         if (overlay.activeSelf && !countingUp && Time.unscaledTime - overSince > 0.4f && keyboard != null &&
-            (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
+            (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
             Restart();
     }
 
@@ -346,21 +347,20 @@ public class EndlessRun : MonoBehaviour
         var panelImage = Frame(overlay.transform, "Game Over", "window_cream", Vector2.zero, new Vector2(628, 344));
         panel = panelImage.rectTransform;
         var center = new Vector2(0.5f, 0.5f);
-        Label(panel, "Title", "Game Over", 80, center, new Vector2(0, 112), new Vector2(520, 76));
-        resultText = Label(panel, "Result", "", 48, center, new Vector2(0, 21), new Vector2(554, 104));
-        AddButton(panel, "Main Menu", -142, () =>
-            Navigate(SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/MainMenu.unity")));
-        AddButton(panel, "Restart", 142, Restart);
-        Label(panel, "Hint", "Enter / Space to restart", 32, center, new Vector2(0, -135), new Vector2(480, 37));
+        Label(panel, "Title", "Game Over", 80, center, new Vector2(0, 90), new Vector2(520, 76));
+        resultText = Label(panel, "Result", "", 48, center, new Vector2(0, -1), new Vector2(554, 104));
+        ButtonKey.Back(AddButton(panel, "Main Menu", -142, () =>
+            Navigate(SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/MainMenu.unity"))));
+        ButtonKey.Confirm(AddButton(panel, "Restart", 142, Restart));
 
         overlay.SetActive(false);
         AutoRunToggle.EnsureEventSystem();
     }
 
-    void AddButton(Transform parent, string title, float x, System.Action action)
+    Button AddButton(Transform parent, string title, float x, System.Action action)
     {
         var size = new Vector2(239, 58);
-        var image = Frame(parent, title, "button_cream_normal", new Vector2(x, -78), size);
+        var image = Frame(parent, title, "button_cream_normal", new Vector2(x, -100), size);
         var button = image.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -373,6 +373,7 @@ public class EndlessRun : MonoBehaviour
         button.onClick.AddListener(() => action());
         var label = Label(image.transform, "Label", title, 48, new Vector2(0.5f, 0.5f), Vector2.zero, size);
         label.alignByGeometry = true;
+        return button;
     }
 
     static Image Frame(Transform parent, string name, string sprite, Vector2 position, Vector2 size)

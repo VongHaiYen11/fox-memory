@@ -327,6 +327,7 @@ public sealed class ShopUI : MonoBehaviour
 
         var close = MakeIconButton(window, "Close", CloseSprite, new Vector2(-30f, -30f), 56f);   // clear of the frame
         close.onClick.AddListener(Close);
+        KeyPrompt.AddBadge((RectTransform)close.transform, "x");   // X / Esc close the shop (Update)
 
         BuildSlots(window, font);
         BuildDetails(window, font);
@@ -490,6 +491,7 @@ public sealed class ShopUI : MonoBehaviour
         buyRect.anchoredPosition = new Vector2(0f, 24f);
         buyRect.sizeDelta = new Vector2(220f, 80f);
         buyButton.onClick.AddListener(BuySelected);
+        ButtonKey.Confirm(buyButton);   // Space buys (Enter too, in Update)
         buyLabel = buyButton.GetComponentInChildren<Text>();
 
         buyHint = MakeText(content, "Buy Hint", "", 48, font, PaperDim, TextAnchor.MiddleCenter);
@@ -535,7 +537,7 @@ public sealed class ShopUI : MonoBehaviour
             return;
         }
 
-        // In the shop: Up / Down (or W / S) pick an item, Enter buys it, X (or Esc) closes the shop.
+        // In the shop: Up / Down (or W / S) pick an item, Space (ButtonKey) or Enter buys it, X (or Esc) closes it.
         if (keyboard.escapeKey.wasPressedThisFrame || keyboard.xKey.wasPressedThisFrame)
         {
             Close();

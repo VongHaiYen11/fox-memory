@@ -28,7 +28,7 @@ public static class KeyPrompt
         return image;
     }
 
-    /// The key that works a corner button (P pause, B shop, H controls guide, 1-4 hotbar, Y / X in dialogs): a slate
+    /// The key that works a corner button (P pause, B shop, H controls guide, 1-4 hotbar, Space / X in windows: see ButtonKey): a slate
     /// key on the button's top-right corner, the same size on screen whatever the canvas's reference height.
     public static Image AddBadge(RectTransform button, string key)
     {

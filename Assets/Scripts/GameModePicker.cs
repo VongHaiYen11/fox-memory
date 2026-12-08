@@ -66,6 +66,7 @@ public sealed class GameModePicker : MonoBehaviour
     private Text walletText;
     private Button introButton;
     private const string IntroText = "Watch intro";
+    private bool keysAdded;
 
     public bool HasTwoPlayerControls => twoPlayerRow != null;
 
@@ -88,6 +89,16 @@ public sealed class GameModePicker : MonoBehaviour
         ShowWallet();
         if (introButton == null)
             CreateIntroButton();
+        if (!keysAdded)
+        {
+            // The app-wide keys: Space starts the selected mode, X goes back to the menu. No key prompts in this
+            // window (the user's choice): the keys just work.
+            keysAdded = true;
+            ButtonKey.Add(startButton, null, false, UnityEngine.InputSystem.Key.Space);
+            foreach (var button in GetComponentsInChildren<Button>(true))
+                if (button.name == "Back to Menu")
+                    ButtonKey.Add(button, null, false, UnityEngine.InputSystem.Key.X, UnityEngine.InputSystem.Key.Escape);
+        }
         Refresh();
         EventSystem.current?.SetSelectedGameObject(
             startButton.interactable ? startButton.gameObject : nextButton.gameObject);

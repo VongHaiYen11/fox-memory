@@ -35,7 +35,8 @@ public class AutoRunToggle : MonoBehaviour
     void Update()
     {
         var kb = Keyboard.current;
-        if (kb != null && shortcut != Key.None && kb[shortcut].wasPressedThisFrame) Toggle();
+        // Not while paused: R is Restart in the Pause window.
+        if (kb != null && shortcut != Key.None && Time.timeScale > 0f && kb[shortcut].wasPressedThisFrame) Toggle();
     }
 
     public void Toggle()
@@ -103,6 +104,8 @@ public class AutoRunToggle : MonoBehaviour
         label.color = new Color32(43, 28, 25, 255);
         label.raycastTarget = false;
         label.gameObject.AddComponent<BitmapTextPixelScale>();
+        // Its key as a slate badge on the top-right corner, like P / B / H on the other corner buttons.
+        if (shortcut == Key.R) KeyPrompt.AddBadge(rt, "r");
     }
 
     /// Clicking a UI button needs an EventSystem; the game scenes don't have one, so make it here.

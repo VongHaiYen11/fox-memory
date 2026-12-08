@@ -76,8 +76,10 @@ public sealed class Level3Challenge : ChapterChallengeDialog
         AddHintButton(panel, 430, -111, () => ShowPasscodeHint(onComplete));
         var feedback = Label(panel, "Passcode Feedback", "", 32, 0, -180, 840, 52);
         feedback.color = new Color32(158, 60, 51, 255);
-        MakeButton(panel, "Back to the trail", "Back", 48, -197, -261, 260, 68, Close);
-        MakeButton(panel, "Submit Passcode", "Unlock", 48, 142, -261, 326, 68, Check);
+        // The passcode box takes Space and X as letters: here Enter unlocks (typing's own Enter) and Esc goes back.
+        ButtonKey.Add(MakeButton(panel, "Back to the trail", "Back", 48, -197, -261, 260, 68, Close), "esc", true,
+            Key.Escape);
+        ButtonKey.Add(MakeButton(panel, "Submit Passcode", "Unlock", 48, 142, -261, 326, 68, Check), "enter", true);
         input.onEndEdit.AddListener(_ =>
         {
             var keyboard = Keyboard.current;
@@ -161,12 +163,13 @@ public sealed class Level3Challenge : ChapterChallengeDialog
         NewPage("Passcode Hint");
         var panel = Frame(page, "Window", "window_cream", 0, 0, 960, 640).rectTransform;
         Action back = () => ShowPasscode(onComplete);
-        MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, back);
+        CloseKey(MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, back));
         Label(panel, "Title", "Passcode hint", 80, 0, 232, 760, 100);
         if (boughtHint)
         {
             Label(panel, "Hint Text", PasscodeHint, 96, 0, 40, 800, 220);
             var ok = MakeButton(panel, "Got it", "Got it", 48, 0, -240, 260, 74, back);
+            ButtonKey.Confirm(ok);
             EventSystem.current?.SetSelectedGameObject(ok.gameObject);
             return;
         }

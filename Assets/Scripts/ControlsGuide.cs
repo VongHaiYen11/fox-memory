@@ -192,8 +192,8 @@ public sealed class ControlsGuide : MonoBehaviour
         // Shop skills
         Add(Foxy, FoxyInk, "Open the shop to buy skills", "b");
         Add(Foxy, FoxyInk, "Pick a skill from the hotbar", "1", "2", "3", "4");
-        Add(Foxy, FoxyInk, "Use the skill", "y");
-        Add(Foxy, FoxyInk, "Cancel", "x");
+        Add(Foxy, FoxyInk, "Use the skill", "space");
+        Add(Foxy, FoxyInk, "In a window: the main button / back", "space", "x");
         Add(Foxy, FoxyInk, "Pause the game", "p");
         Add(Foxy, FoxyInk, "Show these controls again", "h");
         if (mode == "endless")
@@ -251,7 +251,7 @@ public sealed class ControlsGuide : MonoBehaviour
 
         // The other keys this mode uses
         var others = new List<string>();
-        foreach (var k in new[] { "space", "shift", "b", "1", "2", "3", "4", "y", "x", "p", "h", "e", "q", "enter", "tab", "r" })
+        foreach (var k in new[] { "space", "shift", "b", "1", "2", "3", "4", "x", "p", "h", "e", "q", "enter", "tab", "r" })
             foreach (var s in steps)
                 if (System.Array.IndexOf(s.keys, k) >= 0) { others.Add(k); break; }
         // One row at full size; else one row a size smaller (3 units per kit pixel, Level 1); else (2 Players, many
@@ -309,9 +309,11 @@ public sealed class ControlsGuide : MonoBehaviour
             pressedSprite = Resources.Load<Sprite>(Art + "btn_arrow_right_slate_pressed"),
         };
         button.onClick.AddListener(Close);
-        var enter = NewImage(w, "Enter Key", Resources.Load<Sprite>(Art + "key_enter_slate"), Vector2.zero,
-            new Vector2(37f * KeyScale, 14f * KeyScale));
-        enter.rectTransform.anchoredPosition = new Vector2(600f - arrowSize * 0.5f - 12f - 37f * KeyScale * 0.5f, -326f);
+        // Space closes it, like the main button of any window (ButtonKey); X too, Enter / Esc / H still work.
+        var spaceSprite = Resources.Load<Sprite>(Art + "key_space_slate");
+        float spaceWidth = spaceSprite != null ? spaceSprite.rect.width / 3f : 37f;   // kit pixels (48 px edition)
+        var space = NewImage(w, "Space Key", spaceSprite, Vector2.zero, new Vector2(spaceWidth * KeyScale, 14f * KeyScale));
+        space.rectTransform.anchoredPosition = new Vector2(600f - arrowSize * 0.5f - 12f - spaceWidth * KeyScale * 0.5f, -326f);
 
         // < > at the middle of the sides: turn the pages by hand
         PageArrow(w, "left", -620f, () => Turn(-1));
@@ -385,7 +387,8 @@ public sealed class ControlsGuide : MonoBehaviour
         }
         if (dialog == null || closing) return;
 
-        if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame ||
+        if (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame ||
+                           kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame ||
                            kb.escapeKey.wasPressedThisFrame || (kb.hKey.wasPressedThisFrame && Time.unscaledTime - stepStarted > 0.1f)))
         {
             Close();

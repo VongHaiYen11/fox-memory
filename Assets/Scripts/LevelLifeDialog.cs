@@ -30,6 +30,8 @@ public sealed class LevelLifeDialog : MonoBehaviour
     {
         leftButton.onClick.AddListener(OnLeft);
         rightButton.onClick.AddListener(OnRight);
+        ButtonKey.Back(leftButton);      // Give up / Back to Menu
+        ButtonKey.Confirm(rightButton);  // Revive / Restart
         var hover = rightButton.gameObject.AddComponent<EventTrigger>();
         var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
         enter.callback.AddListener(_ => OnReviveHover());
