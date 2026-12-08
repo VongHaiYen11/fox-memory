@@ -14,7 +14,7 @@ public class EndlessRun : MonoBehaviour
     [Header("Speed ramp")]
     public bool speedRamp = true;
     public float speedGainPer100m = 0.02f;
-    public float maxSpeedBonus = 0.35f;
+    public float maxSpeedBonus = 0.5f;   // +50% at most: reached at 2,500 m with +2% per 100 m
 
     [Header("Milestones")]
     [Tooltip("A short pop under the distance every this many metres.")]
