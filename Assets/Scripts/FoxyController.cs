@@ -60,8 +60,6 @@ public class FoxyController : MonoBehaviour
     [Tooltip("Blood lost when Foxy falls into a pit. Foxy then respawns where they last stood. " +
              "0 keeps the old behaviour: the fall is fatal at once.")]
     public int fallDamage = 20;
-    [Tooltip("Blink / no-damage time after a pit fall puts Foxy back on the ledge.")]
-    public float fallRespawnInvulnerability = 1.2f;
     public float respawnDelay = 1.2f;
     [Tooltip("Safety cap (seconds) while waiting for the death pose; the dialog opens as soon as the clip finishes.")]
     public float deathPoseTime = 2f;
@@ -334,35 +332,10 @@ public class FoxyController : MonoBehaviour
 
         if (transform.position.y < fallDeathY && !IsFlying)
         {
-            if (IsInvulnerable)
-            {
-                ReturnFromFall();
-            }
-            else if (!reloadOnDeath || fallDamage <= 0)
-            {
-                // Endless Mode (or an explicit 0): a pit is still fatal.
-                Die();
-                return;
-            }
-            else if (GameSession.Blood <= fallDamage)
-            {
-                Die();
-                return;
-            }
-            else
-            {
-                // A pit costs blood like an enemy hit, then puts Foxy back where they last stood.
-                GameSession.SetBlood(GameSession.Blood - fallDamage);
-                GameAudio.Play(Sfx.Hurt);
-                hurtTimer = hurtStunTime;
-                invulnerableTimer = fallRespawnInvulnerability;
-                jumping = false;
-                crouching = false;
-                SetColliderSize(standSize);
-                if (!IsFlying)
-                    rb.gravityScale = gravityScale * GravitySign;
-                ReturnFromFall();
-            }
+            // While blinking Foxy is unhurtable: put them back but take no second hit.
+            if (!IsInvulnerable)
+                TakePitDamage();
+            ReturnFromFall();
         }
 
         UpdateInvulnerability(Time.deltaTime);
@@ -385,8 +358,9 @@ public class FoxyController : MonoBehaviour
     void UpdateInvulnerability(float deltaTime)
     {
         invulnerableTimer = Mathf.Max(0f, invulnerableTimer - deltaTime);
+        // The shield's short grace period also blinks, so the player can see they cannot be hurt right now.
         if (sr)
-            sr.enabled = !IsInvulnerable || shieldedHit || Mathf.Repeat(invulnerableTimer, 0.16f) > 0.06f;
+            sr.enabled = !IsInvulnerable || Mathf.Repeat(invulnerableTimer, 0.16f) > 0.06f;
     }
 
     /// Counts the shop power-ups down and keeps their visuals in sync.
@@ -968,7 +942,7 @@ public class FoxyController : MonoBehaviour
     /// Takes `amount` blood. side: +1 knocks Foxy to the right, -1 to the left.
     public void TakeDamage(int amount, float side)
     {
-        if (dead || Time.timeScale <= 0f || IsInvulnerable) return;
+        if (!CanTakeHit()) return;
         EndClimb();
 
         bool shielded = IsShielded;
@@ -990,6 +964,40 @@ public class FoxyController : MonoBehaviour
         rb.linearVelocity = new Vector2(side * knockback.x, knockback.y * GravitySign);
         velocityBeforePhysics = rb.linearVelocity;
         facing = side > 0 ? -1 : 1;   // face the thing that hit us
+    }
+
+    /// True when a new hit may land. While the hit blink plays (Invulnerable Time, or the shield's short grace)
+    /// every source - enemies, spikes and pits - is ignored; once it ends, Foxy can be hurt again.
+    bool CanTakeHit() => !dead && Time.timeScale > 0f && !IsInvulnerable;
+
+    /// A pit fall costs blood like an enemy hit (with knockback-free stun) and returns false when Foxy died.
+    /// Returns true when the hit landed; false also covers the fatal-first-fall cases (Endless / fallDamage 0).
+    bool TakePitDamage()
+    {
+        if (!reloadOnDeath || fallDamage <= 0)
+        {
+            // Endless Mode (or an explicit 0): a pit is still fatal.
+            Die();
+            return false;
+        }
+        if (GameSession.Blood <= fallDamage)
+        {
+            Die();
+            return false;
+        }
+
+        EndClimb();
+        GameSession.SetBlood(GameSession.Blood - fallDamage);
+        GameAudio.Play(Sfx.Hurt);
+        shieldedHit = false;
+        hurtTimer = hurtStunTime;
+        invulnerableTimer = invulnerableTime;
+        jumping = false;
+        crouching = false;
+        SetColliderSize(standSize);
+        rb.linearVelocity = Vector2.zero;
+        velocityBeforePhysics = Vector2.zero;
+        return true;
     }
 
     /// A knockback that takes no blood and sets no hurt stun or blink (the chapter-1 eagle's warning barge).
