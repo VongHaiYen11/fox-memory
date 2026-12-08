@@ -64,6 +64,8 @@ public sealed class GameModePicker : MonoBehaviour
     private bool twoPlayerWired;
     private GameObject wallet;
     private Text walletText;
+    private Button introButton;
+    private const string IntroText = "Watch intro";
 
     public bool HasTwoPlayerControls => twoPlayerRow != null;
 
@@ -84,6 +86,8 @@ public sealed class GameModePicker : MonoBehaviour
             CreateTwoPlayerControls();
         WireTwoPlayerControls();
         ShowWallet();
+        if (introButton == null)
+            CreateIntroButton();
         Refresh();
         EventSystem.current?.SetSelectedGameObject(
             startButton.interactable ? startButton.gameObject : nextButton.gameObject);
@@ -294,6 +298,45 @@ public sealed class GameModePicker : MonoBehaviour
         walletText.text = GameSession.Gems.ToString();
         wallet.transform.SetAsLastSibling();
         wallet.SetActive(true);
+    }
+
+    /// "Watch intro": the kit's cream play button in the picker's top-left corner (mirroring the close button in
+    /// the top-right), replaying the opening cinematic.
+    private void CreateIntroButton()
+    {
+        var close = transform.Find("Mode Picker Panel/Close") as RectTransform;
+        var panel = close != null ? (RectTransform)close.parent : (RectTransform)modeTitle.transform.parent.parent;
+
+        var image = new GameObject("Watch Intro", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        var rt = image.rectTransform;
+        rt.SetParent(panel, false);
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
+        rt.anchoredPosition = close != null ? new Vector2(-close.anchoredPosition.x, close.anchoredPosition.y) : new Vector2(20f, -20f);
+        rt.sizeDelta = close != null ? close.sizeDelta : new Vector2(64f, 64f);
+        image.sprite = Resources.Load<Sprite>("ShopUI/btn_play_cream_normal");
+
+        introButton = image.gameObject.AddComponent<Button>();
+        introButton.targetGraphic = image;
+        introButton.navigation = new Navigation { mode = Navigation.Mode.None };
+        introButton.transition = Selectable.Transition.SpriteSwap;
+        introButton.spriteState = new SpriteState
+        {
+            highlightedSprite = Resources.Load<Sprite>("ShopUI/btn_play_cream_hover"),
+            pressedSprite = Resources.Load<Sprite>("ShopUI/btn_play_cream_pressed"),
+        };
+        introButton.onClick.AddListener(OpeningCinematic.PlayFromMenu);
+
+        // The label is part of the button, so clicking the words works too.
+        var label = NewText("Label", rt, modeDescription.fontSize, TextAnchor.MiddleLeft);
+        label.rectTransform.anchorMin = new Vector2(1f, 0f);
+        label.rectTransform.anchorMax = new Vector2(1f, 1f);
+        label.rectTransform.pivot = new Vector2(0f, 0.5f);
+        label.rectTransform.sizeDelta = new Vector2(320f, 0f);
+        label.rectTransform.anchoredPosition = new Vector2(14f, 0f);
+        label.color = modeDescription.color;
+        label.raycastTarget = true;
+        label.text = IntroText;
+        label.gameObject.AddComponent<BitmapTextPixelScale>();
     }
 
     private void SetTurnSeconds(string text)

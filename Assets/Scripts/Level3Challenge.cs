@@ -11,6 +11,7 @@ public sealed class Level3Challenge : ChapterChallengeDialog
     private const int HintPrice = 10;
     private const string PasscodeHint = "The name of the book";
     private const string EndingTrack = "somewhere only we know";   // Resources/Audio/Music
+    private const float EndingTrackStart = 119f;                    // 1:59 into the song
     private const float EndingSeconds = 15f;                         // the ending picture's slow zoom
     private const float EndingZoom = 1.12f;
     private static readonly string[] Memories =
@@ -95,7 +96,7 @@ public sealed class Level3Challenge : ChapterChallengeDialog
             {
                 // Helper congratulates Foxy (the ending song starts with it), then the ending picture.
                 Close();
-                GameAudio.PlayTrack(EndingTrack);
+                GameAudio.PlayTrack(EndingTrack, EndingTrackStart);
                 HelperDialog.Show(HelperScript.Chapter3Ending, () =>
                 {
                     if (TryOpen("Golden Wheat Ending"))

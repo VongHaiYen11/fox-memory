@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Cinematic/OpeningCinematic.unity
+    guid: 54b4f25b134914683a44c8e75c85393f
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 2b4aa3b0b9cd73843ab74289f3c12d83
   - enabled: 1
