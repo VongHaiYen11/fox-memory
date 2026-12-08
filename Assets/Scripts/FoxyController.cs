@@ -57,6 +57,11 @@ public class FoxyController : MonoBehaviour
     public float hurtStunTime = 0.45f;
     public float invulnerableTime = 1.4f;
     public float fallDeathY = -4f;
+    [Tooltip("Blood lost when Foxy falls into a pit. Foxy then respawns where they last stood. " +
+             "0 keeps the old behaviour: the fall is fatal at once.")]
+    public int fallDamage = 20;
+    [Tooltip("Blink / no-damage time after a pit fall puts Foxy back on the ledge.")]
+    public float fallRespawnInvulnerability = 1.2f;
     public float respawnDelay = 1.2f;
     [Tooltip("Safety cap (seconds) while waiting for the death pose; the dialog opens as soon as the clip finishes.")]
     public float deathPoseTime = 2f;
@@ -331,19 +336,50 @@ public class FoxyController : MonoBehaviour
         {
             if (IsInvulnerable)
             {
-                rb.position = lastGroundedPosition;
-                rb.linearVelocity = Vector2.zero;
-                velocityBeforePhysics = Vector2.zero;
+                ReturnFromFall();
             }
-            else
+            else if (!reloadOnDeath || fallDamage <= 0)
+            {
+                // Endless Mode (or an explicit 0): a pit is still fatal.
+                Die();
+                return;
+            }
+            else if (GameSession.Blood <= fallDamage)
             {
                 Die();
                 return;
+            }
+            else
+            {
+                // A pit costs blood like an enemy hit, then puts Foxy back where they last stood.
+                GameSession.SetBlood(GameSession.Blood - fallDamage);
+                GameAudio.Play(Sfx.Hurt);
+                hurtTimer = hurtStunTime;
+                invulnerableTimer = fallRespawnInvulnerability;
+                jumping = false;
+                crouching = false;
+                SetColliderSize(standSize);
+                if (!IsFlying)
+                    rb.gravityScale = gravityScale * GravitySign;
+                ReturnFromFall();
             }
         }
 
         UpdateInvulnerability(Time.deltaTime);
         UpdateAnimator();
+    }
+
+    /// Puts Foxy back on the last ledge they stood on, with a clean body state (used by pit falls).
+    void ReturnFromFall()
+    {
+        rb.position = lastGroundedPosition;
+        rb.linearVelocity = Vector2.zero;
+        velocityBeforePhysics = Vector2.zero;
+        coyoteTimer = jumpBufferTimer = 0f;
+        jumping = false;
+        airBoost = false;
+        airJumpsLeft = maxAirJumps;
+        grounded = false;
     }
 
     void UpdateInvulnerability(float deltaTime)
