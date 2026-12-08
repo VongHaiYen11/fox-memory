@@ -90,6 +90,10 @@ public class FoxyController : MonoBehaviour
     public bool IsGrounded => grounded;
     public bool IsClimbing => climbing;
     public bool IsDead => dead;
+
+    /// The physics body's position, read by the gatekeeper (transform can lag one physics step behind).
+    public Vector2 BodyPosition => rb != null ? rb.position : (Vector2)transform.position;
+    internal bool IsBeingShovedByEagle => eagleShoveSteps > 0;
     public bool IsInvulnerable => invulnerableTimer > 0f;
     /// Two-player mode: frozen in place (mid-air too) while the villain builds.
     public bool IsFrozen => frozen;
@@ -147,6 +151,8 @@ public class FoxyController : MonoBehaviour
     bool fullJump;            // double jump: always full height (not cut short by releasing Jump)
     Vector2 groundNormal = Vector2.up;
     float coyoteTimer, jumpBufferTimer, hurtTimer, invulnerableTimer, jumpTime;
+    int eagleShoveSteps;
+    float? eagleShoveTargetX;
     bool shieldedHit;   // the last hit was taken by the shield: pushed back, but no hurt pose and no blink
     Vector2 velocityBeforePhysics;
     int facing = 1;
@@ -499,6 +505,21 @@ public class FoxyController : MonoBehaviour
 
         bool stunned = hurtTimer > 0f;
         RestoreIgnoredPlatform();
+
+        if (eagleShoveSteps > 0)
+        {
+            Vector2 shoveVelocity = rb.linearVelocity;
+            shoveVelocity.x = (eagleShoveTargetX.Value - rb.position.x) / (eagleShoveSteps * dt);
+            rb.gravityScale = gravityScale * GravitySign;
+            rb.linearVelocity = velocityBeforePhysics = shoveVelocity;
+            eagleShoveSteps--;
+            return;
+        }
+        if (eagleShoveTargetX.HasValue)
+        {
+            rb.linearVelocity = new Vector2(0f, IsFlying ? 0f : rb.linearVelocity.y);
+            eagleShoveTargetX = null;
+        }
 
         // ---- red potion: free flight (no gravity), steer left/right and up/down.
         if (IsFlying)
@@ -1000,17 +1021,24 @@ public class FoxyController : MonoBehaviour
         return true;
     }
 
-    /// A knockback that takes no blood and sets no hurt stun or blink (the chapter-1 eagle's warning barge).
-    /// Lives in FixedUpdate, so the movement code below it still has the final say on speed and jumping.
-    public void Shove(float side, float knockbackX, float knockbackY)
+    internal bool ShoveFromEagle(float targetX)
     {
-        if (dead || Time.timeScale <= 0f || frozen) return;
+        if (dead || Time.timeScale <= 0f || frozen || IsBeingShovedByEagle || rb.position.x <= targetX)
+            return false;
         EndClimb();
         jumping = false;
-        if (!IsFlying)
-            rb.gravityScale = gravityScale * GravitySign;
-        rb.linearVelocity = new Vector2(side * knockbackX, knockbackY * GravitySign);
+        crouching = false;
+        SetColliderSize(standSize);
+        const float travelTime = 0.36f;
+        eagleShoveSteps = Mathf.CeilToInt(travelTime / Time.fixedDeltaTime);
+        eagleShoveTargetX = targetX;
+        hurtTimer = Mathf.Max(hurtTimer, eagleShoveSteps * Time.fixedDeltaTime + 0.12f);
+        shieldedHit = false;
+        jumpBufferTimer = 0f;
+        facing = 1;
+        rb.linearVelocity = new Vector2(0f, 6f * GravitySign);
         velocityBeforePhysics = rb.linearVelocity;
+        return true;
     }
 
     public void Die()
@@ -1088,6 +1116,8 @@ public class FoxyController : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         velocityBeforePhysics = Vector2.zero;
         hurtTimer = jumpBufferTimer = coyoteTimer = 0f;
+        eagleShoveSteps = 0;
+        eagleShoveTargetX = null;
         shieldedHit = false;
         ClearPowerUps();
         invulnerableTimer = 5f;
