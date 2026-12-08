@@ -49,6 +49,8 @@ public class ChunkSpawner : MonoBehaviour
     /// Furthest Foxy has got from the start (world units).
     public float Distance { get; private set; }
     public int DistanceMeters => Mathf.FloorToInt(Distance);
+    /// World x where the distance is 0 (Foxy's start).
+    public float DistanceOriginX => distanceOriginX;
     public int DifficultyLevel => selector != null ? selector.DifficultyLevel(Distance) : 0;
     /// Zone of the chunk Foxy is in.
     public ZoneDefinition PlayerZone { get; private set; }
@@ -142,6 +144,8 @@ public class ChunkSpawner : MonoBehaviour
             run.spawner = this;
             run.player = player ? player.GetComponent<FoxyController>() : null;
         }
+        if (runScreen && !FindAnyObjectByType<EndlessFlair>())
+            gameObject.AddComponent<EndlessFlair>();   // zone banners, ambient particles, best-distance flag
         if (autoRunButton && !FindAnyObjectByType<AutoRunToggle>())
             gameObject.AddComponent<AutoRunToggle>().player = player ? player.GetComponent<FoxyController>() : null;
         // Listeners (background, HUD...) subscribe in their Awake/OnEnable; tell them where the run begins.

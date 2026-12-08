@@ -54,7 +54,8 @@ public class GameHUD : MonoBehaviour
         scaler.referenceResolution = new Vector2(1280, ReferenceHeight);
         scaler.matchWidthOrHeight = 1f;
 
-        var font = uiFont;
+        // Same bitmap font in every mode (the Endless scene has no font set on its HUD).
+        var font = uiFont ? uiFont : Resources.Load<Font>("ShopUI/Monogram Bitmap");
         // The 2 Players match is made after the scene's Awake calls, so check its own condition here.
         if (TwoPlayerSettings.Enabled && FindAnyObjectByType<StoryChapterFinish>() != null)
         {
