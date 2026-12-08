@@ -646,8 +646,8 @@ public sealed class ShopUI : MonoBehaviour
 
     void RefreshHotbar()
     {
-        // Always visible: the slots stay on screen even at x0, dimmed so the player knows
-        // they are empty, and light up as soon as the item is bought.
+        // Always visible, so the number keys keep their places: an empty slot (x0) is drawn faint so it
+        // hides less of the level, and lights up as soon as the item is bought.
         for (int i = 0; i < ShopInventory.ItemCount; i++)
         {
             int count = ShopInventory.Count((ShopItem)i);
@@ -655,9 +655,9 @@ public sealed class ShopUI : MonoBehaviour
 
             hotRoots[i].SetActive(true);
             hotCounts[i].text = "x" + count;
-            hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.75f);
-            hotCounts[i].color = has ? Ink : new Color32(140, 120, 100, 255);   // muted, still readable
-            hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.55f);
+            hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.4f);
+            hotCounts[i].color = has ? Ink : new Color32(140, 120, 100, 150);   // muted, still readable
+            hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.3f);
             hotButtons[i].interactable = has;
         }
     }
