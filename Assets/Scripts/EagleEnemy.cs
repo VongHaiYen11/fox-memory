@@ -9,14 +9,16 @@ public class EagleEnemy : EnemyBase
     public float bobHeight = 0.35f;
     public float bobSpeed = 2.5f;
 
-    const float DiveSpeed = 26f;
+    const float DiveSpeed = 22f;
     const float ReturnSpeed = 12f;
     const float ExitSpeed = 16f;
+    static readonly Color DiveColor = new Color32(255, 85, 85, 255);
 
     enum Flight { Patrol, Dive, Return, Exit }
 
     float originY;
     float phase;
+    Color patrolColor;
     Flight flight;
     EagleGate gate;
     FoxyController player;
@@ -36,6 +38,7 @@ public class EagleEnemy : EnemyBase
         rb.bodyType = RigidbodyType2D.Kinematic;
         originY = transform.position.y;
         phase = Random.value * Mathf.PI * 2f;
+        if (sr != null) patrolColor = sr.color;
     }
 
     internal void Guard(EagleGate owner, FoxyController target, float zoneStart, float interceptBefore)
@@ -51,7 +54,7 @@ public class EagleEnemy : EnemyBase
 
     internal void FlyAway(float rightEdgeX)
     {
-        flight = Flight.Exit;
+        SetFlight(Flight.Exit);
         exitX = rightEdgeX;
         col.enabled = false;
         Face(1);
@@ -87,33 +90,26 @@ public class EagleEnemy : EnemyBase
 
     bool UpdateGuard(Vector2 position, float step)
     {
-        bool canDive = player != null && !player.IsDead && !player.IsFrozen &&
-            !player.IsBeingShovedByEagle && !gate.HasEnoughPieces;
-        if (canDive && playerBody.position.x >= guardX) flight = Flight.Dive;
+        if (CanDive()) SetFlight(Flight.Dive);
+        else if (flight == Flight.Dive) SetFlight(Flight.Return);
 
         if (flight == Flight.Dive)
         {
-            if (!canDive || playerBody.position.x < guardX - 0.5f)
-            {
-                flight = Flight.Return;
-            }
-            else
-            {
-                if (col.Distance(playerCollider).isOverlapped && TryHitPlayer()) return true;
+            if (col.Distance(playerCollider).isOverlapped && TryHitPlayer()) return true;
 
-                Vector2 target = playerBody.position + (Vector2)(playerCollider.bounds.center - playerCollider.transform.position);
-                target -= (Vector2)(col.bounds.center - col.transform.position);
-                Vector2 velocity = playerBody.linearVelocity;
-                float maxRunSpeed = player.runSpeed * player.boostSpeedMultiplier * player.airJumpSpeedMultiplier;
-                float timeBudget = Mathf.Max(3f * step, (interceptBeforeX - playerBody.position.x) / maxRunSpeed);
-                float travelSpeed = Mathf.Max(DiveSpeed, (Vector2.Distance(position, target) + 0.5f) / timeBudget);
-                float lead = Mathf.Min(Vector2.Distance(position, target) / travelSpeed, timeBudget);
-                Vector2 intercept = target + velocity * lead + Physics2D.gravity * (0.5f * playerBody.gravityScale * lead * lead);
-                Vector2 aim = Vector2.MoveTowards(position, intercept, travelSpeed * step);
-                FaceTarget(position, aim);
-                rb.MovePosition(aim);
-                return true;
-            }
+            Vector2 target = playerBody.position + (Vector2)(playerCollider.bounds.center - playerCollider.transform.position);
+            target -= (Vector2)(col.bounds.center - col.transform.position);
+            Vector2 velocity = playerBody.linearVelocity;
+            float maxRunSpeed = player.runSpeed * player.boostSpeedMultiplier * player.airJumpSpeedMultiplier;
+            float timeBudget = Mathf.Max(3f * step, (interceptBeforeX - playerBody.position.x) / maxRunSpeed);
+            float distance = Vector2.Distance(position, target);
+            float travelSpeed = Mathf.Max(DiveSpeed, (distance + 0.5f) / timeBudget);
+            float lead = Mathf.Min(distance / travelSpeed, timeBudget);
+            Vector2 intercept = target + velocity * lead + Physics2D.gravity * (0.5f * playerBody.gravityScale * lead * lead);
+            Vector2 aim = Vector2.MoveTowards(position, intercept, travelSpeed * step);
+            FaceTarget(position, aim);
+            rb.MovePosition(aim);
+            return true;
         }
 
         if (flight != Flight.Return) return false;
@@ -121,8 +117,19 @@ public class EagleEnemy : EnemyBase
         FaceTarget(position, home);
         Vector2 next = Vector2.MoveTowards(position, home, ReturnSpeed * step);
         rb.MovePosition(next);
-        if (next == home) flight = Flight.Patrol;
+        if (next == home) SetFlight(Flight.Patrol);
         return true;
+    }
+
+    bool CanDive() =>
+        player != null && !player.IsDead && !player.IsFrozen && !player.IsBeingShovedByEagle &&
+        !gate.HasEnoughPieces && playerBody.position.x >= guardX;
+
+    void SetFlight(Flight next)
+    {
+        if (flight == next) return;
+        flight = next;
+        if (sr != null) sr.color = next == Flight.Dive ? patrolColor * DiveColor : patrolColor;
     }
 
     void FaceTarget(Vector2 position, Vector2 target)
@@ -141,8 +148,8 @@ public class EagleEnemy : EnemyBase
 
     bool TryHitPlayer()
     {
-        if (!gate.TryShove(player)) return false;
-        flight = Flight.Return;
+        if (!CanDive() || !gate.TryShove(player)) return false;
+        SetFlight(Flight.Return);
         return true;
     }
 }

@@ -4,7 +4,9 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(EagleEnemy))]
 public sealed class EagleGate : MonoBehaviour
 {
-    const float GuardDistance = 9f;
+    const float GuardDistance = 8f;
+    const float PatrolDistance = 4.8f;
+    const float HouseClearance = 3.5f;
 
     static bool bootstrapped;
 
@@ -85,11 +87,11 @@ public sealed class EagleGate : MonoBehaviour
         float guardX = house.x - GuardDistance;
         cherryX = LastCherryX(house.x, guardX - 3f);
         eagle = GetComponent<EagleEnemy>();
-        eagle.MoveHome(new Vector3(guardX + 1.5f, house.y + 3.4f, house.z));
+        eagle.MoveHome(new Vector3(house.x - PatrolDistance, house.y + 3.4f, house.z));
         eagle.patrolRange = 0.6f;
         eagle.speed = 0.8f;
         eagle.bobHeight = 0.22f;
-        eagle.Guard(this, foxy, guardX, house.x - GuardDistance * 0.5f);
+        eagle.Guard(this, foxy, guardX, house.x - HouseClearance);
     }
 
     static float LastCherryX(float houseX, float fallback)
