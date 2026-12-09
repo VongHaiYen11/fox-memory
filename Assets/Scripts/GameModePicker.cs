@@ -65,6 +65,12 @@ public sealed class GameModePicker : MonoBehaviour
     private RectTransform wallet;
     private Text walletText;
     private Button introButton;
+    private GameObject twoPlayerGuide;
+    private CanvasGroup modePanelInput;
+    private Button guideHelpButton;
+    private Button guideNext, guidePrevious;
+    private Image guidePortrait;
+    private Text guideRole, guideDescription, guidePageLabel;
     private const string IntroText = "Watch intro";
     private bool keysAdded;
 
@@ -106,6 +112,7 @@ public sealed class GameModePicker : MonoBehaviour
 
     public void Close()
     {
+        CloseTwoPlayerGuide();
         gameObject.SetActive(false);
         menuButtons.interactable = true;
         EventSystem.current?.SetSelectedGameObject(menuPlayButton.gameObject);
@@ -162,13 +169,7 @@ public sealed class GameModePicker : MonoBehaviour
         nextChapterButton.gameObject.SetActive(IsStory);
         var previewRect = (RectTransform)storyPreview.transform;
         float columnCenter = showPreview ? 1f - (previewRect.anchorMin.x + previewRect.anchorMax.x) / 2f : 0.5f;
-        var modeCard = (RectTransform)modeTitle.transform.parent;
-        CenterColumn(modeCard, columnCenter);
-        if (wallet != null)
-        {
-            wallet.anchorMin = wallet.anchorMax = new Vector2(modeCard.anchorMin.x, 1f);
-            wallet.anchoredPosition = new Vector2(modeCard.offsetMin.x, -104f);
-        }
+        CenterColumn((RectTransform)modeTitle.transform.parent, columnCenter);
         if (IsStory)
             RefreshPreview();
         else
@@ -246,7 +247,124 @@ public sealed class GameModePicker : MonoBehaviour
             twoPlayerButton.onClick.AddListener(ToggleTwoPlayer);
         if (secondsField != null)
             secondsField.onEndEdit.AddListener(SetTurnSeconds);
+        AddTwoPlayerHelp();
         RefreshTwoPlayer();
+    }
+
+    private void AddTwoPlayerHelp()
+    {
+        var row = (RectTransform)twoPlayerRow.transform;
+        var toggle = (RectTransform)twoPlayerButton.transform;
+        toggle.anchorMax = new Vector2(0.59f, toggle.anchorMax.y);
+        if (secondsField != null)
+        {
+            var seconds = (RectTransform)secondsField.transform;
+            seconds.anchorMin = new Vector2(0.73f, seconds.anchorMin.y);
+        }
+
+        guideHelpButton = GuideButton(row, "2 Players Help", "btn_question_berry", "", new Vector2(0.65f, 0.5f),
+            Vector2.zero, new Vector2(44f, 44f), ShowTwoPlayerGuide);
+    }
+
+    private void ShowTwoPlayerGuide()
+    {
+        if (twoPlayerGuide == null) BuildTwoPlayerGuide();
+        modePanelInput.interactable = false;
+        twoPlayerGuide.SetActive(true);
+        twoPlayerGuide.transform.SetAsLastSibling();
+        SetGuidePage(false);
+    }
+
+    private void CloseTwoPlayerGuide()
+    {
+        if (twoPlayerGuide == null || !twoPlayerGuide.activeSelf) return;
+        twoPlayerGuide.SetActive(false);
+        modePanelInput.interactable = true;
+        EventSystem.current?.SetSelectedGameObject(guideHelpButton.gameObject);
+    }
+
+    private void BuildTwoPlayerGuide()
+    {
+        var modePanel = modeTitle.transform.parent.parent;
+        modePanelInput = modePanel.GetComponent<CanvasGroup>();
+        if (modePanelInput == null) modePanelInput = modePanel.gameObject.AddComponent<CanvasGroup>();
+        var backdrop = NewImage("2 Players Guide", (RectTransform)transform, null, Vector2.zero, Vector2.one);
+        backdrop.color = new Color(0.13f, 0.09f, 0.09f, 0.66f);
+        twoPlayerGuide = backdrop.gameObject;
+
+        var panel = NewImage("Guide Panel", backdrop.rectTransform, null, new Vector2(0.25f, 0.22f), new Vector2(0.75f, 0.78f));
+        panel.sprite = Resources.Load<Sprite>("ShopUI/window_cream");
+        panel.type = Image.Type.Sliced;
+        var rect = panel.rectTransform;
+        GuideLabel(rect, "Heading", "2 Players", 64, 0.78f, 0.96f);
+        guideRole = GuideLabel(rect, "Role", "", 48, 0.6f, 0.77f);
+        guidePortrait = NewImage("Portrait", rect, null, new Vector2(0.08f, 0.29f), new Vector2(0.28f, 0.58f));
+        guidePortrait.preserveAspect = true;
+        guidePortrait.raycastTarget = false;
+        guideDescription = GuideLabel(rect, "Description", "", 40, 0.28f, 0.59f);
+        guideDescription.rectTransform.anchorMin = new Vector2(0.32f, 0.28f);
+        guideDescription.rectTransform.anchorMax = new Vector2(0.92f, 0.59f);
+        guideDescription.alignment = TextAnchor.MiddleLeft;
+        guideDescription.horizontalOverflow = HorizontalWrapMode.Wrap;
+        guideDescription.gameObject.GetComponent<BitmapTextPixelScale>().SetWrapAtPixelSize(true);
+        guidePageLabel = GuideLabel(rect, "Page", "", 32, 0.05f, 0.21f);
+
+        var close = GuideButton(rect, "Close Guide", "btn_close_wood", "", Vector2.one,
+            new Vector2(-48f, -48f), new Vector2(54f, 54f), CloseTwoPlayerGuide);
+        ButtonKey.Add(close, null, false, UnityEngine.InputSystem.Key.X, UnityEngine.InputSystem.Key.Escape);
+        guidePrevious = GuideButton(rect, "Previous Role", "button_wood", "Back", new Vector2(0.2f, 0.13f),
+            Vector2.zero, new Vector2(145f, 60f), () => SetGuidePage(false));
+        guideNext = GuideButton(rect, "Next Role", "button_wood", "Next", new Vector2(0.8f, 0.13f),
+            Vector2.zero, new Vector2(145f, 60f), () => SetGuidePage(true));
+    }
+
+    private void SetGuidePage(bool shade)
+    {
+        guideRole.text = shade ? "Player 2: Shade" : "Player 1: Foxy";
+        guideRole.color = shade ? new Color32(112, 58, 176, 255) : new Color32(166, 75, 22, 255);
+        guidePortrait.sprite = Resources.Load<Sprite>(shade ? "Characters/avatar_shade" : "Characters/avatar_foxy");
+        guideDescription.text = shade
+            ? "Fly ahead and spend energy to set traps while Foxy waits. You win if Foxy runs out of blood before finishing the chapter."
+            : "Take turns on the same keyboard. On your turn, dodge Shade's traps, collect puzzle pieces and finish the chapter to win.";
+        guidePageLabel.text = shade ? "2 / 2" : "1 / 2";
+        guidePrevious.gameObject.SetActive(shade);
+        guideNext.gameObject.SetActive(!shade);
+        EventSystem.current?.SetSelectedGameObject((shade ? guidePrevious : guideNext).gameObject);
+    }
+
+    private Text GuideLabel(RectTransform parent, string title, string copy, int size, float bottom, float top)
+    {
+        var label = NewText(title, parent, size, TextAnchor.MiddleCenter);
+        label.rectTransform.anchorMin = new Vector2(0.06f, bottom);
+        label.rectTransform.anchorMax = new Vector2(0.94f, top);
+        label.text = copy;
+        label.gameObject.AddComponent<BitmapTextPixelScale>();
+        return label;
+    }
+
+    private Button GuideButton(RectTransform parent, string title, string art, string caption, Vector2 anchor,
+        Vector2 position, Vector2 size, UnityEngine.Events.UnityAction onClick)
+    {
+        var image = NewImage(title, parent, null, anchor, anchor);
+        image.rectTransform.anchoredPosition = position;
+        image.rectTransform.sizeDelta = size;
+        image.sprite = Resources.Load<Sprite>("ShopUI/" + art + "_normal");
+        if (caption.Length > 0)
+        {
+            image.type = Image.Type.Sliced;
+            var label = GuideLabel(image.rectTransform, "Label", caption, 32, 0f, 1f);
+            label.color = new Color32(255, 246, 221, 255);
+        }
+        var button = image.gameObject.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.transition = Selectable.Transition.SpriteSwap;
+        button.spriteState = new SpriteState
+        {
+            highlightedSprite = Resources.Load<Sprite>("ShopUI/" + art + "_hover"),
+            pressedSprite = Resources.Load<Sprite>("ShopUI/" + art + "_pressed"),
+        };
+        button.onClick.AddListener(onClick);
+        return button;
     }
 
     private void RefreshTwoPlayer()
@@ -263,7 +381,7 @@ public sealed class GameModePicker : MonoBehaviour
         }
     }
 
-    /// The player's gems, inside the picker and aligned with the mode card below.
+    /// The player's gems, inside the picker beside the close button.
     private void ShowWallet()
     {
         if (wallet == null)
@@ -271,9 +389,14 @@ public sealed class GameModePicker : MonoBehaviour
             var frame = new GameObject("Gem Wallet", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             var rt = frame.rectTransform;
             wallet = rt;
-            rt.SetParent(modeTitle.transform.parent.parent, false);
-            rt.pivot = new Vector2(0f, 1f);
+            var panel = modeTitle.transform.parent.parent;
+            var close = panel.Find("Close") as RectTransform;
+            rt.SetParent(panel, false);
+            rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.one;
             rt.sizeDelta = new Vector2(198f, 60f);
+            rt.anchoredPosition = close != null
+                ? close.anchoredPosition - new Vector2(close.rect.width + 16f, (close.rect.height - rt.sizeDelta.y) * 0.5f)
+                : new Vector2(-100f, -22f);
             frame.sprite = Resources.Load<Sprite>("ShopUI/counter_frame_berry");
             frame.type = Image.Type.Sliced;
             frame.pixelsPerUnitMultiplier = 1f;   // 3 canvas units per kit pixel
