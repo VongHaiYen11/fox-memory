@@ -161,12 +161,19 @@ public class FoxyController : MonoBehaviour
     int facing = 1;
 
     // Shop power-ups (seconds remaining; 0 = not active).
-    public const float FlyDuration = 5f;
-    public const float FlipDuration = 5f;
+    public const float FlyDuration = 10f;
+    public const float FlipDuration = 10f;
     public const float ShieldDuration = 10f;
     public const float SwordDuration = 12f;
 
     float flyingTimeLeft, shieldTimeLeft, swordTimeLeft, flipTimeLeft;
+    const float LandingSearchDistance = 16f;
+    const float LandingSearchStep = 0.25f;
+    const float LandingSpeed = 14f;
+    Vector2? flipLandingApproach;
+    float flipLandingGroundY;
+    float flipLandingTime;
+    internal bool IsLandingFromFlip => flipLandingApproach.HasValue;
     Transform swordPivot;
     SpriteRenderer swordFx;
 
@@ -326,7 +333,7 @@ public class FoxyController : MonoBehaviour
     {
         if (dead || frozen || Time.timeScale <= 0f || Time.frameCount == unfrozenFrame) return;
 
-        ReadInput();
+        if (!IsLandingFromFlip) ReadInput();
         if (jumpPressed) { jumpBufferTimer = jumpBufferTime; jumpPressed = false; }
 
         // Variable jump height: releasing Jump while rising cuts the jump short
@@ -418,9 +425,7 @@ public class FoxyController : MonoBehaviour
         if (wasFlipped && !IsGravityFlipped)
         {
             SetGravityPose(false);
-            grounded = jumping = false;
-            coyoteTimer = jumpBufferTimer = 0f;
-            rb.gravityScale = gravityScale;
+            BeginFlipLanding();
         }
 
         UpdateSwordFx();
@@ -429,7 +434,7 @@ public class FoxyController : MonoBehaviour
     /// Turns a power-up on (also refreshing its timer when used again).
     public void ActivatePowerUp(ShopItem item)
     {
-        if (dead)
+        if (dead || IsLandingFromFlip)
             return;
 
         GameAudio.Play(Sfx.PowerUp);
@@ -472,6 +477,113 @@ public class FoxyController : MonoBehaviour
         }
     }
 
+    void BeginFlipLanding()
+    {
+        ResetMovementForPotion();
+        move = Vector2.zero;
+        jumpHeld = jumpPressed = jumpButtonPressed = crouchHeld = boostHeld = false;
+        rb.linearVelocity = velocityBeforePhysics = Vector2.zero;
+        Vector2 origin = rb.position;
+        Vector2 scale = transform.lossyScale;
+        var shape = new Vector2(col.size.x * Mathf.Abs(scale.x), col.size.y * Mathf.Abs(scale.y));
+        Vector2 offset = transform.TransformVector(col.offset);
+        var landingFilter = solidFilter;
+        landingFilter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (float distance = LandingSearchStep; distance <= LandingSearchDistance; distance += LandingSearchStep)
+            {
+                float x = origin.x + side * distance;
+                if (!TryLandingGround(x, origin.y, shape.x * 0.4f, landingFilter, out float groundY))
+                    continue;
+
+                var approach = new Vector2(x, Mathf.Max(origin.y - 1f, groundY + 0.18f));
+                var landing = new Vector2(x, groundY + 0.1f);
+                if (!LandingPathClear(origin + offset, approach + offset, shape, landingFilter) ||
+                    !LandingPathClear(approach + offset, landing + offset, shape, landingFilter))
+                    continue;
+
+                flipLandingApproach = approach;
+                flipLandingGroundY = groundY;
+                flipLandingTime = distance / LandingSpeed + 3f;
+                return;
+            }
+        }
+
+        flipLandingApproach = null;
+        ReturnFromFall();
+    }
+
+    bool TryLandingGround(float x, float fromY, float halfWidth, ContactFilter2D filter, out float groundY)
+    {
+        groundY = float.NegativeInfinity;
+        float lowest = float.PositiveInfinity;
+        for (int probe = -1; probe <= 1; probe++)
+        {
+            var origin = new Vector2(x + probe * halfWidth, fromY + 0.08f);
+            int count = Physics2D.Raycast(origin, Vector2.down, filter, hits, origin.y - fallDeathY);
+            bool found = false;
+            for (int index = 0; index < count; index++)
+            {
+                var hit = hits[index];
+                if (hit.collider == col || hit.collider == ignoredPlatform) continue;
+                if (hit.normal.y < 0.5f || hit.distance <= 0f || UnsafeLandingCollider(hit.collider)) break;
+                groundY = Mathf.Max(groundY, hit.point.y);
+                lowest = Mathf.Min(lowest, hit.point.y);
+                found = true;
+                break;
+            }
+            if (!found) return false;
+        }
+        return groundY - lowest <= 0.4f;
+    }
+
+    bool LandingPathClear(Vector2 from, Vector2 to, Vector2 shape, ContactFilter2D filter)
+    {
+        Vector2 delta = to - from;
+        filter.useTriggers = true;
+        int count = Physics2D.CapsuleCast(from, shape - Vector2.one * 0.06f, CapsuleDirection2D.Vertical,
+            0f, delta.normalized, filter, hits, delta.magnitude);
+        for (int index = 0; index < count; index++)
+        {
+            var obstacle = hits[index].collider;
+            if (obstacle == col || obstacle == ignoredPlatform) continue;
+            if (!obstacle.isTrigger || UnsafeLandingCollider(obstacle)) return false;
+        }
+        return true;
+    }
+
+    static bool UnsafeLandingCollider(Collider2D surface) =>
+        surface.GetComponentInParent<Hazard>() != null || surface.GetComponentInParent<EnemyBase>() != null;
+
+    bool GuideFlipLanding(float step)
+    {
+        Vector2 approach = flipLandingApproach.Value;
+        Vector2 delta = approach - rb.position;
+        bool aligned = Mathf.Abs(delta.x) < 0.02f;
+        if (aligned && grounded && rb.position.y <= flipLandingGroundY + 0.12f)
+        {
+            flipLandingApproach = null;
+            rb.linearVelocity = velocityBeforePhysics = Vector2.zero;
+            return true;
+        }
+
+        flipLandingTime -= step;
+        if (flipLandingTime <= 0f || rb.position.y < fallDeathY)
+        {
+            flipLandingApproach = null;
+            ReturnFromFall();
+            return true;
+        }
+
+        rb.gravityScale = aligned ? gravityScale : 0f;
+        rb.linearVelocity = velocityBeforePhysics = aligned
+            ? new Vector2(delta.x / step, Mathf.Clamp(rb.linearVelocity.y, -maxFallSpeed, 0f))
+            : Vector2.ClampMagnitude(delta / step, LandingSpeed);
+        return true;
+    }
+
     /// Standing height, used to place the shield/sword effects above Foxy.
     float EffectTopHeight() => standSize.y;
 
@@ -479,6 +591,7 @@ public class FoxyController : MonoBehaviour
     void ClearPowerUps()
     {
         flyingTimeLeft = shieldTimeLeft = swordTimeLeft = flipTimeLeft = 0f;
+        flipLandingApproach = null;
         SetGravityPose(false);
         turnTimer = 0f;
         HidePoseCopy();
@@ -551,7 +664,10 @@ public class FoxyController : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(0f, IsFlying ? 0f : rb.linearVelocity.y);
             eagleShoveTargetX = null;
+            if (IsLandingFromFlip) BeginFlipLanding();
         }
+
+        if (IsLandingFromFlip && GuideFlipLanding(dt)) return;
 
         // ---- red potion: free flight (no gravity), steer left/right and up/down.
         if (IsFlying)

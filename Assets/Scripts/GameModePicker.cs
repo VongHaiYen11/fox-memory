@@ -62,7 +62,7 @@ public sealed class GameModePicker : MonoBehaviour
     private const string TwoPlayerText = "2 Players";
 
     private bool twoPlayerWired;
-    private GameObject wallet;
+    private RectTransform wallet;
     private Text walletText;
     private Button introButton;
     private const string IntroText = "Watch intro";
@@ -107,8 +107,6 @@ public sealed class GameModePicker : MonoBehaviour
     public void Close()
     {
         gameObject.SetActive(false);
-        if (wallet != null)
-            wallet.SetActive(false);
         menuButtons.interactable = true;
         EventSystem.current?.SetSelectedGameObject(menuPlayButton.gameObject);
     }
@@ -164,7 +162,13 @@ public sealed class GameModePicker : MonoBehaviour
         nextChapterButton.gameObject.SetActive(IsStory);
         var previewRect = (RectTransform)storyPreview.transform;
         float columnCenter = showPreview ? 1f - (previewRect.anchorMin.x + previewRect.anchorMax.x) / 2f : 0.5f;
-        CenterColumn((RectTransform)modeTitle.transform.parent, columnCenter);
+        var modeCard = (RectTransform)modeTitle.transform.parent;
+        CenterColumn(modeCard, columnCenter);
+        if (wallet != null)
+        {
+            wallet.anchorMin = wallet.anchorMax = new Vector2(modeCard.anchorMin.x, 1f);
+            wallet.anchoredPosition = new Vector2(modeCard.offsetMin.x, -104f);
+        }
         if (IsStory)
             RefreshPreview();
         else
@@ -259,22 +263,16 @@ public sealed class GameModePicker : MonoBehaviour
         }
     }
 
-    /// The player's gems (from finished chapters and Endless runs), in the top-right corner while the mode picker
-    /// is open: the HUD's berry gem counter at 1.5x (this canvas is 1080 high, the HUD's 720).
+    /// The player's gems, inside the picker and aligned with the mode card below.
     private void ShowWallet()
     {
         if (wallet == null)
         {
-            var canvas = menuButtons.GetComponentInParent<Canvas>();
-            if (canvas == null)
-                return;
-
             var frame = new GameObject("Gem Wallet", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            wallet = frame.gameObject;
             var rt = frame.rectTransform;
-            rt.SetParent(canvas.transform, false);
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
-            rt.anchoredPosition = new Vector2(-36f, -30f);
+            wallet = rt;
+            rt.SetParent(modeTitle.transform.parent.parent, false);
+            rt.pivot = new Vector2(0f, 1f);
             rt.sizeDelta = new Vector2(198f, 60f);
             frame.sprite = Resources.Load<Sprite>("ShopUI/counter_frame_berry");
             frame.type = Image.Type.Sliced;
@@ -307,8 +305,6 @@ public sealed class GameModePicker : MonoBehaviour
             walletText.gameObject.AddComponent<BitmapTextPixelScale>();
         }
         walletText.text = GameSession.Gems.ToString();
-        wallet.transform.SetAsLastSibling();
-        wallet.SetActive(true);
     }
 
     /// "Watch intro": the kit's cream play button in the picker's top-left corner (mirroring the close button in

@@ -41,8 +41,8 @@ public sealed class ShopUI : MonoBehaviour
 
     static readonly string[] ItemDescriptions =
     {
-        "Fly freely for 5 seconds: steer left/right and rise or dive.",
-        "Flip gravity for 5 seconds and run along the ceiling.",
+        $"Fly freely for {FoxyController.FlyDuration:0} seconds: steer left/right and rise or dive.",
+        $"Run on the ceiling for {FoxyController.FlipDuration:0} seconds, then land automatically.",
         "No blood is lost for 10 seconds, though you still get knocked back.",
         "Enemies die on contact for 12 seconds. A sword follows Foxy.",
     };
@@ -628,7 +628,7 @@ public sealed class ShopUI : MonoBehaviour
     {
         if (player == null)
             player = FindAnyObjectByType<FoxyController>();
-        return player != null && !player.IsDead && !player.IsFrozen;
+        return player != null && !player.IsDead && !player.IsFrozen && !player.IsLandingFromFlip;
     }
 
     void UseNow(int index)
