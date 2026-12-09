@@ -25,6 +25,24 @@ public static class KeyPrompt
         image.sprite = sprite;
         image.raycastTarget = false;
         image.enabled = sprite != null;
+        if (sprite == null && key == "o")
+        {
+            image.sprite = Resources.Load<Sprite>("ShopUI/button_" + style + "_normal");
+            image.type = Image.Type.Sliced;
+            image.enabled = image.sprite != null;
+
+            var label = new GameObject("Letter O", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            var labelRect = label.rectTransform;
+            labelRect.SetParent(rt, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+            label.font = Resources.Load<Font>("ShopUI/Monogram Bitmap") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = Mathf.RoundToInt(11f * unitsPerKitPixel);
+            label.alignment = TextAnchor.MiddleCenter;
+            label.text = "O";
+            label.raycastTarget = false;
+        }
         return image;
     }
 

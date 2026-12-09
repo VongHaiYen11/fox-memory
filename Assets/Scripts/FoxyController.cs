@@ -129,7 +129,6 @@ public class FoxyController : MonoBehaviour
     Vector2 lastGroundedPosition;
     Vector2 startPosition, checkpointPosition;   // where a pit fall sends Foxy back to
     bool hasStartPosition, hasCheckpoint;
-    Vector2 revivePosition;
     CapsuleCollider2D col;
     Animator anim;
     SpriteRenderer sr;
@@ -355,7 +354,7 @@ public class FoxyController : MonoBehaviour
     /// Blood a pit fall costs: Fall Damage Share of the full bar.
     public int FallDamage => Mathf.CeilToInt(maxBlood * fallDamageShare);
 
-    /// Where a pit fall (or a revive after a fatal one) puts Foxy: the last checkpoint reached, else the start.
+    /// Where a pit fall or a paid revive puts Foxy: the last checkpoint reached, else the start.
     public Vector2 RespawnPoint => hasCheckpoint ? checkpointPosition : hasStartPosition ? startPosition : lastGroundedPosition;
 
     /// A checkpoint was reached: pit falls bring Foxy back to `feet` from now on.
@@ -1076,7 +1075,6 @@ public class FoxyController : MonoBehaviour
     {
         if (dead || Time.timeScale <= 0f) return;
         EndClimb();
-        revivePosition = rb.position.y < fallDeathY ? RespawnPoint : rb.position;
         dead = true;
         GameAudio.Play(Sfx.Hurt);
         GameSession.SetBlood(0);
@@ -1144,7 +1142,7 @@ public class FoxyController : MonoBehaviour
 
         CancelInvoke(nameof(Respawn));
         rb.gravityScale = gravityScale;
-        MoveTo(revivePosition);
+        MoveTo(RespawnPoint);
         rb.linearVelocity = Vector2.zero;
         velocityBeforePhysics = Vector2.zero;
         hurtTimer = jumpBufferTimer = coyoteTimer = 0f;

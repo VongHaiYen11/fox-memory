@@ -107,7 +107,7 @@ public sealed class ControlsGuide : MonoBehaviour
 
     public void Open()
     {
-        if (dialog != null || steps.Count == 0) return;
+        if (dialog != null || steps.Count == 0 || HelperDialog.IsOpen) return;
         Build();
         AnyOpen = true;
         previousTimeScale = Time.timeScale;
@@ -125,6 +125,7 @@ public sealed class ControlsGuide : MonoBehaviour
     {
         RectTransform parent;
         Vector2 anchor, pivot, position, size;
+        float slotSpacing;
         var cart = GameObject.Find("Shop Cart");
         if (cart != null)
         {
@@ -134,8 +135,8 @@ public sealed class ControlsGuide : MonoBehaviour
             pivot = cr.pivot;
             size = cr.sizeDelta;
             var gear = GameObject.Find("Pause Button") ?? GameObject.Find("Settings Gear");
-            float step = gear != null ? ((RectTransform)gear.transform).anchoredPosition.x - cr.anchoredPosition.x : size.x * 2f;
-            position = cr.anchoredPosition - new Vector2(step, 0f);
+            slotSpacing = gear != null ? ((RectTransform)gear.transform).anchoredPosition.x - cr.anchoredPosition.x : size.x * 2f;
+            position = cr.anchoredPosition - new Vector2(slotSpacing, 0f);
         }
         else
         {
@@ -154,28 +155,46 @@ public sealed class ControlsGuide : MonoBehaviour
             pivot = new Vector2(0.5f, 0.5f);
             size = new Vector2(54f, 54f);
             position = new Vector2(-24f - 27f - 300f, -44f);
+            slotSpacing = size.x * 2f;
         }
 
-        var image = new GameObject("Controls Guide (?)", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-        var rt = image.rectTransform;
-        rt.SetParent(parent, false);
-        rt.anchorMin = rt.anchorMax = anchor;
-        rt.pivot = pivot;
-        rt.anchoredPosition = position;
-        rt.sizeDelta = size;
-        image.sprite = Resources.Load<Sprite>(Art + "btn_question_berry_normal");
-        image.preserveAspect = true;
-        var button = image.gameObject.AddComponent<Button>();
-        button.targetGraphic = image;
-        button.navigation = new Navigation { mode = Navigation.Mode.None };
-        button.transition = Selectable.Transition.SpriteSwap;
-        button.spriteState = new SpriteState
+        AddCornerButton("Controls Guide (?)", "btn_question_berry", "h", Open, position);
+        var intro = FindAnyObjectByType<HelperIntro>();
+        if (intro == null) return;
+
+        var helper = AddCornerButton("Helper Guide (O)", "button_slate", "o", intro.Replay,
+            position - new Vector2(slotSpacing, 0f));
+        helper.type = Image.Type.Sliced;
+        helper.preserveAspect = false;
+        var moon = NewImage(helper.rectTransform, "Helper Moon", Resources.Load<Sprite>(Art + "icon_moon"),
+            Vector2.zero, size * 0.6f);
+        moon.preserveAspect = true;
+        moon.transform.SetAsFirstSibling();
+
+        Image AddCornerButton(string title, string spriteBase, string key, UnityEngine.Events.UnityAction clicked, Vector2 at)
         {
-            highlightedSprite = Resources.Load<Sprite>(Art + "btn_question_berry_hover"),
-            pressedSprite = Resources.Load<Sprite>(Art + "btn_question_berry_pressed"),
-        };
-        button.onClick.AddListener(Open);
-        KeyPrompt.AddBadge(rt, "h");
+            var image = new GameObject(title, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            var rt = image.rectTransform;
+            rt.SetParent(parent, false);
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.pivot = pivot;
+            rt.anchoredPosition = at;
+            rt.sizeDelta = size;
+            image.sprite = Resources.Load<Sprite>(Art + spriteBase + "_normal");
+            image.preserveAspect = true;
+            var button = image.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = Resources.Load<Sprite>(Art + spriteBase + "_hover"),
+                pressedSprite = Resources.Load<Sprite>(Art + spriteBase + "_pressed"),
+            };
+            button.onClick.AddListener(clicked);
+            KeyPrompt.AddBadge(rt, key);
+            return image;
+        }
     }
 
     void BuildSteps(string mode)
@@ -196,6 +215,8 @@ public sealed class ControlsGuide : MonoBehaviour
         Add(Foxy, FoxyInk, "In a window: the main button / back", "space", "x");
         Add(Foxy, FoxyInk, "Pause the game", "p");
         Add(Foxy, FoxyInk, "Show these controls again", "h");
+        if (FindAnyObjectByType<HelperIntro>() != null)
+            Add(Foxy, FoxyInk, "Replay Helper's chapter guide", "o");
         if (mode == "endless")
             Add(Foxy, FoxyInk, "Auto Run on / off", "r");
         if (mode == "2p")
@@ -251,7 +272,7 @@ public sealed class ControlsGuide : MonoBehaviour
 
         // The other keys this mode uses
         var others = new List<string>();
-        foreach (var k in new[] { "space", "shift", "b", "1", "2", "3", "4", "x", "p", "h", "e", "q", "enter", "tab", "r" })
+        foreach (var k in new[] { "space", "shift", "b", "1", "2", "3", "4", "x", "p", "h", "o", "e", "q", "enter", "tab", "r" })
             foreach (var s in steps)
                 if (System.Array.IndexOf(s.keys, k) >= 0) { others.Add(k); break; }
         // One row at full size; else one row a size smaller (3 units per kit pixel, Level 1); else (2 Players, many
