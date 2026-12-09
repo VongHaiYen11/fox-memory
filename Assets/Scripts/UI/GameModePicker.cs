@@ -297,13 +297,13 @@ public sealed class GameModePicker : MonoBehaviour
         panel.type = Image.Type.Sliced;
         var rect = panel.rectTransform;
         GuideLabel(rect, "Heading", "2 Players", 64, 0.78f, 0.96f);
-        guideRole = GuideLabel(rect, "Role", "", 48, 0.6f, 0.77f);
+        guideRole = GuideLabel(rect, "Role", "", 56, 0.6f, 0.77f);
         guidePortrait = NewImage("Portrait", rect, null, new Vector2(0.08f, 0.29f), new Vector2(0.28f, 0.58f));
         guidePortrait.preserveAspect = true;
         guidePortrait.raycastTarget = false;
-        guideDescription = GuideLabel(rect, "Description", "", 40, 0.28f, 0.59f);
-        guideDescription.rectTransform.anchorMin = new Vector2(0.32f, 0.28f);
-        guideDescription.rectTransform.anchorMax = new Vector2(0.92f, 0.59f);
+        guideDescription = GuideLabel(rect, "Description", "", 48, 0.28f, 0.59f);
+        guideDescription.rectTransform.anchorMin = new Vector2(0.32f, 0.23f);
+        guideDescription.rectTransform.anchorMax = new Vector2(0.92f, 0.61f);
         guideDescription.alignment = TextAnchor.MiddleLeft;
         guideDescription.horizontalOverflow = HorizontalWrapMode.Wrap;
         guideDescription.gameObject.GetComponent<BitmapTextPixelScale>().SetWrapAtPixelSize(true);
@@ -316,6 +316,19 @@ public sealed class GameModePicker : MonoBehaviour
             Vector2.zero, new Vector2(145f, 60f), () => SetGuidePage(false));
         guideNext = GuideButton(rect, "Next Role", "button_wood", "Next", new Vector2(0.8f, 0.13f),
             Vector2.zero, new Vector2(145f, 60f), () => SetGuidePage(true));
+        // The arrows turn pages (Update), so they must not also move the UI selection between these buttons.
+        foreach (var button in new[] { close, guidePrevious, guideNext })
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+    }
+
+    // Left / Right (or A / D) turn the 2 Players guide's pages, like the in-level controls guide.
+    private void Update()
+    {
+        if (twoPlayerGuide == null || !twoPlayerGuide.activeSelf) return;
+        var kb = UnityEngine.InputSystem.Keyboard.current;
+        if (kb == null) return;
+        if (kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame) SetGuidePage(false);
+        else if (kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame) SetGuidePage(true);
     }
 
     private void SetGuidePage(bool shade)
