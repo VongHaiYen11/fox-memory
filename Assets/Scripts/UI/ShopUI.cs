@@ -9,7 +9,7 @@ using UnityEngine.UI;
 ///   - a cart button (icon_cart = the kit's "icons_sheet_33") sits next to the settings gear,
 ///     spaced the same way the HUD counters are spaced on the left;
 ///   - the shop window sells 4 items for gems;
-///   - a horizontal hotbar shows circular item icons, stock counts and active effect timers;
+///   - a vertical hotbar shows circular item icons, stock counts and active effect timers;
 ///     clicking one uses it and starts its timed effect on Foxy.
 [DefaultExecutionOrder(50)]
 public sealed class ShopUI : MonoBehaviour
@@ -31,7 +31,7 @@ public sealed class ShopUI : MonoBehaviour
     // with a small gap, not spread out like the counters.
     const float HudIconPitch = 64f;
 
-    const float HotbarBottomInset = 82f;
+    const float HotbarLeftInset = 120f;
     const float HotbarPitch = 146f;
     const float HotbarIconSize = 100f;
     const float HotbarRingSize = 118f;
@@ -264,10 +264,10 @@ public sealed class ShopUI : MonoBehaviour
 
             var root = NewRect("Hotbar " + i, transform);
             var rect = (RectTransform)root.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
-            float offset = (i - (ShopInventory.ItemCount - 1) * 0.5f) * HotbarPitch;
-            rect.anchoredPosition = new Vector2(offset, HotbarBottomInset);
+            float offset = ((ShopInventory.ItemCount - 1) * 0.5f - i) * HotbarPitch;
+            rect.anchoredPosition = new Vector2(HotbarLeftInset, offset);
             rect.sizeDelta = Vector2.one * HotbarIconSize;
 
             var button = root.AddComponent<Button>();
@@ -313,7 +313,8 @@ public sealed class ShopUI : MonoBehaviour
             count.gameObject.AddComponent<BitmapTextPixelScale>();
             hotCounts[i] = count;
 
-            KeyPrompt.AddBadge(rect, (i + 1).ToString());
+            KeyPrompt.Add(rect, (i + 1).ToString(), Vector2.up, new Vector2(8f, -6f),
+                new Vector2(0.5f, 0.5f), 3f, "slate");
         }
     }
 

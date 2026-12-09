@@ -99,7 +99,7 @@ public class EndlessRun : MonoBehaviour
             if (shownDistance != DistanceMeters)
             {
                 shownDistance = DistanceMeters;
-                distanceText.text = $"Distance: {shownDistance} m";
+                SetDistanceLabel(shownDistance);
             }
             if (milestoneEvery > 0 && DistanceMeters >= nextMilestone)
             {
@@ -208,10 +208,10 @@ public class EndlessRun : MonoBehaviour
         for (float t = 0f; t < countTime; t += Time.unscaledDeltaTime)
         {
             float k = 1f - Mathf.Pow(1f - t / countTime, 3f);
-            resultText.text = $"Distance: {Mathf.RoundToInt(distance * k)} m";
+            resultText.text = $"{Mathf.RoundToInt(distance * k)} m";
             yield return null;
         }
-        resultText.text = $"Distance: {distance} m\n" +
+        resultText.text = $"{distance} m\n" +
             $"Best: {best} m" + (newBest ? "  -  New record!" : "") +
             (gems > 0 ? $"\nGems: +{gems}" : "");
         countingUp = false;
@@ -305,15 +305,16 @@ public class EndlessRun : MonoBehaviour
         plate.rectTransform.SetParent(canvasGo.transform, false);
         plate.rectTransform.anchorMin = plate.rectTransform.anchorMax = plate.rectTransform.pivot = new Vector2(0.5f, 1f);
         plate.rectTransform.anchoredPosition = new Vector2(0f, -18f);
-        plate.rectTransform.sizeDelta = new Vector2(340f, 48f);
+        plate.rectTransform.sizeDelta = new Vector2(0f, 48f);
         plate.sprite = Resources.Load<Sprite>("ShopUI/textfield_cream");
         plate.type = Image.Type.Sliced;
         plate.pixelsPerUnitMultiplier = 1.5f;   // 2 canvas units per kit pixel, like the HUD
         plate.raycastTarget = false;
         this.plate = plate.rectTransform;
-        distanceText = Label(plate.transform, "Distance", "Distance: 0 m", 48, new Vector2(0.5f, 0.5f),
-            Vector2.zero, new Vector2(322, 48));
+        distanceText = Label(plate.transform, "Distance", "0 m", 48, new Vector2(0.5f, 0.5f),
+            Vector2.zero, new Vector2(0f, 48f));
         distanceText.alignByGeometry = true;
+        SetDistanceLabel(0);
 
         // Milestone pop under the distance: "100 m", and "Faster!" while the speed is still going up.
         var pop = new GameObject("Milestone", typeof(RectTransform), typeof(Image), typeof(CanvasGroup)).GetComponent<Image>();
@@ -374,6 +375,14 @@ public class EndlessRun : MonoBehaviour
         var label = Label(image.transform, "Label", title, 48, new Vector2(0.5f, 0.5f), Vector2.zero, size);
         label.alignByGeometry = true;
         return button;
+    }
+
+    void SetDistanceLabel(int meters)
+    {
+        distanceText.text = $"{meters} m";
+        float width = Mathf.Ceil(distanceText.preferredWidth);
+        distanceText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width + 4f);
+        plate.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width + 28f);
     }
 
     static Image Frame(Transform parent, string name, string sprite, Vector2 position, Vector2 size)
