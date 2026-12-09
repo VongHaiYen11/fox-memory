@@ -1,5 +1,12 @@
 # The Fox Memory
 
+[![Unity](https://img.shields.io/badge/Unity-6000.3.16f1-000000?logo=unity&logoColor=white)](https://unity.com)
+[![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
+[![URP](https://img.shields.io/badge/URP-17.3.0-000000?logo=unity&logoColor=white)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3/manual/index.html)
+[![Input System](https://img.shields.io/badge/Input%20System-1.19.0-000000?logo=unity&logoColor=white)](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/index.html)
+[![2D Tilemap](https://img.shields.io/badge/2D-Tilemap%20%C2%B7%20Animation-000000?logo=unity&logoColor=white)](https://docs.unity3d.com/Manual/Unity2D.html)
+[![Platform](https://img.shields.io/badge/Platform-macOS-lightgrey?logo=apple&logoColor=white)](#build-and-run-the-game)
+
 A 2D pixel-art platformer made with Unity.
 
 Foxy is a little fox in a forgotten world whose memories have faded into glowing fragments. Run, jump and climb through Sunny Land, the Forest and the Field to collect the lost pieces and uncover what each memory means.
