@@ -153,9 +153,18 @@ public abstract class ChapterChallengeDialog : MonoBehaviour
         buyButton.interactable = canAfford;
         if (!canAfford)
             Label(panel, "Not Enough Gems", "Not enough gems", 32, 0, -186, 600, 44).color = MutedInk;
-        MakeButton(panel, "Later", "Close", 32, 0, -254, 220, 56, close);
+        ButtonKey.Back(MakeButton(panel, "Later", "Close", 32, 0, -254, 220, 56, close));
+        ButtonKey.Confirm(buyButton);
         if (canAfford)
             EventSystem.current?.SetSelectedGameObject(buyButton.gameObject);
+    }
+
+    /// The small "X" close button in a window's corner: X (or Esc) presses it. Its label already shows the key,
+    /// so it gets no badge.
+    protected static Button CloseKey(Button button)
+    {
+        ButtonKey.Add(button, null, false, UnityEngine.InputSystem.Key.X, UnityEngine.InputSystem.Key.Escape);
+        return button;
     }
 
     /// A kit text button. color picks the kit colour: "cream" follows the chapter's theme (wood / mint / cream)

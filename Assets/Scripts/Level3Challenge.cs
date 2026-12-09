@@ -11,6 +11,7 @@ public sealed class Level3Challenge : ChapterChallengeDialog
     private const int HintPrice = 10;
     private const string PasscodeHint = "The name of the book";
     private const string EndingTrack = "somewhere only we know";   // Resources/Audio/Music
+    private const float EndingTrackStart = 119f;                    // 1:59 into the song
     private const float EndingSeconds = 15f;                         // the ending picture's slow zoom
     private const float EndingZoom = 1.12f;
     private static readonly string[] Memories =
@@ -75,8 +76,10 @@ public sealed class Level3Challenge : ChapterChallengeDialog
         AddHintButton(panel, 430, -111, () => ShowPasscodeHint(onComplete));
         var feedback = Label(panel, "Passcode Feedback", "", 32, 0, -180, 840, 52);
         feedback.color = new Color32(158, 60, 51, 255);
-        MakeButton(panel, "Back to the trail", "Back", 48, -197, -261, 260, 68, Close);
-        MakeButton(panel, "Submit Passcode", "Unlock", 48, 142, -261, 326, 68, Check);
+        // The passcode box takes Space and X as letters: here Enter unlocks (typing's own Enter) and Esc goes back.
+        ButtonKey.Add(MakeButton(panel, "Back to the trail", "Back", 48, -197, -261, 260, 68, Close), "esc", true,
+            Key.Escape);
+        ButtonKey.Add(MakeButton(panel, "Submit Passcode", "Unlock", 48, 142, -261, 326, 68, Check), "enter", true);
         input.onEndEdit.AddListener(_ =>
         {
             var keyboard = Keyboard.current;
@@ -95,7 +98,7 @@ public sealed class Level3Challenge : ChapterChallengeDialog
             {
                 // Helper congratulates Foxy (the ending song starts with it), then the ending picture.
                 Close();
-                GameAudio.PlayTrack(EndingTrack);
+                GameAudio.PlayTrack(EndingTrack, EndingTrackStart);
                 HelperDialog.Show(HelperScript.Chapter3Ending, () =>
                 {
                     if (TryOpen("Golden Wheat Ending"))
@@ -160,12 +163,13 @@ public sealed class Level3Challenge : ChapterChallengeDialog
         NewPage("Passcode Hint");
         var panel = Frame(page, "Window", "window_cream", 0, 0, 960, 640).rectTransform;
         Action back = () => ShowPasscode(onComplete);
-        MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, back);
+        CloseKey(MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, back));
         Label(panel, "Title", "Passcode hint", 80, 0, 232, 760, 100);
         if (boughtHint)
         {
             Label(panel, "Hint Text", PasscodeHint, 96, 0, 40, 800, 220);
             var ok = MakeButton(panel, "Got it", "Got it", 48, 0, -240, 260, 74, back);
+            ButtonKey.Confirm(ok);
             EventSystem.current?.SetSelectedGameObject(ok.gameObject);
             return;
         }

@@ -327,6 +327,7 @@ public sealed class ShopUI : MonoBehaviour
 
         var close = MakeIconButton(window, "Close", CloseSprite, new Vector2(-30f, -30f), 56f);   // clear of the frame
         close.onClick.AddListener(Close);
+        KeyPrompt.AddBadge((RectTransform)close.transform, "x");   // X / Esc close the shop (Update)
 
         BuildSlots(window, font);
         BuildDetails(window, font);
@@ -490,6 +491,7 @@ public sealed class ShopUI : MonoBehaviour
         buyRect.anchoredPosition = new Vector2(0f, 24f);
         buyRect.sizeDelta = new Vector2(220f, 80f);
         buyButton.onClick.AddListener(BuySelected);
+        ButtonKey.Confirm(buyButton);   // Space buys (Enter too, in Update)
         buyLabel = buyButton.GetComponentInChildren<Text>();
 
         buyHint = MakeText(content, "Buy Hint", "", 48, font, PaperDim, TextAnchor.MiddleCenter);
@@ -535,7 +537,7 @@ public sealed class ShopUI : MonoBehaviour
             return;
         }
 
-        // In the shop: Up / Down (or W / S) pick an item, Enter buys it, X (or Esc) closes the shop.
+        // In the shop: Up / Down (or W / S) pick an item, Space (ButtonKey) or Enter buys it, X (or Esc) closes it.
         if (keyboard.escapeKey.wasPressedThisFrame || keyboard.xKey.wasPressedThisFrame)
         {
             Close();
@@ -646,8 +648,8 @@ public sealed class ShopUI : MonoBehaviour
 
     void RefreshHotbar()
     {
-        // Always visible: the slots stay on screen even at x0, dimmed so the player knows
-        // they are empty, and light up as soon as the item is bought.
+        // Always visible, so the number keys keep their places: an empty slot (x0) is drawn faint so it
+        // hides less of the level, and lights up as soon as the item is bought.
         for (int i = 0; i < ShopInventory.ItemCount; i++)
         {
             int count = ShopInventory.Count((ShopItem)i);
@@ -655,9 +657,9 @@ public sealed class ShopUI : MonoBehaviour
 
             hotRoots[i].SetActive(true);
             hotCounts[i].text = "x" + count;
-            hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.75f);
-            hotCounts[i].color = has ? Ink : new Color32(140, 120, 100, 255);   // muted, still readable
-            hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.55f);
+            hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.4f);
+            hotCounts[i].color = has ? Ink : new Color32(140, 120, 100, 150);   // muted, still readable
+            hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.3f);
             hotButtons[i].interactable = has;
         }
     }

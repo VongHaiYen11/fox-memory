@@ -12,6 +12,7 @@ public sealed class QuitConfirmation : MonoBehaviour
 
     private Color cancelColor;
     private Action confirmAction;
+    private bool keysAdded;
 
     public void ShowFor(Button returnButton, CanvasGroup controls, Action action)
     {
@@ -24,6 +25,14 @@ public sealed class QuitConfirmation : MonoBehaviour
     public void Show()
     {
         cancelColor = cancelButton.image.color;
+        if (!keysAdded)
+        {
+            // The app-wide keys: X cancels, Space confirms (the dialog's "Quit" button).
+            keysAdded = true;
+            ButtonKey.Back(cancelButton);
+            foreach (var button in dialog.GetComponentsInChildren<Button>(true))
+                if (button.name == "Quit") ButtonKey.Confirm(button);
+        }
         menuButtons.interactable = false;
         dialog.SetActive(true);
         EventSystem.current?.SetSelectedGameObject(cancelButton.gameObject);

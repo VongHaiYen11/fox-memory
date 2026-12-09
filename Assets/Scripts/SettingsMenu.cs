@@ -70,12 +70,6 @@ public sealed class SettingsMenu : MonoBehaviour
         if (previousSelection && EventSystem.current) EventSystem.current.SetSelectedGameObject(previousSelection);
     }
 
-    void Update()
-    {
-        if (window == null) return;
-        var kb = Keyboard.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame) Close();
-    }
 
     // ------------------------------------------------------------------ build
     void Build()
@@ -119,6 +113,7 @@ public sealed class SettingsMenu : MonoBehaviour
         var close = IconButton(w, "Close", "btn_close_wood", new Vector2(1f, 1f), new Vector2(-20f - 36f, -10.5f * Texel),
             new Vector2(18f * Texel, 18f * Texel));
         close.onClick.AddListener(Close);
+        ButtonKey.Back(close);   // X (or Esc)
 
         // Wood panel with the two rows
         var panel = NewImage(w, "Panel", Load("panel_wood"), Vector2.zero, Vector2.zero, Vector2.zero);

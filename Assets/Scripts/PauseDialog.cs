@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// The in-game Pause window (opened by the pause button or Esc), in the same window as the hint dialogs:
@@ -40,8 +41,10 @@ public sealed class PauseDialog : ChapterChallengeDialog
         var resume = PressButton(panel, "Continue", "Continue", 0, 56, 400, "wood", Resume);
         // Space continues: its slate key sitting on the button's top-right corner, like the hotbar's 1-4 badges.
         KeyPrompt.AddBadge((RectTransform)resume.transform, "space");
-        PressButton(panel, "Restart", "Restart", 0, -54, 400, "cream", () => Confirm(RestartWarning(), restart));
+        var restartButton = PressButton(panel, "Restart", "Restart", 0, -54, 400, "cream", () => Confirm(RestartWarning(), restart));
         var quitButton = PressButton(panel, "Quit", "Quit to menu", 0, -164, 400, "red", () => Confirm(QuitWarning(), quit));
+        ButtonKey.Add(restartButton, "r", false, Key.R);
+        ButtonKey.Add(quitButton, "q", false, Key.Q);
         quitButton.transform.Find("Label").GetComponent<Text>().color = Color.white;   // white on red
         EventSystem.current?.SetSelectedGameObject(resume.gameObject);
     }
@@ -70,6 +73,8 @@ public sealed class PauseDialog : ChapterChallengeDialog
             yes?.Invoke();
         });
         sure.transform.Find("Label").GetComponent<Text>().color = Color.white;   // white on red, like Quit to menu
+        KeyPrompt.AddBadge((RectTransform)stay.transform, "x");   // X / P go back (LevelPauseMenu)
+        ButtonKey.Confirm(sure);
         EventSystem.current?.SetSelectedGameObject(stay.gameObject);
     }
 

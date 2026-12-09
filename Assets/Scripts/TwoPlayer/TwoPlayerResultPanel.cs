@@ -49,7 +49,9 @@ public sealed class TwoPlayerResultPanel : MonoBehaviour
         var chapter = foxy ? foxy.gameObject.scene : SceneManager.GetActiveScene();
         string chapterPath = chapter.path;
         var replay = NewButton(window, font, "Replay", new Vector2(0.27f, 0.2f), () => Load(chapterPath));
-        NewButton(window, font, "Menu", new Vector2(0.73f, 0.2f), () => Load("Assets/Scenes/MainMenu.unity"));
+        var menu = NewButton(window, font, "Menu", new Vector2(0.73f, 0.2f), () => Load("Assets/Scenes/MainMenu.unity"));
+        ButtonKey.Confirm(replay);
+        ButtonKey.Back(menu);
         EventSystem.current?.SetSelectedGameObject(replay.gameObject);
     }
 

@@ -160,7 +160,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
     {
         NewPage("Hint");
         var panel = Frame(page, "Window", "window_cream", 0, 0, 960, 640).rectTransform;
-        MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, Close);
+        CloseKey(MakeButton(panel, "Close", "X", 32, 424, 260, 56, 52, Close));
         bool paid = index == PictureHint;
         Label(panel, "Title", paid ? "Picture hint" : $"Hint {index + 1}", 80, 0, 232, 760, 100);
 
@@ -176,6 +176,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
                 Label(panel, "Hint Text", Hints[index], 96, 0, 40, 800, 220);
             }
             var ok = MakeButton(panel, "Got it", "Got it", 48, 0, -240, 260, 74, Close);
+            ButtonKey.Confirm(ok);
             EventSystem.current?.SetSelectedGameObject(ok.gameObject);
             return;
         }
@@ -259,7 +260,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         NewPage("Challenge Question");
         var panel = Frame(page, "Window", "window_cream", 0, 0, 1320, 816).rectTransform;
         Label(panel, "Title", "Challenge", 96, 0, 340, 840, 108);
-        MakeButton(panel, "Close", "X", 32, 604, 350, 56, 52, Close);
+        CloseKey(MakeButton(panel, "Close", "X", 32, 604, 350, 56, 52, Close));
 
         var divider = Rect("Divider", panel, 31, -15, 3, 610).gameObject.AddComponent<Image>();
         divider.color = new Color32(199, 178, 153, 255);
@@ -284,6 +285,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
 
         feedback = Label(panel, "Answer Feedback", "", 32, 330, -176, 524, 84);
         submit = MakeButton(panel, "Check Answer", "Check answer", 48, 330, -263, 374, 69, CheckAnswer);
+        ButtonKey.Confirm(submit);
         search = MakeButton(panel, "Search for hints", "Back to the trail", 32, 330, -335, 322, 52, Close);
         search.gameObject.SetActive(false);
         RefreshChoices();
@@ -388,6 +390,7 @@ public sealed class Level1Challenge : ChapterChallengeDialog
         ShowDrawing(panel, 0, 22, 780, 524, new Rect(0, 0, 1, 1));
         var next = MakeButton(panel, "Continue", "Continue", 48, 0, -326, 310, 74, () =>
             ShowSpeech(FirstSpeech, () => ShowSpeech(SecondSpeech, Finish)));
+        ButtonKey.Confirm(next);
         EventSystem.current?.SetSelectedGameObject(next.gameObject);
     }
 

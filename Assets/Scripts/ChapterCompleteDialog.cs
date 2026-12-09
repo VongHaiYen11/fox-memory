@@ -40,10 +40,15 @@ public sealed class ChapterCompleteDialog : ChapterChallengeDialog
         if (hasNext)
         {
             var next = PressButton(panel, "Next Chapter", "Next chapter", 170, 380, "wood", () => Go(nextScene));
+            ButtonKey.Back(menu);
+            ButtonKey.Confirm(next);
             EventSystem.current?.SetSelectedGameObject(next.gameObject);
         }
         else
+        {
+            ButtonKey.Confirm(menu);   // the only way on
             EventSystem.current?.SetSelectedGameObject(menu.gameObject);
+        }
     }
 
     /// A kit button in exactly this colour (not the chapter's), shown pressed for a moment before it acts.

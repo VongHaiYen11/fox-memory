@@ -9,6 +9,11 @@ public class CameraFollow2D : MonoBehaviour
     public Transform target;
     public Vector2 offset = new Vector2(0f, 2f);
     public float lookAhead = 2f;
+    [Tooltip("Extra look-ahead at top speed, as a share of Look Ahead: the faster Foxy runs (boost, Endless speed-up), " +
+             "the further ahead the camera looks.")]
+    public float speedLookAhead = 0.75f;
+    [Tooltip("Running speeds between which the extra look-ahead grows from none to all (world units / s).")]
+    public Vector2 speedLookRange = new Vector2(7.5f, 11f);
     public float smoothTime = 0.18f;
     [Tooltip("Lowest world Y the bottom of the view may show.")]
     public float minBottom = 0.25f;
@@ -32,7 +37,10 @@ public class CameraFollow2D : MonoBehaviour
     public bool unboundedX = false;
 
     Camera cam;
+    Rigidbody2D targetBody;
     Vector3 velocity;
+    Vector3 smoothPosition;   // the followed position, before any shake
+    float shakeAmount, shakeTime, shakeLeft;
     float minX = float.NegativeInfinity, maxX = float.PositiveInfinity;
     float currentLook;
     // Highest solid-tile top per world column (index = column - columnStart); NegativeInfinity = no tile.
@@ -67,16 +75,41 @@ public class CameraFollow2D : MonoBehaviour
         if (wallsAtLimits && !unboundedX) BuildWalls();
 
         if (target) transform.position = Clamp(Desired(0f));
+        smoothPosition = transform.position;
+    }
+
+    /// Cuts straight to the target (a respawn at a checkpoint) instead of panning there.
+    public void SnapToTarget(Vector2 position)
+    {
+        if (target == null) return;
+        var sr = target.GetComponent<SpriteRenderer>();
+        currentLook = sr && sr.flipX ? -lookAhead : lookAhead;
+        velocity = Vector3.zero;
+        transform.position = lastShaken = smoothPosition = Clamp(Desired(position, currentLook));
+    }
+
+    /// Shakes the main camera (if it follows with this component): `amount` world units, fading out over `time`.
+    public static void ShakeMain(float amount, float time)
+    {
+        var cam = Camera.main;
+        var follow = cam ? cam.GetComponent<CameraFollow2D>() : null;
+        if (follow) follow.Shake(amount, time);
+    }
+
+    public void Shake(float amount, float time)
+    {
+        if (shakeLeft > 0f && shakeAmount * (shakeLeft / shakeTime) > amount) return;   // a bigger one is still playing
+        shakeAmount = amount;
+        shakeTime = shakeLeft = Mathf.Max(0.01f, time);
     }
 
     /// Endless Mode: the view never shows anything left of x (the start of the oldest chunk still placed).
     public void SetLeftLimit(float x) => minX = x;
 
-    Vector3 Desired(float look)
-    {
-        var p = target.position;
-        return new Vector3(p.x + offset.x + look, p.y + offset.y, transform.position.z);
-    }
+    Vector3 Desired(float look) => Desired(target.position, look);
+
+    Vector3 Desired(Vector2 position, float look) =>
+        new Vector3(position.x + offset.x + look, position.y + offset.y, transform.position.z);
 
     Vector3 Clamp(Vector3 p)
     {
@@ -175,9 +208,28 @@ public class CameraFollow2D : MonoBehaviour
     {
         if (target == null) return;
         var sr = target.GetComponent<SpriteRenderer>();
-        float wantLook = sr && sr.flipX ? -lookAhead : lookAhead;
+        if (!targetBody || targetBody.transform != target) targetBody = target.GetComponent<Rigidbody2D>();
+        float speed = targetBody ? Mathf.Abs(targetBody.linearVelocity.x) : 0f;
+        float look = lookAhead * (1f + speedLookAhead * Mathf.InverseLerp(speedLookRange.x, speedLookRange.y, speed));
+        float wantLook = sr && sr.flipX ? -look : look;
         currentLook = Mathf.MoveTowards(currentLook, wantLook, lookAhead * 2f * Time.deltaTime);
         var goal = Clamp(Desired(currentLook));
-        transform.position = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
+        // Something else moved the camera (a cutscene, a level script): follow on from there.
+        if ((transform.position - lastShaken).sqrMagnitude > 0.0001f) smoothPosition = transform.position;
+        smoothPosition = Vector3.SmoothDamp(smoothPosition, goal, ref velocity, smoothTime);
+
+        var shake = Vector3.zero;
+        if (shakeLeft > 0f)
+        {
+            shakeLeft -= Time.unscaledDeltaTime;
+            float k = shakeAmount * Mathf.Clamp01(shakeLeft / shakeTime);
+            shake = new Vector3(Random.Range(-k, k), Random.Range(-k, k), 0f);
+            const float ppu = 16f;   // whole art pixels, so the pixel art doesn't shimmer
+            shake.x = Mathf.Round(shake.x * ppu) / ppu;
+            shake.y = Mathf.Round(shake.y * ppu) / ppu;
+        }
+        transform.position = lastShaken = smoothPosition + shake;
     }
+
+    Vector3 lastShaken;
 }

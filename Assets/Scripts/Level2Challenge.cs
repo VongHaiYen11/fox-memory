@@ -82,6 +82,8 @@ public sealed class Level2Challenge : ChapterChallengeDialog
 
         var button = MakeButton(panel, ready ? "Continue" : "Back to the trail", ready ? "Continue" : "Back to the trail",
             48, 0, -242, 362, 78, ready ? () => FinishStory(onComplete) : Close);
+        if (ready) ButtonKey.Confirm(button);
+        else ButtonKey.Back(button);
         EventSystem.current?.SetSelectedGameObject(button.gameObject);
     }
 

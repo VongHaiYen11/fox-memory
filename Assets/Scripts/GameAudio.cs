@@ -38,6 +38,7 @@ public sealed class GameAudio : MonoBehaviour
 
     private static readonly Dictionary<string, string> SceneMusic = new Dictionary<string, string>
     {
+        { "OpeningCinematic", "somewhere only we know" },
         { "MainMenu", "happywalking" },
         { "Level1", "exploration" },
         { "Level2", "magic cliffs" },
@@ -62,6 +63,7 @@ public sealed class GameAudio : MonoBehaviour
     private AudioListener fallbackListener;
     private string currentTrack;
     private string pendingTrack;   // PlayTrack: starts once the current track has faded out
+    private float pendingStartTime;
     private int appliedScene = -1;
     private float fadeTarget = MusicVolume;
 
@@ -72,8 +74,8 @@ public sealed class GameAudio : MonoBehaviour
     }
 
     /// Switches the music to Resources/Audio/Music/<track>: the current track fades out first, then the new one
-    /// fades in. It plays until the next scene (or FadeOutMusic).
-    public static void PlayTrack(string track)
+    /// fades in, from `startTime` seconds into the track. It plays until the next scene (or FadeOutMusic).
+    public static void PlayTrack(string track, float startTime = 0f)
     {
         if (instance == null) return;
         if (Resources.Load<AudioClip>("Audio/Music/" + track) == null)
@@ -83,6 +85,7 @@ public sealed class GameAudio : MonoBehaviour
         }
         if (instance.currentTrack == track && instance.music.isPlaying) return;
         instance.pendingTrack = track;
+        instance.pendingStartTime = startTime;
         instance.fadeTarget = 0f;
     }
 
@@ -156,7 +159,7 @@ public sealed class GameAudio : MonoBehaviour
             fadeTarget = 0f;
     }
 
-    private void PlayMusic(string track)
+    private void PlayMusic(string track, float startTime = 0f)
     {
         fadeTarget = MusicVolume;
         if (track == currentTrack && music.isPlaying)
@@ -168,6 +171,7 @@ public sealed class GameAudio : MonoBehaviour
         currentTrack = track;
         music.clip = clip;
         music.volume = 0f;
+        music.time = Mathf.Clamp(startTime, 0f, Mathf.Max(0f, clip.length - 0.1f));
         music.Play();
     }
 
@@ -186,7 +190,7 @@ public sealed class GameAudio : MonoBehaviour
         {
             string track = pendingTrack;
             pendingTrack = null;
-            PlayMusic(track);
+            PlayMusic(track, pendingStartTime);
         }
 
         PlayTapOnUIPress();

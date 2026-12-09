@@ -69,13 +69,8 @@ internal sealed class EndlessLeaderboardPanel : MonoBehaviour
         back.onClick.AddListener(Close);
         var backLabel = Label(backImage.transform, "Label", "Back", 96, 0, 0, 248, 104);
         backLabel.alignByGeometry = true;
+        ButtonKey.Back(back);   // X (or Esc)
         EventSystem.current?.SetSelectedGameObject(back.gameObject);
-    }
-
-    private void Update()
-    {
-        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
-            Close();
     }
 
     private void Close()

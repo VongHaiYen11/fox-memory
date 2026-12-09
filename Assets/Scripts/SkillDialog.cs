@@ -59,8 +59,8 @@ public sealed class SkillDialog : ChapterChallengeDialog
         image.raycastTarget = false;
     }
 
-    /// Cream "no" button on the left, wood "yes" button on the right (selected). With keys, X and Y prompts on
-    /// their top-right corners, and the keys work.
+    /// Cream "no" button on the left, wood "yes" button on the right (selected). With keys, X and Space prompts on
+    /// their top-right corners (the app-wide scheme, see ButtonKey), and the keys work.
     private const float ButtonHeight = 84f, EdgePadding = 64f;   // space between the buttons and the window's edge
 
     private void Buttons(RectTransform panel, float windowHeight, string noTitle, string yesTitle, Action onNo,
@@ -71,7 +71,7 @@ public sealed class SkillDialog : ChapterChallengeDialog
         yes = onYes;
         useKeys = keys;
         noPress = PressButton(panel, "No", noTitle, -210, y, "cream", () => Finish(no), keys ? "x" : null);
-        yesPress = PressButton(panel, "Yes", yesTitle, 210, y, "wood", () => Finish(yes), keys ? "y" : null);
+        yesPress = PressButton(panel, "Yes", yesTitle, 210, y, "wood", () => Finish(yes), keys ? "space" : null);
         EventSystem.current?.SetSelectedGameObject(yesPress.gameObject);
     }
 
@@ -105,7 +105,7 @@ public sealed class SkillDialog : ChapterChallengeDialog
         if (!open || Time.unscaledTime - shownAt < 0.15f) return;
         var kb = Keyboard.current;
         if (kb == null) return;
-        if (useKeys && kb.yKey.wasPressedThisFrame) yesPress.PressThen(() => Finish(yes));
+        if (useKeys && kb.spaceKey.wasPressedThisFrame) yesPress.PressThen(() => Finish(yes));
         else if ((useKeys && kb.xKey.wasPressedThisFrame) || kb.escapeKey.wasPressedThisFrame)
             noPress.PressThen(() => Finish(no));
     }
