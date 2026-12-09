@@ -1,23 +1,32 @@
-# The Fox Memory
+<div align="center">
 
-[![Unity](https://img.shields.io/badge/Unity-6000.3.16f1-000000?logo=unity&logoColor=white)](https://unity.com)
-[![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
-[![URP](https://img.shields.io/badge/URP-17.3.0-000000?logo=unity&logoColor=white)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3/manual/index.html)
-[![Input System](https://img.shields.io/badge/Input%20System-1.19.0-000000?logo=unity&logoColor=white)](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/index.html)
-[![2D Tilemap](https://img.shields.io/badge/2D-Tilemap%20%C2%B7%20Animation-000000?logo=unity&logoColor=white)](https://docs.unity3d.com/Manual/Unity2D.html)
-[![Platform](https://img.shields.io/badge/Platform-macOS-lightgrey?logo=apple&logoColor=white)](#build-and-run-the-game)
+# 🦊 The Fox Memory 🦊
 
-A 2D pixel-art platformer made with Unity.
+### *A pixel-art platformer about a little fox and the memories it lost*
 
-Foxy is a little fox in a forgotten world whose memories have faded into glowing fragments. Run, jump and climb through Sunny Land, the Forest and the Field to collect the lost pieces and uncover what each memory means.
+[![Unity](https://img.shields.io/badge/Unity-6000.3.16f1-000000?style=for-the-badge&logo=unity&logoColor=white)](https://unity.com)
+[![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://learn.microsoft.com/dotnet/csharp/)
+[![URP](https://img.shields.io/badge/URP-17.3.0-000000?style=for-the-badge&logo=unity&logoColor=white)](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.3/manual/index.html)
+[![Input System](https://img.shields.io/badge/Input%20System-1.19.0-000000?style=for-the-badge&logo=unity&logoColor=white)](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/index.html)
+[![2D Tilemap](https://img.shields.io/badge/2D-Tilemap%20%C2%B7%20Animation-000000?style=for-the-badge&logo=unity&logoColor=white)](https://docs.unity3d.com/Manual/Unity2D.html)
+[![Platform](https://img.shields.io/badge/Platform-macOS-lightgrey?style=for-the-badge&logo=apple&logoColor=white)](#build)
 
-<p align="center">
-  <img src="Assets/Art/MainMenu/LevelPreviews/level-1-start.png" width="32%" alt="Chapter 1: The Drawing">
-  <img src="Assets/Art/MainMenu/LevelPreviews/level-2-start.png" width="32%" alt="Chapter 2: The Rose">
-  <img src="Assets/Art/MainMenu/LevelPreviews/level-3-start.png" width="32%" alt="Chapter 3: The Golden Wheat">
-</p>
+<img src="Assets/Art/MainMenu/LevelPreviews/level-1-start.png" width="32%" alt="Chapter 1: The Drawing">
+<img src="Assets/Art/MainMenu/LevelPreviews/level-2-start.png" width="32%" alt="Chapter 2: The Rose">
+<img src="Assets/Art/MainMenu/LevelPreviews/level-3-start.png" width="32%" alt="Chapter 3: The Golden Wheat">
 
-## Game Modes
+Foxy is a little fox in a forgotten world whose memories have faded into glowing fragments.<br>
+Run, jump and climb through **Sunny Land**, the **Forest** and the **Field** to collect the lost pieces and uncover what each memory means.
+
+[🎮 Game Modes](#game-modes) · [✨ Features](#features) · [🚀 Getting Started](#requirements) · [⌨️ Controls](#controls) · [📦 Build](#build)
+
+</div>
+
+---
+
+<a id="game-modes"></a>
+
+## 🎮 Game Modes
 
 | Mode | Description |
 | --- | --- |
@@ -25,7 +34,9 @@ Foxy is a little fox in a forgotten world whose memories have faded into glowing
 | **2 Players** | A Story Mode option for two players taking turns on one keyboard. Foxy tries to finish the chapter while Shade flies ahead and spends energy to set traps. |
 | **Endless Run** | Run through three worlds and set a new distance record before you run out of blood. |
 
-## Features
+<a id="features"></a>
+
+## ✨ Features
 
 - **Puzzle chapters**: each chapter has hidden pieces to collect and a riddle or challenge to solve.
 - **Shop and skills**: collect gems, buy skills in the shop and use them from a four-slot hotbar.
@@ -33,7 +44,9 @@ Foxy is a little fox in a forgotten world whose memories have faded into glowing
 - **Helper guide**: a narrator introduces each chapter and can be replayed at any time.
 - **Opening cinematic**: a short animated intro that plays the first time the game is launched.
 
-## Requirements
+<a id="requirements"></a>
+
+## 🧰 Requirements
 
 | Requirement | Details |
 | --- | --- |
@@ -44,7 +57,7 @@ Foxy is a little fox in a forgotten world whose memories have faded into glowing
 
 All other packages, including **Input System** 1.19.0, **Universal Render Pipeline** 17.3.0, 2D Animation, 2D Tilemap and Timeline, are listed in [`Packages/manifest.json`](Packages/manifest.json). Unity downloads them automatically when the project opens for the first time.
 
-## Download the Project
+## ⬇️ Download the Project
 
 **Option A: Git clone**
 
@@ -60,7 +73,7 @@ git clone https://github.com/VongHaiYen11/fox-memory.git
 
 > *Manual confirmation needed:* if the repository is private, you need access to it before either option works.
 
-## Open the Project in Unity
+## 📂 Open the Project in Unity
 
 1. Open **Unity Hub**.
 2. Go to the **Projects** tab.
@@ -74,7 +87,7 @@ git clone https://github.com/VongHaiYen11/fox-memory.git
 
 **Missing packages:** If the Console shows package errors, open **Window > Package Manager** and check for failed packages. Make sure Git is installed and on your `PATH`, then restart Unity.
 
-## Run the Game in the Unity Editor
+## ▶️ Run the Game in the Unity Editor
 
 The first scene in the build list is **`OpeningCinematic`**, which plays the intro and then loads the main menu.
 
@@ -91,7 +104,9 @@ Notes:
 - The scenes in `Assets/Scenes` are `OpeningCinematic`, `MainMenu`, `Level1`, `Level2`, `Level3` and `Endless`.
 - No other setup is needed before entering Play Mode.
 
-## Controls
+<a id="controls"></a>
+
+## ⌨️ Controls
 
 The game uses the keyboard. Press **H** in game to see the controls guide.
 
@@ -111,7 +126,7 @@ The game uses the keyboard. Press **H** in game to see the controls guide.
 | **R** | Toggle Auto Run (Endless Run) |
 | **Any key** | Skip the opening cinematic |
 
-**2 Players mode:**
+**👥 2 Players mode:**
 
 | Key | Player | Action |
 | --- | --- | --- |
@@ -121,7 +136,9 @@ The game uses the keyboard. Press **H** in game to see the controls guide.
 | **Q / E** | Shade | Switch tool |
 | **Enter** | Shade | Place the tool |
 
-## Build and Run the Game
+<a id="build"></a>
+
+## 📦 Build and Run the Game
 
 1. Open **File > Build Profiles**.
 2. Select the target platform. **macOS** has been built for this project. Windows and Linux are untested. *(Manual confirmation needed.)*
