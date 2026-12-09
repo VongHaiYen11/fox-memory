@@ -36,10 +36,13 @@ public static class KeyPrompt
             labelRect.SetParent(rt, false);
             labelRect.anchorMin = Vector2.zero;
             labelRect.anchorMax = Vector2.one;
-            labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+            labelRect.offsetMin = labelRect.offsetMax = Vector2.down * (0.5f * unitsPerKitPixel);
             label.font = Resources.Load<Font>("ShopUI/Monogram Bitmap") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label.fontSize = Mathf.RoundToInt(11f * unitsPerKitPixel);
+            label.fontSize = Mathf.RoundToInt(16f * unitsPerKitPixel);
             label.alignment = TextAnchor.MiddleCenter;
+            label.alignByGeometry = true;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
             label.text = "O";
             label.raycastTarget = false;
         }

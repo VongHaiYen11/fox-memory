@@ -9,7 +9,7 @@ using UnityEngine.UI;
 ///   - a cart button (icon_cart = the kit's "icons_sheet_33") sits next to the settings gear,
 ///     spaced the same way the HUD counters are spaced on the left;
 ///   - the shop window sells 4 items for gems;
-///   - a vertical hotbar on the left edge shows the owned items with their count ("xN");
+///   - a horizontal hotbar shows circular item icons, stock counts and active effect timers;
 ///     clicking one uses it and starts its timed effect on Foxy.
 [DefaultExecutionOrder(50)]
 public sealed class ShopUI : MonoBehaviour
@@ -31,9 +31,10 @@ public sealed class ShopUI : MonoBehaviour
     // with a small gap, not spread out like the counters.
     const float HudIconPitch = 64f;
 
-    // Hotbar: vertical strip centred on the screen, nudged right so it clears the level edge.
-    const float HotbarSideInset = 36f;
-    const float HotbarRowStep = 88f;
+    const float HotbarBottomInset = 82f;
+    const float HotbarPitch = 146f;
+    const float HotbarIconSize = 100f;
+    const float HotbarRingSize = 118f;
 
     static readonly string[] ItemSprites = { "item_redpotion", "item_greenpotion", "item_shield", "item_sword" };
 
@@ -109,12 +110,23 @@ public sealed class ShopUI : MonoBehaviour
     Text buyHint;
     Image buyHintGem;
 
-    // Left-edge hotbar.
     readonly Image[] hotFrames = new Image[ShopInventory.ItemCount];
     readonly Image[] hotIcons = new Image[ShopInventory.ItemCount];
+    readonly Image[] hotTimers = new Image[ShopInventory.ItemCount];
     readonly Text[] hotCounts = new Text[ShopInventory.ItemCount];
-    readonly GameObject[] hotRoots = new GameObject[ShopInventory.ItemCount];
     readonly Button[] hotButtons = new Button[ShopInventory.ItemCount];
+    Sprite hotbarDisc, hotbarRing;
+
+    static readonly float[] ItemDurations =
+    {
+        FoxyController.FlyDuration, FoxyController.FlipDuration, FoxyController.ShieldDuration, FoxyController.SwordDuration
+    };
+
+    static readonly Color[] TimerColors =
+    {
+        new Color32(255, 137, 132, 255), new Color32(155, 229, 132, 255),
+        new Color32(152, 210, 255, 255), new Color32(255, 219, 126, 255)
+    };
 
     FoxyController player;
     SkillDialog dialog;   // "Purchase successful!" and "Use <item>?"
@@ -142,6 +154,8 @@ public sealed class ShopUI : MonoBehaviour
     {
         ShopInventory.Changed -= RefreshAll;
         GameSession.Changed -= RefreshAll;
+        DestroyHotbarSprite(hotbarDisc);
+        DestroyHotbarSprite(hotbarRing);
     }
 
     // ------------------------------------------------------------ build
@@ -240,21 +254,21 @@ public sealed class ShopUI : MonoBehaviour
         return (RectTransform)go.transform;
     }
 
-    /// Vertical list on the left edge: icon + "xN", click to use.
     void BuildHotbar(Font font)
     {
+        hotbarDisc = MakeHotbarCircle(0f);
+        hotbarRing = MakeHotbarCircle(0.82f);
         for (int i = 0; i < ShopInventory.ItemCount; i++)
         {
             int index = i;
 
             var root = NewRect("Hotbar " + i, transform);
             var rect = (RectTransform)root.transform;
-            // Anchored to the left edge, vertically centred: 4 rows straddle the middle.
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 0.5f);
-            float rowOffset = (1.5f - i) * HotbarRowStep;
-            rect.anchoredPosition = new Vector2(HotbarSideInset, rowOffset);
-            rect.sizeDelta = new Vector2(190f, 80f);
-            hotRoots[i] = root;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            float offset = (i - (ShopInventory.ItemCount - 1) * 0.5f) * HotbarPitch;
+            rect.anchoredPosition = new Vector2(offset, HotbarBottomInset);
+            rect.sizeDelta = Vector2.one * HotbarIconSize;
 
             var button = root.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
@@ -262,36 +276,76 @@ public sealed class ShopUI : MonoBehaviour
             hotButtons[i] = button;
 
             var frame = NewRect("Frame", root.transform).AddComponent<Image>();
-            frame.sprite = LoadSprite(SlotSprite, false);
-            frame.type = Image.Type.Sliced;
-            frame.color = new Color(1f, 1f, 1f, 0.92f);
+            frame.sprite = hotbarDisc;
+            frame.alphaHitTestMinimumThreshold = 0.5f;
             Stretch(frame.rectTransform);
+            button.targetGraphic = frame;
             hotFrames[i] = frame;
+
+            var timer = NewRect("Effect Countdown", root.transform).AddComponent<Image>();
+            timer.rectTransform.sizeDelta = Vector2.one * HotbarRingSize;
+            timer.sprite = hotbarRing;
+            timer.type = Image.Type.Filled;
+            timer.fillMethod = Image.FillMethod.Radial360;
+            timer.fillOrigin = (int)Image.Origin360.Top;
+            timer.fillClockwise = false;
+            timer.color = TimerColors[i];
+            timer.raycastTarget = false;
+            timer.enabled = false;
+            hotTimers[i] = timer;
 
             var iconGo = NewRect("Icon", root.transform);
             var iconRect = (RectTransform)iconGo.transform;
-            iconRect.anchorMin = iconRect.anchorMax = iconRect.pivot = new Vector2(0f, 0.5f);
-            iconRect.anchoredPosition = new Vector2(12f, 0f);
-            iconRect.sizeDelta = new Vector2(52f, 52f);
+            iconRect.sizeDelta = Vector2.one * (HotbarIconSize * 0.65f);
             var icon = iconGo.AddComponent<Image>();
             icon.sprite = LoadSprite(ItemSprites[i]);
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             hotIcons[i] = icon;
 
-            var count = MakeText(root.transform, "Count", "x0", 48, font, Ink, TextAnchor.MiddleLeft);
-            count.rectTransform.anchorMin = count.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            count.rectTransform.pivot = new Vector2(0f, 0.5f);
-            count.rectTransform.anchoredPosition = new Vector2(76f, -2f);
-            count.rectTransform.sizeDelta = new Vector2(100f, 60f);
+            var count = MakeText(root.transform, "Count", "x0", 32, font, Color.white, TextAnchor.MiddleRight);
+            count.rectTransform.anchorMin = count.rectTransform.anchorMax = new Vector2(1f, 0f);
+            count.rectTransform.pivot = new Vector2(1f, 0.5f);
+            count.rectTransform.anchoredPosition = new Vector2(1f, 4f);
+            count.rectTransform.sizeDelta = new Vector2(64f, 32f);
+            count.alignByGeometry = true;
+            count.gameObject.AddComponent<Outline>().effectColor = new Color32(39, 27, 39, 255);
             count.gameObject.AddComponent<BitmapTextPixelScale>();
             hotCounts[i] = count;
 
-            // Its number key (1-4) as a slate badge on the top-right corner, like Use / Cancel's Y and X.
-            // Lowered a little so it stays within the 8-unit gap to the slot above.
-            KeyPrompt.Add(rect, (i + 1).ToString(), Vector2.one, new Vector2(-10f, -14f), new Vector2(0.5f, 0.5f),
-                3f, "slate");
+            KeyPrompt.AddBadge(rect, (i + 1).ToString());
         }
+    }
+
+    static Sprite MakeHotbarCircle(float innerRadius)
+    {
+        const int size = 64;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp,
+            hideFlags = HideFlags.DontSave
+        };
+        var pixels = new Color32[size * size];
+        for (int row = 0; row < size; row++)
+        for (int column = 0; column < size; column++)
+        {
+            float radius = new Vector2(column + 0.5f - size / 2f, row + 0.5f - size / 2f).magnitude;
+            float coverage = Mathf.Clamp01(size / 2f - radius);
+            if (innerRadius > 0f)
+                coverage *= Mathf.Clamp01(radius - innerRadius * size / 2f);
+            pixels[row * size + column] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(coverage * 255f));
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply();
+        return Sprite.Create(texture, new Rect(0f, 0f, size, size), Vector2.one * 0.5f, 100f, 0, SpriteMeshType.FullRect);
+    }
+
+    static void DestroyHotbarSprite(Sprite sprite)
+    {
+        if (sprite == null) return;
+        Destroy(sprite.texture);
+        Destroy(sprite);
     }
 
     // ------------------------------------------------------------ shop panel
@@ -515,6 +569,7 @@ public sealed class ShopUI : MonoBehaviour
     // ------------------------------------------------------------ behaviour
     void Update()
     {
+        UpdateHotbarTimers();
         var keyboard = UnityEngine.InputSystem.Keyboard.current;
         if (keyboard == null) return;
 
@@ -550,6 +605,16 @@ public sealed class ShopUI : MonoBehaviour
         else if ((keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) &&
                  Time.unscaledTime - openedAt > 0.15f && buyButton.interactable)
             BuySelected();
+    }
+
+    void UpdateHotbarTimers()
+    {
+        for (int index = 0; index < hotTimers.Length; index++)
+        {
+            float remaining = player == null ? 0f : player.SkillTimeLeft((ShopItem)index);
+            hotTimers[index].enabled = remaining > 0f;
+            hotTimers[index].fillAmount = remaining / ItemDurations[index];
+        }
     }
 
     void LateUpdate() => pausedLastFrame = Time.timeScale <= 0f && !open;
@@ -655,11 +720,10 @@ public sealed class ShopUI : MonoBehaviour
             int count = ShopInventory.Count((ShopItem)i);
             bool has = count > 0;
 
-            hotRoots[i].SetActive(true);
             hotCounts[i].text = "x" + count;
-            hotIcons[i].color = has ? Color.white : new Color(0.35f, 0.35f, 0.35f, 0.4f);
-            hotCounts[i].color = has ? Ink : new Color32(140, 120, 100, 150);   // muted, still readable
-            hotFrames[i].color = has ? new Color(1f, 1f, 1f, 0.95f) : new Color(1f, 1f, 1f, 0.3f);
+            hotIcons[i].color = has ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            hotCounts[i].color = has ? Color.white : new Color32(215, 205, 194, 255);
+            hotFrames[i].color = new Color32(49, 37, 51, has ? (byte)230 : (byte)145);
             hotButtons[i].interactable = has;
         }
     }

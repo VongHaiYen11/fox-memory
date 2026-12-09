@@ -30,7 +30,7 @@ public sealed class LevelLifeDialog : MonoBehaviour
     {
         leftButton.onClick.AddListener(OnLeft);
         rightButton.onClick.AddListener(OnRight);
-        ButtonKey.Back(leftButton);      // Give up / Back to Menu
+        ButtonKey.Back(leftButton);      // Give up / Menu
         ButtonKey.Confirm(rightButton);  // Revive / Restart
         var hover = rightButton.gameObject.AddComponent<EventTrigger>();
         var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
@@ -78,9 +78,16 @@ public sealed class LevelLifeDialog : MonoBehaviour
         MatchQuitLayout();
         heading.text = "You died!";
         heading.fontSize = 96;
-        heading.rectTransform.anchoredPosition = new Vector2(0f, -52f);
+        heading.alignment = TextAnchor.MiddleCenter;
+        heading.alignByGeometry = true;
+        var title = heading.rectTransform;
+        title.anchorMin = new Vector2(0.08f, 0.68f);
+        title.anchorMax = new Vector2(0.92f, 0.68f);
+        title.pivot = new Vector2(0.5f, 0.5f);
+        title.sizeDelta = new Vector2(0f, 110f);
+        title.anchoredPosition = Vector2.zero;
         message.gameObject.SetActive(false);
-        leftLabel.text = "Back to Menu";
+        leftLabel.text = "Menu";
         SetRightAction("Restart", false);
         rightButton.interactable = true;
         EventSystem.current?.SetSelectedGameObject(rightButton.gameObject);
@@ -120,16 +127,44 @@ public sealed class LevelLifeDialog : MonoBehaviour
         panel.anchorMax = quitPanel.anchorMax;
         panel.sizeDelta = quitPanel.sizeDelta;
         panel.anchoredPosition = quitPanel.anchoredPosition;
-        PositionGameOverButton(leftButton, leftLabel, 0.04f, 0.47f);
-        PositionGameOverButton(rightButton, rightLabel, 0.53f, 0.96f);
+        var window = panel.GetComponent<Image>();
+        window.sprite = Resources.Load<Sprite>("ShopUI/window_cream");
+        window.type = Image.Type.Sliced;
+        window.color = Color.white;
+        PositionGameOverButton(leftButton, leftLabel, 0.08f, 0.47f, "cream", new Color32(66, 38, 34, 255));
+        PositionGameOverButton(rightButton, rightLabel, 0.53f, 0.92f, "wood", new Color32(255, 246, 221, 255));
     }
 
-    private static void PositionGameOverButton(Button button, Text label, float left, float right)
+    private static void PositionGameOverButton(Button button, Text label, float left, float right, string style, Color ink)
     {
         var rect = (RectTransform)button.transform;
-        rect.anchorMin = new Vector2(left, rect.anchorMin.y);
-        rect.anchorMax = new Vector2(right, rect.anchorMax.y);
+        rect.anchorMin = new Vector2(left, 0.15f);
+        rect.anchorMax = new Vector2(right, 0.39f);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+
+        Sprite Load(string state) => Resources.Load<Sprite>($"ShopUI/button_{style}_{state}");
+        button.image.sprite = Load("normal");
+        button.image.type = Image.Type.Sliced;
+        button.image.color = Color.white;
+        button.transition = Selectable.Transition.SpriteSwap;
+        button.spriteState = new SpriteState
+        {
+            highlightedSprite = Load("hover"),
+            selectedSprite = Load("hover"),
+            pressedSprite = Load("pressed"),
+            disabledSprite = Load("disabled")
+        };
+
+        var labelRect = label.rectTransform;
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.pivot = new Vector2(0.5f, 0.5f);
+        labelRect.offsetMin = new Vector2(8f, 4f);
+        labelRect.offsetMax = new Vector2(-8f, -4f);
         label.fontSize = 48;
+        label.alignment = TextAnchor.MiddleCenter;
+        label.alignByGeometry = true;
+        label.color = ink;
     }
 
     private void Navigate(int buildIndex)
